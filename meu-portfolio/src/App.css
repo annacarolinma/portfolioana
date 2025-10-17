@@ -1,0 +1,31 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Mono&display=swap');
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+
+}
+
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  /* Fonte padrão do body */
+  font-family: 'Space Mono', 'Silkscreen', cursive, monospace;
+}
+
+/* Classes utilitárias (opcional) */
+.font-silkscreen {
+  font-family: 'Silkscreen', cursive;
+}
+
+.font-spacemono {
+  font-family: 'Space Mono', monospace;
+}
