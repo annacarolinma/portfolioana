@@ -29,3 +29,77 @@ html, body, #root {
 .font-spacemono {
   font-family: 'Space Mono', monospace;
 }
+
+/* Animação padrão (para telas pequenas) */
+@keyframes selectorMove {
+  0% {
+    opacity: 1;
+    transform: translate3d(20px, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  60% {
+    transform: translate3d(-10px, -10px, 0) scale(0.95);
+  }
+  70% {
+    transform: translate3d(-10px, -10px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-10px, -2px, 0) scale(1);
+  }
+}
+
+.selector-animate {
+  animation: selectorMove 3s ease-in-out forwards;
+  height: 2.5rem; /* pequeno */
+}
+
+/* Médio (sm >= 640px) */
+@media (min-width: 640px) {
+  .selector-animate {
+    height: 3rem;
+    animation: selectorMoveMd 3s ease-in-out forwards;
+  }
+
+  @keyframes selectorMoveMd {
+    0% { transform: translate3d(30px, 0, 0) scale(1); }
+    30% { transform: translate3d(0, 0, 0) scale(1); }
+    60% { transform: translate3d(-15px, -15px, 0) scale(0.95); }
+    70% { transform: translate3d(-15px, -15px, 0) scale(1); }
+    100% { transform: translate3d(-19px, -5px, 0) scale(1); }
+  }
+}
+
+/* Grande (md >= 768px) */
+@media (min-width: 768px) {
+  .selector-animate {
+    height: 4rem;
+    animation: selectorMoveLg 3s ease-in-out forwards;
+  }
+
+  @keyframes selectorMoveLg {
+    0% { transform: translate3d(40px, 0, 0) scale(1); }
+    30% { transform: translate3d(0, 0, 0) scale(1); }
+    60% { transform: translate3d(-20px, -20px, 0) scale(0.95); }
+    70% { transform: translate3d(-20px, -20px, 0) scale(1); }
+    100% { transform: translate3d(6px, -45px, 0) scale(1); }
+  }
+}
+
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 1s ease-out forwards;
+  animation-delay: 3s; /* espera 5 segundos antes de iniciar */
+}
