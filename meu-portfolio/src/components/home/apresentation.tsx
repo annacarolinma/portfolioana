@@ -35,16 +35,12 @@ export default function Apresentation() {
       </div>
 
       <div className="relative flex flex-col items-center text-center md:pt-2 pt-2">
-        <p className="text-gray-700 text-xs sm:text-xs md:text-sm lg:text-lg font-spacemono opacity-0 animate-fadeInUp">
+        <p className=" text-gray-700 text-xs sm:text-xs md:text-sm lg:text-lg font-spacemono opacity-0 animate-fadeInUp">
           Shaping ideas into seamless digital experiences —{" "}
           <span className="relative inline-block concept-text">
             from concept to code
-            {/* highlight */}
-            <span className="absolute left-14 bottom-0 w-full h-1 md:h-2">
-              <PinkSelector className="animate-pinkHighlight" />
-            </span>
+            <PinkSelector className="animate-pinkHighlight  bottom-0 right-0 -left-4/5 transform translate-x-1/5 " />
           </span>
-          .
         </p>
       </div>
     </div>

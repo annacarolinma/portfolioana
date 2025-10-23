@@ -14,7 +14,7 @@ const PinkSelector: React.FC<PinkSelectorProps> = ({
       viewBox="0 0 108 9"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`h-4 sm:h-6 md:h-10 w-42 ${className}`} // altura controlada por breakpoint
+      className={`w-33 h-4 sm:h-4 sm:w-33 md:h-10 md:w-33 ${className}`} // altura controlada por breakpoint
     >
       <line x1="2.30469" y1="5" x2="106" y2="5" stroke={stroke} strokeWidth="2" />
       <line x1="1" y1="0" x2="1" y2="9" stroke={stroke} strokeWidth="2" />
