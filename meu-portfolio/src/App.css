@@ -30,11 +30,52 @@ html, body, #root {
   font-family: 'Space Mono', monospace;
 }
 
+/* Hello */
+@keyframes helloFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hello-animate {
+  opacity: 0;
+  animation: helloFade 1s ease-out forwards;
+  animation-delay: 0s; /* começa após o nome terminar */
+}
+
+
+/* Nome */
+@keyframes nameFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.name-animate {
+  opacity: 0;
+  animation: nameFade 1.2s ease-out forwards;
+  animation-delay: 1.3s; /* começa imediatamente */
+}
+
+
 /* Animação padrão (para telas pequenas) */
 @keyframes selectorMove {
   0% {
-    opacity: 1;
+    opacity: 0;
     transform: translate3d(20px, 0, 0) scale(1);
+  }
+  20% {
+    opacity: 1;
   }
   30% {
     transform: translate3d(0, 0, 0) scale(1);
@@ -46,13 +87,16 @@ html, body, #root {
     transform: translate3d(-10px, -10px, 0) scale(1);
   }
   100% {
+    opacity: 1;
     transform: translate3d(-10px, -2px, 0) scale(1);
   }
 }
 
 .selector-animate {
+  opacity: 0;
   animation: selectorMove 3s ease-in-out forwards;
   height: 2.5rem; /* pequeno */
+  animation-delay: 2.6s;
 }
 
 /* Médio (sm >= 640px) */
@@ -60,14 +104,17 @@ html, body, #root {
   .selector-animate {
     height: 3rem;
     animation: selectorMoveMd 3s ease-in-out forwards;
+    opacity: 0;
+    animation-delay: 2.6s;
   }
 
   @keyframes selectorMoveMd {
-    0% { transform: translate3d(30px, 0, 0) scale(1); }
+    0% { opacity: 0; transform: translate3d(30px, 0, 0) scale(1); }
+    20% { opacity: 1; }
     30% { transform: translate3d(0, 0, 0) scale(1); }
     60% { transform: translate3d(-15px, -15px, 0) scale(0.95); }
     70% { transform: translate3d(-15px, -15px, 0) scale(1); }
-    100% { transform: translate3d(-19px, -5px, 0) scale(1); }
+    100% { opacity: 1; transform: translate3d(-19px, -5px, 0) scale(1); }
   }
 }
 
@@ -76,14 +123,17 @@ html, body, #root {
   .selector-animate {
     height: 4rem;
     animation: selectorMoveLg 3s ease-in-out forwards;
+    opacity: 0;
+    animation-delay: 2.6s;
   }
 
   @keyframes selectorMoveLg {
-    0% { transform: translate3d(40px, 0, 0) scale(1); }
+    0% { opacity: 0; transform: translate3d(40px, 0, 0) scale(1); }
+    20% { opacity: 1; }
     30% { transform: translate3d(0, 0, 0) scale(1); }
     60% { transform: translate3d(-20px, -20px, 0) scale(0.95); }
     70% { transform: translate3d(-20px, -20px, 0) scale(1); }
-    100% { transform: translate3d(6px, -45px, 0) scale(1); }
+    100% { opacity: 1; transform: translate3d(6px, -45px, 0) scale(1); }
   }
 }
 
@@ -101,5 +151,24 @@ html, body, #root {
 
 .animate-fadeInUp {
   animation: fadeInUp 1s ease-out forwards;
-  animation-delay: 3s; /* espera 5 segundos antes de iniciar */
+  animation-delay: 5s; /* espera 5 segundos antes de iniciar */
+}
+
+
+@keyframes pinkHighlight {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-pinkHighlight {
+  animation: pinkHighlight 1s ease-out forwards;
+  animation-delay: 4.2s; /* delay para aparecer após o texto */
+  transform-origin: left; /* anima da esquerda para direita */
+  display: block;
 }
