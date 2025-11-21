@@ -1,12 +1,12 @@
 import Brace from "../../assets/svg/brace.tsx";
 import Selector from "../../assets/svg/selector.tsx";
 import Secondbrace from "../../assets/svg/secondbrace.tsx"
-import PinkSelector from "../../assets/svg/selectorpink.tsx"
+// import PinkSelector from "../../assets/svg/selectorpink.tsx"
 import "../../App.css"; 
 
 export default function Apresentation() {
   return (
-    <div className="w-full min-h-screen mt-6 pl-10 pr-10 pt-24 flex flex-col justify-start items-center" >
+    <div className="w-full  min-h-40 mt-6 pl-10 pr-10 pt-24 flex flex-col justify-start items-center" >
       <div className=" w-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
         <div className="flex flex-row justify-center items-center hello-animate">
           <Brace/>
@@ -39,7 +39,7 @@ export default function Apresentation() {
           Shaping ideas into seamless digital experiences —{" "}
           <span className="relative inline-block concept-text">
             from concept to code
-            <PinkSelector className="animate-pinkHighlight  bottom-0 right-0 -left-4/5 transform translate-x-1/5 " />
+            {/* <PinkSelector className="animate-pinkHighlight  bottom-0 right-0 -left-4/5 transform translate-x-1/5 " /> */}
           </span>
         </p>
       </div>
