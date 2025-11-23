@@ -14,7 +14,8 @@ export default function Topbar() {
   ];
 
   return (
-    <nav className="w-full p-6 md:p-10 flex flex-row justify-between items-center sticky top-0 z-50 ">
+   <nav className="bg-gray-100 w-full p-6 md:p-10 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
+
       {/* LOGO */}
       <div className="text-xl font-silkscreen text-[#2B2B2B]">
         Ana Portfolio
@@ -60,7 +61,7 @@ export default function Topbar() {
 
       {/* MENU MOBILE FULLSCREEN */}
       {menuOpen && (
-        <div className="fixed inset-0 bg-white z-[999] flex flex-col md:hidden">
+        <div className="fixed inset-0 bg-gray-100 flex flex-col md:hidden">
           
           {/* Top row with close button */}
           <div className="w-full flex justify-end p-6">
