@@ -43,7 +43,7 @@ export default function Topbar() {
                 absolute left-1/2 -translate-x-1/2 bottom-[-6px]
                 h-[2px] w-0 bg-blue-600 rounded-full
                 transition-all duration-300
-                group-hover:w-full group-active:w-full
+                group-hover:w-full group-focus:w-full
               "
             />
 
@@ -53,7 +53,8 @@ export default function Topbar() {
                 absolute bottom-[-8px] left-0 w-[2px] h-[8px]
                 bg-blue-600 rounded-full opacity-0
                 transition-opacity duration-300
-                group-hover:opacity-100 group-active:opacity-100
+                group-hover:opacity-100 group-focus:opacity-100
+
               "
             />
             <span
@@ -61,7 +62,8 @@ export default function Topbar() {
                 absolute bottom-[-8px] right-0 w-[2px] h-[8px]
                 bg-blue-600 rounded-full opacity-0
                 transition-opacity duration-300
-                group-hover:opacity-100 group-active:opacity-100
+                group-hover:opacity-100 group-focus:opacity-100
+
               "
             />
           </button>
@@ -107,7 +109,7 @@ export default function Topbar() {
                     absolute left-1/2 -translate-x-1/2 bottom-[-6px]
                     h-[2px] w-0 bg-blue-600 rounded-full
                     transition-all duration-600
-                    group-hover:w-full group-active:w-full
+                    group-hover:w-full group-focus:w-full
                   "
                 />
 
@@ -116,7 +118,7 @@ export default function Topbar() {
                     absolute bottom-[-8px] left-0 w-[2px] h-[8px]
                     bg-blue-600 rounded-full opacity-0
                     transition-opacity duration-600
-                    group-hover:opacity-100 group-active:opacity-100
+                    group-hover:opacity-100 group-focus:opacity-100
                   "
                 />
 
@@ -125,7 +127,7 @@ export default function Topbar() {
                     absolute bottom-[-8px] right-0 w-[2px] h-[8px]
                     bg-blue-600 rounded-full opacity-0
                     transition-opacity duration-600
-                    group-hover:opacity-100 group-active:opacity-100
+                    group-hover:opacity-100 group-focus:opacity-100
                   "
                 />
               </button>
