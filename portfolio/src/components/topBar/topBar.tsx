@@ -106,7 +106,7 @@ export default function Topbar() {
                   className="
                     absolute left-1/2 -translate-x-1/2 bottom-[-6px]
                     h-[2px] w-0 bg-blue-600 rounded-full
-                    transition-all duration-300
+                    transition-all duration-600
                     group-hover:w-full group-active:w-full
                   "
                 />
@@ -115,7 +115,7 @@ export default function Topbar() {
                   className="
                     absolute bottom-[-8px] left-0 w-[2px] h-[8px]
                     bg-blue-600 rounded-full opacity-0
-                    transition-opacity duration-300
+                    transition-opacity duration-600
                     group-hover:opacity-100 group-active:opacity-100
                   "
                 />
@@ -124,7 +124,7 @@ export default function Topbar() {
                   className="
                     absolute bottom-[-8px] right-0 w-[2px] h-[8px]
                     bg-blue-600 rounded-full opacity-0
-                    transition-opacity duration-300
+                    transition-opacity duration-600
                     group-hover:opacity-100 group-active:opacity-100
                   "
                 />
