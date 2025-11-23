@@ -24,31 +24,31 @@ export default function Topbar() {
       {/* MENU DESKTOP */}
       <div className="hidden md:flex gap-6 text-[#2B2B2B]">
         {links.map((link) => (
-          <Link
+         <Link
             key={link.to}
             to={link.to}
-            className="relative text-lg font-spacemono group">
+            tabIndex={0}
+            className="relative text-lg font-spacemono group"
+          >
             {link.label}
 
             {/* Linha azul */}
             <span
-              className="absolute left-1/2 -translate-x-1/2 bottom-[-6px] h-[2px] w-0 bg-blue-600 rounded-full transition-all duration-300 group-hover:w-full group-focus:w-full group-active:w-full
-
-              "
-            ></span>
+              className="absolute left-1/2 -translate-x-1/2 bottom-[-6px] h-[2px] w-0 bg-blue-600 rounded-full 
+              transition-all duration-300 group-hover:w-full group-focus:w-full"
+            />
 
             {/* Risquinhos */}
             <span
-              className="absolute bottom-[-8px] left-0  w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300
-                group-hover:opacity-100 group-focus:opacity-100
-              "
-            ></span>
+              className="absolute bottom-[-8px] left-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 
+              transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"
+            />
             <span
-              className="absolute bottom-[-8px] right-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 group-active:opacity-100
-
-              "
-            ></span>
+              className="absolute bottom-[-8px] right-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 
+              transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"
+            />
           </Link>
+
         ))}
       </div>
 
