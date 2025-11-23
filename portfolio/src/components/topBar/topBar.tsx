@@ -58,31 +58,43 @@ export default function Topbar() {
 
       </button>
 
-      {/* MENU MOBILE DROPDOWN */}
+      {/* MENU MOBILE FULLSCREEN */}
       {menuOpen && (
-        <div className="absolute top-full left-0 w-full flex flex-col items-center gap-4 py-6 md:hidden animate-fade-in"
-        >
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
+        <div className="fixed inset-0 bg-white z-[999] flex flex-col md:hidden">
+          
+          {/* Top row with close button */}
+          <div className="w-full flex justify-end p-6">
+            <button
+              className="text-3xl text-[#2B2B2B]"
               onClick={() => setMenuOpen(false)}
-              className="relative text-lg font-spacemono group">
+              aria-label="Fechar menu"
+            >
+              <IoMdClose />
+            </button>
+          </div>
 
-              {link.label}
+          {/* Links centered */}
+          <div className="flex flex-col items-center justify-center gap-8 flex-1">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMenuOpen(false)}
+                className="relative text-2xl font-spacemono group"
+              >
+                {link.label}
 
-              {/* Linha azul */}
-              <span className="absolute left-1/2 -translate-x-1/2 bottom-[-6px] h-[2px] w-0 bg-blue-600 rounded-full transition-all duration-300 group-hover:w-full group-focus:w-full"></span>
+                <span className="absolute left-1/2 -translate-x-1/2 bottom-[-6px] h-[2px] w-0 bg-blue-600 rounded-full transition-all duration-300 group-hover:w-full"></span>
 
-              {/* Risquinhos */}
-              <span
-                className=" absolute bottom-[-8px] left-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"></span>
-              <span
-                className="absolute bottom-[-8px] right-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"></span>
-            </Link>
-          ))}
+                <span className="absolute bottom-[-8px] left-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+                <span className="absolute bottom-[-8px] right-0 w-[2px] h-[8px] bg-blue-600 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"></span>
+              </Link>
+            ))}
+          </div>
+
         </div>
       )}
+
     </nav>
   );
 }

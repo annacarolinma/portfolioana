@@ -29,7 +29,7 @@ export default function Apresentation() {
  
       <div className="mt-4 text-center md:pt-6 flex items-center justify-center gap-2 opacity-0 animate-fadeInUp">
         <h2 className="text-gray-700 text-xs sm:text-sm md:text-2xl lg:text-4xl font-spacemono">
-          ui/ux designer & fullstack developer
+          ui/ux designer & developer
         </h2>
         <Secondbrace className="w-3 h-3 md:w-6 md:h-6" /> {/* Ajuste tamanho conforme quiser */}
       </div>
