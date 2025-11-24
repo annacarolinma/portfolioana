@@ -9,7 +9,7 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
     <div
       className="
         bg-white rounded-2xl shadow-md overflow-hidden
-        w-64 sm:w-80
+        w-80 sm:w-80
         h-80
         flex flex-col
         transform transition-all duration-300 cursor-pointer
