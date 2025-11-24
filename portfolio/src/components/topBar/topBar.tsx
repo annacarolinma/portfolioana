@@ -24,7 +24,7 @@ export default function Topbar() {
 
       {/* LOGO */}
       <div className="text-xl font-silkscreen text-[#2B2B2B]">
-        Ana Portfolio
+        Ana Carolina
       </div>
 
       {/* MENU DESKTOP */}
@@ -126,7 +126,7 @@ export default function Topbar() {
                   className="
                     absolute bottom-[-8px] right-0 w-[2px] h-[8px]
                     bg-blue-600 rounded-full opacity-0
-                    transition-opacity duration-600
+                    transition-opacity duration-600 
                     group-hover:opacity-100 group-focus:opacity-100
                   "
                 />

@@ -6,7 +6,7 @@ import "../../App.css";
 
 export default function Apresentation() {
   return (
-    <div className="w-full  min-h-40 mt-6 pl-10 pr-10 pt-24 flex flex-col justify-start items-center" >
+    <div className="w-full  min-h-40 mt-6 pl-10 pr-10 pt-8 flex flex-col justify-start items-center" >
       <div className=" w-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
         <div className="flex flex-row justify-center items-center hello-animate">
           <Brace/>

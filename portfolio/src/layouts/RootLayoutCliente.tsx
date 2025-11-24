@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Topbar from "../components/topBar/topBar";
+import Footer from "../components/footer/footer";
 
 interface RootLayoutClienteProps {
   children: ReactNode;
@@ -12,7 +13,7 @@ export default function RootLayoutCliente({ children }: RootLayoutClienteProps) 
       <main className="flex-1">
         {children}
       </main>
-      {/* <Footer /> */}
+        <Footer /> 
     </div>
   );
 }
