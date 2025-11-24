@@ -5,7 +5,7 @@ interface SecondbraceProps {
   color?: string; // para mudar a cor do SVG
 }
 
-const Secondbrace: React.FC<SecondbraceProps> = ({ className, color = "#3B39CE" }) => {
+const Secondbrace: React.FC<SecondbraceProps> = ({ className, color = "#D211EC" }) => {
   return (
     <svg
       viewBox="0 0 15 41"
