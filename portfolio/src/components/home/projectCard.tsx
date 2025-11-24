@@ -9,9 +9,9 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
     <div
       className="
         bg-white rounded-2xl shadow-md overflow-hidden
-        w-80 sm:w-80
+        w-64 sm:w-80
         h-80
-        flex flex-col
+        flex flex-col justify-center items-center
         transform transition-all duration-300 cursor-pointer
         hover:scale-105
       "

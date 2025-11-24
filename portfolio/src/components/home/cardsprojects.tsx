@@ -13,12 +13,12 @@ export default function CardsProject() {
         <div className="w-full flex flex-col justify-around items-start">
             {/* Title */}
             <div className="flex flex-row justify-start items-center">
-                <BraceBlue/>
-                <h1 className="text-xl sm:text-3xl">Projects</h1>
+                    <BraceBlue/>
+                    <h1 className="text-xl sm:text-3xl">Projects</h1>
             </div>
             {/* Div projects */}
-            <div className="w-80 sm:w-full overflow-x-auto scrollbar-hide p-4 h-full flex flex-row justify-around items-start">
-                <div className="flex gap-6 snap-x snap-mandatory px-2">
+            <div className=" w-64 sm:w-full overflow-x-auto scrollbar-hide p-6 h-full">
+                <div className="flex gap-10 snap-x snap-mandatory w-max mx-auto lg:justify-center">
                     <div className="snap-center">
                     <ProjectCard
                         image={starfocusui}
