@@ -12,9 +12,11 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
         w-64 sm:w-80
         h-80
         flex flex-col justify-center items-center
-        transform transition-all duration-300 cursor-pointer
+        transition-all duration-200 ease-out cursor-pointer
         hover:scale-105
+        active:scale-90
       "
+
     >
       {/* Top image with fixed height */}
       <div className="w-full h-64 flex justify-center items-center overflow-hidden">
