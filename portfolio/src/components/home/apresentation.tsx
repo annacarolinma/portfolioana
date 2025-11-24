@@ -10,12 +10,12 @@ export default function Apresentation() {
       <div className=" w-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
         <div className="flex flex-row justify-center items-center hello-animate">
           <Brace/>
-          <h1 className=" text-2xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]" > Hello World,</h1>
+          <h1 className=" text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]" > Hello World,</h1>
         </div>
        
          {/* Container com meu nome + Seletor */}
         <div className="relative flex items-center">
-          <h1 className="text-2xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B] name-animate">
+          <h1 className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B] name-animate">
             I'm Ana
           </h1>
 
@@ -35,7 +35,7 @@ export default function Apresentation() {
       </div>
 
       <div className="relative flex flex-col items-center text-center md:pt-2 pt-2">
-        <p className=" text-gray-700 text-xs sm:text-xs md:text-sm lg:text-lg font-spacemono opacity-0 animate-fadeInUp">
+        <p className=" text-gray-700 text-[10px] sm:text-xs md:text-sm lg:text-lg font-spacemono opacity-0 animate-fadeInUp">
           Shaping ideas into seamless digital experiences —{" "}
           <span className="relative inline-block concept-text">
             from concept to code

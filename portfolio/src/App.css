@@ -98,7 +98,7 @@ html, body, #root {
   }
   100% {
     opacity: 1;
-    transform: translate3d(-10px, -2px, 0) scale(1);
+    transform: translate3d(-2px, -2px, 0) scale(1);
   }
 }
 
