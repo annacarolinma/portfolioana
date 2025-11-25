@@ -66,7 +66,7 @@ export default function Footer() {
         </div>
 
         {/* LOGO */}
-        <div className="text-xl font-silkscreen text-[#2B2B2B]">
+        <div className="text-md sm:text-lg font-silkscreen text-[#2B2B2B]">
             Ana Carolina
         </div>
     </footer>

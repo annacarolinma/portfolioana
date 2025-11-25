@@ -7,17 +7,23 @@ import { IoMdClose, IoMdMenu } from "react-icons/io";
 export default function Topbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
+  const [activeLink, setActiveLink] = useState<string | null>(null);
+
 
   const links = [
     { to: "/", label: "Home" },
-    { to: "/about", label: "About" },
+    { to: "/about", label: "About me" },
     { to: "/projects", label: "Projects" },
   ];
 
   const handleNavigate = (to: string) => {
-    setMenuOpen(false); // fecha o menu mobile
-    setTimeout(() => navigate(to), 150); // deixa a animação aparecer
+    setActiveLink(to); // ativa a animação
+    setTimeout(() => {
+      setMenuOpen(false);
+      navigate(to);
+    }, 200); // tempo para dar pra ver o efeito
   };
+
 
   return (
     <nav className="bg-gray-100 w-full p-6 md:p-10 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
@@ -100,34 +106,38 @@ export default function Topbar() {
               <button
                 key={link.to}
                 onClick={() => handleNavigate(link.to)}
-                className="relative text-2xl font-spacemono group outline-none"
+                className={`
+                  relative text-2xl font-spacemono group outline-none
+                  ${activeLink === link.to ? "active" : ""}
+                `}
               >
+
                 {link.label}
 
                 <span
                   className="
                     absolute left-1/2 -translate-x-1/2 bottom-[-6px]
-                    h-[2px] w-0 bg-blue-600 rounded-full
-                    transition-all duration-600
-                    group-hover:w-full group-focus:w-full
+                    h-[2px] w-0 bg-blue-600 rounded-full hover:bg[#9CA6C3]
+                    transition-all duration-300
+                    group-hover:w-full group-focus:w-full active:w-full
                   "
                 />
 
                 <span
                   className="
                     absolute bottom-[-8px] left-0 w-[2px] h-[8px]
-                    bg-blue-600 rounded-full opacity-0
-                    transition-opacity duration-600
-                    group-hover:opacity-100 group-focus:opacity-100
+                    bg-blue-600 rounded-full opacity-0 hover:bg[#9CA6C3]
+                    transition-opacity duration-300
+                    group-hover:opacity-100 group-focus:opacity-100  active:opacity-100
                   "
                 />
 
                 <span
                   className="
                     absolute bottom-[-8px] right-0 w-[2px] h-[8px]
-                    bg-blue-600 rounded-full opacity-0
-                    transition-opacity duration-600 
-                    group-hover:opacity-100 group-focus:opacity-100
+                    bg-blue-600 rounded-full opacity-0 hover:bg[#9CA6C3]
+                    transition-opacity duration-300 
+                    group-hover:opacity-100 group-focus:opacity-100  active:opacity-100
                   "
                 />
               </button>

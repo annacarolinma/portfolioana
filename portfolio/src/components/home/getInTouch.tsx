@@ -101,7 +101,8 @@ export default function GetInTouch() {
             </div>
 
             <div className="md:col-span-2 flex justify-end">
-              <button className="px-6 py-3 bg-[#1B3AD3] rounded-lg shadow-lg hover:bg-[#142CA6] hover:scale-[1.02] transition-all">
+              <button className="px-6 py-3 bg-[#1B3AD3] rounded-lg shadow-lg hover:bg-[#142CA6] hover:scale-[1.02]  active:bg-[#0F1F7A] active:scale-[0.98] 
+    transition-all">
                 Send Message
               </button>
             </div>
