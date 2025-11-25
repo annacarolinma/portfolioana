@@ -11,7 +11,7 @@ export default function CardsProject() {
   return (
     <div className="w-full min-h-90 mt-6 flex flex-col justify-center items-start" >
          {/* Title */}
-        <div className="flex flex-row justify-start items-start ">
+        <div className="flex flex-row justify-start items-start sm:pl-8">
             <BraceBlue/>
             <h1 className="text-xl sm:text-3xl pb-2">Projects</h1>
         </div>
