@@ -25,7 +25,7 @@ export default function Topbar() {
   };
 
   return (
-    <nav className="bg-gray-100 w-full p-6 md:p-10 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
+    <nav className="bg-gray-100 w-full p-8 md:p-12 md:pl-20 md:pr-20 h-24 pt-2 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
 
       {/* LOGO */}
       <div className="text-xl font-silkscreen text-[#2B2B2B]">

@@ -2,7 +2,7 @@ import './App.css';
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import RootLayoutCliente from "./layouts/RootLayoutCliente";
 import Home from "./pages/Home";
-// import About from "./pages/About";
+import About from "./pages/About";
 // import Projects from "./pages/Projects";
 
 export default function App() {
@@ -11,10 +11,11 @@ export default function App() {
       <RootLayoutCliente>
         <Routes>
           <Route path="/" element={<Home />} /> 
-          {/* <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />  */}
+          <Route path="/about" element={<About />}/>
         </Routes>
       </RootLayoutCliente>
     </BrowserRouter>
   );
 }
+
+{/* <Route path="/projects" element={<Projects />} />  */}
