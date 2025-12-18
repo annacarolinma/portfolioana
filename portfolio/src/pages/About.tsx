@@ -19,12 +19,13 @@ export default function About() {
           />
         </div>
       </div>
-      <div className="w-full h-64 flex flex-col sm:flex-row items-center justify-start pt-6 sm:pt-2">
+      <div className="flex flex-col sm:flex-col items-center justify-start pt-8">
         <Skills />
+        <div ref={ref3} className="fade-section w-full h-full pt-2">
+          <GetInTouch />
+        </div>
       </div>
-      <div ref={ref3} className="fade-section w-full h-full pt-2">
-        <GetInTouch />
-      </div>
+     
     </div>
   );
 }
