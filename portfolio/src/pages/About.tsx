@@ -8,19 +8,21 @@ export default function About() {
    const ref3 = useFadeInOnScroll<HTMLDivElement>();
   
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-start pt-2">
-      <div className="w-full h-full flex flex-row items-center justify-start">
+    <div className="w-full h-full flex flex-col items-center justify-start pt-6 sm:pt-6">
+      <div className="w-full h-full flex flex-col sm:flex-col md:flex-row items-center justify-start pt-6">
         <AboutMe />
-        <div className="min-h-screen w-full flex flex-col justify-center items-center p-2">
+        <div className="h-full w-full flex flex-col justify-center items-center p-2 hello-animate">
           <img
             src={me}
             alt="Me"
-            className="w-full h-full sm:w-full sm:h-full md:w-1/2 md:h-1/2 object-contain"
+            className="w-80 h-80 sm:90 sm:h-90 md:w-1/2 md:h-1/2 object-contain"
           />
         </div>
       </div>
-      <Skills/>
-      <div ref={ref3} className="fade-section w-full pt-8">
+      <div className="w-full h-64 flex flex-col sm:flex-row items-center justify-start pt-6 sm:pt-2">
+        <Skills />
+      </div>
+      <div ref={ref3} className="fade-section w-full h-full pt-2">
         <GetInTouch />
       </div>
     </div>

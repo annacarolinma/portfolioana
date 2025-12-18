@@ -14,7 +14,7 @@ const SelectorAboutme = ({
       viewBox="0 0 541 142"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`h-16 sm:h-12 md:h-33 w-auto ${className}`}
+      className={`h-16 sm:h-20 md:h-20 lg:h-34 w-auto ${className}`}
     >
       {/* Retângulo principal */}
       <rect
