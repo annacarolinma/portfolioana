@@ -11,11 +11,11 @@ export default function Home() {
   return (
     <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12">
 
-      <div ref={ref1} className="fade-section w-full">
+      <div ref={ref1} className="fade-section w-full pb-12">
         <Apresentation />
       </div>
 
-      <div ref={ref2} className="fade-section w-full pt-8">
+      <div ref={ref2} className="fade-section w-full pt-12">
         <CardsProject />
       </div>
 

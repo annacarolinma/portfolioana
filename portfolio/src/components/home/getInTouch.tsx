@@ -18,7 +18,7 @@ export default function GetInTouch() {
             </div>
 
             {/* Email */}
-            <p className="mb-6 break-all text-md sm:text-lg md:text-lg lg:text-4xl pt-6">
+            <p className="mb-6 break-all text-md sm:text-lg md:text-lg lg:text-3xl pt-6">
               <span className="text-pink-400">~› </span>
               carolinamorellichaves@gmail.com
             </p>

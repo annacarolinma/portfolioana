@@ -3,7 +3,7 @@ import SelectorAboutme from "../../assets/svg/braceaboutme";
 
 export default function AboutMe() {
   return (
-    <div className="w-full min-h-24 pl-12 pr-12 flex flex-col justify-start items-start" >
+    <div className="w-full min-h-24 flex flex-col justify-start items-start" >
       <div className="h-32 w-full flex flex-row justify-start items-center p-2 gap-2 text-start flex-wrap sm:flex-row sm:gap-3">
         <div className=" relative flex flex-row items-center justify-center hello-animate">
             <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-8xl font-spacemono text-[#2B2B2B]">

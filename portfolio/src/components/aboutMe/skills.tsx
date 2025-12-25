@@ -13,7 +13,7 @@ const skills = [
 
 export default function Skills() {
   return (
-    <div className="w-full h-full pl-10 pr-10 flex flex-col justify-start items-start" >
+    <div className="w-full h-full flex flex-col justify-start items-start" >
       <div className="w-full h-fullflex flex-col justify-start items-start sm:flex-col">
         <div className="flex flex-col justify-center items-start hello-animate pt-2 pb-6 sm:pb-4">
           <h1 className=" text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]" >Skills</h1>

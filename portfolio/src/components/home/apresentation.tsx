@@ -1,7 +1,7 @@
 import Brace from "../../assets/svg/brace.tsx";
 import Selector from "../../assets/svg/selector.tsx";
 import Secondbrace from "../../assets/svg/secondbrace.tsx"
-// import PinkSelector from "../../assets/svg/selectorpink.tsx"
+import TextType from "./texttype";
 import "../../App.css"; 
 
 export default function Apresentation() {
@@ -10,15 +10,29 @@ export default function Apresentation() {
       <div className=" w-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
         <div className="flex flex-row justify-center items-center hello-animate">
           <Brace/>
-          <h1 className=" text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]" > Hello World,</h1>
+          <TextType
+            as="h1"
+            text="Hello World,"
+            typingSpeed={60}
+            pauseDuration={2000}
+            loop={false}
+            showCursor={false}
+            className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]"
+          />
         </div>
        
          {/* Container com meu nome + Seletor */}
         <div className="relative flex items-center">
-          <h1 className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B] name-animate">
-            I'm Ana
-          </h1>
-
+          <TextType
+            as="h1"
+            text="I'm Ana"
+            typingSpeed={60}           // velocidade de digitação
+            pauseDuration={2000}       // tempo antes de apagar (se loop=true)
+            loop={false}               // não repete
+            showCursor={true}          // mostrar cursor
+            className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]"
+            initialDelay={1300}        // sincroniza com animação do hello
+          />
           {/* Seletor animado */}
           <div className= "selector-animate absolute -right-4 sm:-right-8 md:-right-10 top-1/2 -translate-y-1/2">
             <Selector/>
