@@ -4,7 +4,6 @@ import starfocusui from "../../assets/images/starfocusui.png";
 import orbsui from "../../assets/images/orbsui.png";
 import auroraui from "../../assets/images/auroraui.png";
 
-
 import "../../App.css"; 
 
 export default function CardsProject() {
@@ -25,6 +24,7 @@ export default function CardsProject() {
                         image={starfocusui}
                         title="Starfocus"
                         description="Focus and organization app for kids with ADHD."
+                        link="/starfocus"
                     />
                     </div>
 

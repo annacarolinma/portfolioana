@@ -1,5 +1,7 @@
 import './App.css';
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {Routes, Route, BrowserRouter } from "react-router-dom";
+import CardsProject from "./components/home/cardsprojects";
+import StarfocusPage from "./pages/Starfocus";
 import RootLayoutCliente from "./layouts/RootLayoutCliente";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -12,6 +14,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} /> 
           <Route path="/about" element={<About />}/>
+          <Route path="/" element={<CardsProject />} />
+          <Route path="/starfocus" element={<StarfocusPage />} />
         </Routes>
       </RootLayoutCliente>
     </BrowserRouter>

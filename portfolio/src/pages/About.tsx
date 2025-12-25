@@ -8,7 +8,7 @@ export default function About() {
    const ref3 = useFadeInOnScroll<HTMLDivElement>();
   
   return (
-    <div className="w-full h-full flex flex-col items-center justify-start pt-6 sm:pt-6 p-6">
+    <div className="w-full h-full flex flex-col items-center justify-start pt-6 p-8 sm:pt-20 sm:p-16">
       <div className="w-full h-full flex flex-col sm:flex-col md:flex-row items-center justify-start pt-6">
         <AboutMe />
         <div className="h-full w-full flex flex-col justify-center items-center p-2 hello-animate">

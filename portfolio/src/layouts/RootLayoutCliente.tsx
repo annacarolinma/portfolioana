@@ -8,7 +8,7 @@ interface RootLayoutClienteProps {
 
 export default function RootLayoutCliente({ children }: RootLayoutClienteProps) {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-100 p-12">
+    <div className="flex flex-col min-h-screen bg-gray-100 p-4">
       <Topbar />
       <main className="flex-1">
         {children}

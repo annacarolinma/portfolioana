@@ -1,11 +1,15 @@
+import { Link } from "react-router-dom";
+
+
 interface ProjectCardProps {
   image: string;
   title: string;
   description: string;
+  link?: string; 
 }
 
-const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
-  return (
+const ProjectCard = ({ image, title, description, link }: ProjectCardProps) => {
+  const cardContent = (
     <div
       className="
         bg-white rounded-2xl shadow-md overflow-hidden
@@ -16,9 +20,8 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
         hover:scale-105
         active:scale-90
       "
-
     >
-      {/* Top image with fixed height */}
+    
       <div className="w-full h-64 flex justify-center items-center overflow-hidden">
         <img
           src={image}
@@ -27,7 +30,7 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
         />
       </div>
 
-      {/* Content with fixed height */}
+     
       <div className="h-32 p-4 text-center flex flex-col justify-center items-center">
         <h2 className="text-lg font-semibold text-gray-800 truncate">
           {title}
@@ -39,6 +42,12 @@ const ProjectCard = ({ image, title, description }: ProjectCardProps) => {
       </div>
     </div>
   );
+
+  if (link) {
+    return <Link to={link}>{cardContent}</Link>;
+  }
+
+  return cardContent;
 };
 
 export default ProjectCard;
