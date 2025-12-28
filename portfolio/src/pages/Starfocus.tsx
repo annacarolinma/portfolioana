@@ -1,4 +1,4 @@
-import Underconstructionpana from "../assets/images/Underconstructionpana.png";
+// import Underconstructionpana from "../assets/images/Underconstructionpana.png";
 
 import ProjectCover from "../components/projects/cover";
 import { FaFigma, FaJava } from "react-icons/fa";
