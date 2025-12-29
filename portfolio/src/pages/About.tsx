@@ -19,7 +19,7 @@ export default function About() {
           />
         </div>
       </div>
-      <div className="w-full flex flex-col sm:flex-col items-center justify-start pt-8">
+      <div className=" w-full flex flex-col sm:flex-col items-center justify-start pt-8">
         <Skills />
         <div ref={ref3} className="fade-section w-full h-full pt-2">
           <GetInTouch />

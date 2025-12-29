@@ -9,7 +9,7 @@ export default function Home() {
   const ref3 = useFadeInOnScroll<HTMLDivElement>();
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12">
+    <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12 p-8">
 
       <div ref={ref1} className="fade-section w-full pb-12">
         <Apresentation />

@@ -2,7 +2,7 @@ import { HiArrowUpRight } from "react-icons/hi2";
 
 type Tool = {
   name: string;
-  icon: React.ReactNode; // Pode ser um ícone SVG ou componente React
+  icon: React.ReactNode;
 };
 
 type ProjectCoverProps = {
@@ -10,11 +10,9 @@ type ProjectCoverProps = {
   subtitle?: string;
   tools: Tool[];
   categories: string[]; // Exemplo: ["Academic", "UI/UX Design", "Mobile"]
-  description: React.ReactNode; // Permite textos com formatação (negrito, itálico, links)
+  description: React.ReactNode; 
   role: string;
-  images: string[]; // URLs ou imports das imagens
-  overviewTitle: string;
-  overviewText: React.ReactNode;
+  images: string[]; 
 };
 
 
@@ -25,21 +23,19 @@ export default function ProjectCover({
   categories,
   description,
   role,
-  images,
-  overviewTitle,
-  overviewText,
+  images
 }: ProjectCoverProps) {
   return (
     <div className="w-full h-full project-cover">
         {/* Breadcrumb */}
         <p className="breadcrumb">Portfolio &gt; {title}</p>
         {/* Main content */}
-        <main className="p-16 bg-gray-200 flex flex-col md:flex-row gap-8 w-full h-full">
+        <main className="p-6 sm:p-16 bg-gray-200 flex flex-col sm:flex-col md:flex-row gap-8 w-full h-full">
             {/* Left column */}
-            <section className="flex flex-col w-1/2 h-full">
-                <h2 className="text-2xl mb-4 flex flex-col">
+            <section className="flex flex-col w-full md:w-1/2 h-full p-16 order-2 md:order-1">
+                <h2 className="text-lg md:text-2xl mb-4 flex flex-col">
                     {subtitle && <span>{subtitle} </span>}
-                    <h1 className="text-8xl">{title}</h1>
+                    <h1 className="text-6xl lg:text-8xl">{title}</h1>
                 </h2>
 
                 {/* Tools */}
@@ -49,7 +45,7 @@ export default function ProjectCover({
                         {tools.map((tool) => (
                             <div
                                 key={tool.name}
-                                className="tool-icon bg-[#D2D2D2] w-18 h-18 rounded p-2 shadow flex items-center justify-center"
+                                className="tool-icon bg-[#D2D2D2] w-12 h-12 sm:w-14 sm:h-14 lg:w-18 lg:h-18 rounded p-2 shadow flex items-center justify-center"
                                 title={tool.name}
                             >
                                 {tool.icon}
@@ -64,7 +60,7 @@ export default function ProjectCover({
                     {categories.map((cat) => (
                         <span
                         key={cat}
-                        className="category px-4 py-1 border-2 border-black rounded-full font-medium hover:bg-black hover:text-white transition rounded-full text-sm cursor-default flex items-center gap-1"
+                        className="category px-4 py-1 border-2 border-black font-medium hover:bg-black hover:text-white transition rounded-full text-sm cursor-default flex items-center gap-1"
                         >
                         <HiArrowUpRight className="text-lg sm:text-xl" />
                         {cat}
@@ -73,7 +69,7 @@ export default function ProjectCover({
                 </div>
                 {/* Description */}
                 <div className="description flex flex-col w-full text-sm pt-8 mb-4 gap-4">
-                    <h2 className="text-2xl font-bold">Description:</h2>
+                    <h2 className="text-xl sm:text-2xl font-bold">Description:</h2>
                     <p>{description}</p>
                     
                 </div>
@@ -86,23 +82,22 @@ export default function ProjectCover({
             </section>
 
             {/* Right column - Images */}
-            <section className="images w-1/2 flex gap-6 justify-center">
+            <section className="
+                images 
+                w-full md:w-1/2 
+                flex gap-6 justify-center md:items-center
+                order-1 md:order-2
+                ">
                 {images.map((src, index) => (
                     <img
                     key={index}
                     src={src}
                     alt={`${title} screenshot ${index + 1}`}
-                    className="w-3/4 h-auto"
+                    className="md:w-5/6 lg:w-4/5 sm:h-64 md:h-64 lg:h-auto h-64"
                     />
                 ))}
             </section>
         </main>
-
-        {/* Footer - Overview */}
-        <footer className="overview p-8 bg-gray-900 text-white">
-            <h3 className="text-xl font-bold mb-4">{overviewTitle}</h3>
-            <p className="text-sm">{overviewText}</p>
-        </footer>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import "../../App.css";
 
 export default function GetInTouch() {
   return (
-    <div className="w-full flex justify-center mt-10 px-4">
+    <div className="w-full flex justify-center mt-10">
       {/* CONTAINER CENTRALIZADO */}
       <div className="bg-[#1f2333] text-white rounded-xl p-8 w-full">
 
@@ -50,6 +50,15 @@ export default function GetInTouch() {
                 className="relative group w-fit cursor-pointer text-md sm:text-lg md:text-lg lg:text-4xl"
               >
                 Behance
+                <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+
+               <a
+                href="https://www.instagram.com/watasyhayo_/?igsh=MW0wemIyZmprNTM0aQ%3D%3D&utm_source=qr#"
+                target="_blank"
+                className="relative group w-fit cursor-pointer text-md sm:text-lg md:text-lg lg:text-4xl"
+              >
+                Instagram
                 <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-pink-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
 

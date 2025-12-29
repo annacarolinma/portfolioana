@@ -4,6 +4,7 @@ import ProjectCover from "../components/projects/cover";
 import { FaFigma, FaJava } from "react-icons/fa";
 import { SiAdobeillustrator, SiKotlin } from "react-icons/si";
 import loginandhomestar from "../assets/images/loginandhomestar.png"
+import ProjectOverview from "../components/projects/projectOverview";
 
 export default function StarfocusPage() {
   const tools = [
@@ -16,33 +17,52 @@ export default function StarfocusPage() {
   return (
     <div className="bg-purple-500 w-full h-full items-center flex flex-col justify-center pt-10">
 
-        <ProjectCover
-            title="Starfocus"
-            subtitle="study case:"
-            tools={tools}
-            categories={["Academic", "UI/UX design", "Mobile", "Android Studio"]}
-            description={
-                <>
-                A gamified mobile app designed to <em>help children with ADHD</em> stay
-                organized and focused through interactive tasks and rewards.
-                Developed as a university project combining UI/UX design and full-stack
-                development.
-                </>
-            }
-            role="UI/UX Designer and Front-End & Back-End Developer."
-            images={[loginandhomestar]}
-            overviewTitle="Project overview"
-            overviewText={
-                <>
-                This app was developed as an academic project to address a real need
-                for a specific target audience: <em>children with ADHD</em>. It was
-                designed to help them stay organized in an engaging and dynamic way.
-                Rather than being just another task manager, the app transforms daily
-                activities into a fun and rewarding experience through a gamified
-                system.
-                </>
-            }
-        />
+      <ProjectCover
+          title="Starfocus"
+          subtitle="study case:"
+          tools={tools}
+          categories={["Academic", "UI/UX design", "Mobile", "Android Studio"]}
+          description={
+              <>
+              A gamified mobile app designed to <em>help children with ADHD</em> stay
+              organized and focused through interactive tasks and rewards.
+              Developed as a university project combining UI/UX design and full-stack
+              development.
+              </>
+          }
+          role="UI/UX Designer and Front-End & Back-End Developer."
+          images={[loginandhomestar]}
+      />
+      <ProjectOverview
+        overviewTitle="Project overview"
+        overviewText={
+            <>
+            This app was developed as an academic project to address a real need
+            for a specific target audience: <em className="text-[#D211EC] italic font-semibold">children with ADHD</em>. 
+            It was designed to help them stay organized in an engaging and dynamic way.
+            Rather than being just another task manager, the app transforms daily
+            activities into a fun and rewarding experience through a gamified
+            system.
+            </>
+        }
+        thechallenge={
+          <>
+          The main challenge was to create a digital solution that truly engages 
+          children with ADHD, helping them stay focused and organized despite common difficulties 
+          such as distraction and lack of routine. Our team drew inspiration from personal experiences 
+          and real stories to better understand their daily struggles and design a meaningful solution.
+          </> 
+        }
+        goal={
+          <>
+          The primary goal was interactive immersion to provide children with ADHD a playful and engaging 
+          experience that motivates them to complete everyday tasks with enjoyment. We aimed to combine 
+          structured task management with quick rewards and positive reinforcement to build 
+          consistent, productive habits.
+          </>
+        }
+        
+      />
 
     </div>
 
