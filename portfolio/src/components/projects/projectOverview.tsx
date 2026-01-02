@@ -16,15 +16,17 @@ export default function ProjectOverview({
       
         {/* TOP OVERVIEW */}
         <div className="w-full bg-gray-900 text-white px-2 py-2 sm:px-16 sm:py-16">
-            <div className="w-full pl-16 pr-16 p-6 flex flex-col md:flex-row justify-start items-center">
+            <div className="w-full pl-16 pr-16 p-6 flex flex-col md:flex-row justify-start items-center gap-4">
 
-                <h2 className="text-3xl sm:text-4xl font-bold w-90">
-                    {overviewTitle}
-                </h2>
+                <div className="flex flex-col md:flex-row gap-4">
+                    <h2 className="text-3xl sm:text-4xl font-bold w-90">
+                        {overviewTitle}
+                    </h2>
 
-                <p className="text-sm sm:text-base sm:text-justify w-full">
-                    {overviewText}
-                </p>
+                    <p className="text-sm sm:text-base sm:text-justify w-full">
+                        {overviewText}
+                    </p>
+                </div>
                 
             </div>
         </div>
