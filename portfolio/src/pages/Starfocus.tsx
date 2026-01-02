@@ -5,8 +5,16 @@ import { FaFigma, FaJava } from "react-icons/fa";
 import { SiAdobeillustrator, SiKotlin } from "react-icons/si";
 import loginandhomestar from "../assets/images/loginandhomestar.png"
 import ProjectOverview from "../components/projects/projectOverview";
+import Steps from "../components/projects/steps";
+import { useRef } from "react";
 
 export default function StarfocusPage() {
+
+  const researchRef = useRef<HTMLDivElement>(null);
+  const ideationRef = useRef<HTMLDivElement>(null);
+  const prototypeRef = useRef<HTMLDivElement>(null);
+  const conclusionRef = useRef<HTMLDivElement>(null);
+
   const tools = [
     { name: "Figma", icon: <FaFigma size={32} /> },
     { name: "Adobe Illustrator", icon: <SiAdobeillustrator size={32} /> },
@@ -63,7 +71,37 @@ export default function StarfocusPage() {
         }
         
       />
+      <Steps
+        onStepChange={(step) => {
+          const map = {
+            1: researchRef,
+            2: ideationRef,
+            3: prototypeRef,
+            4: conclusionRef,
+          };
 
+          map[step as keyof typeof map]?.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }}
+      />
+
+      <div ref={researchRef}>
+        {/* <ResearchSection /> */}
+      </div>
+
+      <div ref={ideationRef}>
+        {/* <IdeationSection /> */}
+      </div>
+
+      <div ref={prototypeRef}>
+        {/* <PrototypesSection /> */}
+      </div>
+
+      <div ref={conclusionRef}>
+        {/* <ConclusionSection /> */}
+      </div>
     </div>
 
   );
