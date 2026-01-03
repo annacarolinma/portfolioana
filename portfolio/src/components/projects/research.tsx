@@ -1,3 +1,7 @@
+type ResearchChart = {
+  value: number;
+  label: React.ReactNode;
+};
 
 type ResearchProps = {
   ResearchText: React.ReactNode;
@@ -5,8 +9,15 @@ type ResearchProps = {
   Symptons: React.ReactNode;
   types: React.ReactNode;
   dailylife: React.ReactNode;
+  charts?: ResearchChart[];
   firstSource?: React.ReactNode;
   secondSource?: React.ReactNode;
+  cognitiveTitle?: React.ReactNode;
+  cognitiveText?: React.ReactNode;
+  emotionalTitle?: React.ReactNode;
+  emotionalText?: React.ReactNode;
+  socialTitle?: React.ReactNode;
+  socialText?: React.ReactNode;
 };
 
 export default function Research({
@@ -15,155 +26,175 @@ export default function Research({
   Symptons,
   types,
   dailylife,
+  charts,
   firstSource,
-secondSource,
+  secondSource,
+  cognitiveTitle,
+  cognitiveText,
+  emotionalTitle,
+  emotionalText,
+  socialTitle,
+  socialText,
 }: ResearchProps) {
   return (
-    <section className="w-full h-full">
+    <section className="w-full">
 
-        {/* TOP OVERVIEW */}
-        <div className="w-full bg-gray-100 text-[#1B1E23] px-2 py-2 sm:px-16 sm:py-16">
-            <div className="pl-12 pr-12 p-6 flex flex-col justify-start items-center gap-4 w-full">
+      {/* TOP OVERVIEW */}
+      <div className="w-full bg-gray-100 text-[#1B1E23] px-6 py-12 sm:px-16 sm:py-16">
 
-                <div className="flex flex-col gap-2">
-                    <h2 className="text-3xl sm:text-4xl font-bold w-full">
-                        1. Research
-                    </h2>
+        {/* TITLE + TEXT */}
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="text-2xl sm:text-4xl font-bold w-full text-start sm:text-left">
+            1. Research
+          </h2>
 
-                    <p className="text-sm sm:text-base text-justify pt-4 w-full md:w-1/2 ">
-                        {ResearchText}
-                    </p>
-                </div>
-            </div>
-            {/* INSIGHTS */}
-            <div className="pl-12 pr-12 p-6 w-full">
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 w-full items-start">
-
-                {/* LEFT — TEXT */}
-                <div className="flex flex-col w-full">
-                <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
-                    Insights
-                </h4>
-
-                <p className="pt-2 text-sm font-bold italic">
-                    Definition and Symptoms
-                </p>
-
-                <div className="text-sm sm:text-base text-justify pt-4">
-                    {Definition}
-                </div>
-
-                <p className="pt-6 text-sm">
-                    Common symptoms in children include:
-                </p>
-
-                <div className="text-sm sm:text-base pt-2">
-                    {Symptons}
-                </div>
-
-                <p className="pt-6 text-sm">
-                    Types of ADHD
-                </p>
-
-                <div className="text-sm sm:text-base pt-2">
-                    {types}
-                </div>
-
-                <p className="pt-6 text-sm">
-                    Daily Life Impacts
-                </p>
-
-                <div className="text-sm sm:text-base pt-2">
-                    {dailylife}
-                </div>
-                </div>
-
-                {/* RIGHT — CHARTS */}
-                <div className="flex flex-col gap-12">
-
-                {/* Chart 1 */}
-                <div className="flex items-center gap-6">
-                    <div className="relative w-32 h-32 shrink-0">
-                    <svg width="128" height="128">
-                        <circle cx="64" cy="64" r="50" stroke="#1E2230" strokeWidth="14" fill="none" />
-                        <circle
-                        cx="64"
-                        cy="64"
-                        r="50"
-                        stroke="#1B3AD3"
-                        strokeWidth="14"
-                        fill="none"
-                        strokeDasharray="314"
-                        strokeDashoffset="293"
-                        strokeLinecap="round"
-                        transform="rotate(-90 64 64)"
-                        />
-                    </svg>
-
-                    <span className="absolute -top-2 right-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        6,5%
-                    </span>
-                    <span className="absolute bottom-2 left-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        93,5%
-                    </span>
-                    </div>
-
-                    <div className="relative">
-                    <div className="bg-gradient-to-r from-[#EEF1FF] to-[#8A9CFF] p-6 rounded-2xl max-w-xs text-sm">
-                        • Around 5%–8% of the global population is diagnosed with ADHD, roughly 400 million people. (World)
-                    </div>
-                    <div className="absolute inset-0 translate-x-3 translate-y-3 bg-[#1B3AD3] rounded-2xl -z-10" />
-                    </div>
-                </div>
-
-                {/* Chart 2 */}
-                <div className="flex items-center gap-6">
-                    <div className="relative w-32 h-32 shrink-0">
-                    <svg width="128" height="128">
-                        <circle cx="64" cy="64" r="50" stroke="#1E2230" strokeWidth="14" fill="none" />
-                        <circle
-                        cx="64"
-                        cy="64"
-                        r="50"
-                        stroke="#1B3AD3"
-                        strokeWidth="14"
-                        fill="none"
-                        strokeDasharray="314"
-                        strokeDashoffset="290"
-                        strokeLinecap="round"
-                        transform="rotate(-90 64 64)"
-                        />
-                    </svg>
-
-                    <span className="absolute -top-2 right-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        7,6%
-                    </span>
-                    <span className="absolute bottom-2 left-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        92,4%
-                    </span>
-                    </div>
-
-                    <div className="relative">
-                    <div className="bg-gradient-to-r from-[#EEF1FF] to-[#8A9CFF] p-6 rounded-2xl max-w-xs text-sm">
-                        • 7.6% of children and adolescents aged 6–17 are diagnosed with ADHD. (Brazil)
-                    </div>
-                    <div className="absolute inset-0 translate-x-3 translate-y-3 bg-[#1B3AD3] rounded-2xl -z-10" />
-                    </div>
-                </div>
-
-                </div>
-
-            </div>
-            </div>
-
-            {/* SOURCES */}
-            <div className="pt-10 pl-12 pr-12 flex flex-col sm:flex-row gap-10 text-sm">
-                <p>{firstSource}</p>
-                <p>{secondSource}</p>
-            </div>
-
+          <p className="text-sm sm:text-base text-justify p-8 w-full sm:w-1/2">
+            {ResearchText}
+          </p>
         </div>
+
+        {/* INSIGHTS */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-16 p-8 w-full items-center">
+
+          {/* LEFT — TEXT */}
+          <div className="flex flex-col w-full">
+            <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+              Insights
+            </h4>
+
+            <p className="pt-4 text-sm font-bold italic">
+              Definition and Symptoms
+            </p>
+
+            <div className="text-sm sm:text-base text-justify pt-4">
+              {Definition}
+            </div>
+
+            <p className="pt-6 text-sm">
+              Common symptoms in children include:
+            </p>
+
+            <div className="text-sm sm:text-base pt-2">
+              {Symptons}
+            </div>
+
+            <p className="pt-6 text-sm">
+              Types of ADHD
+            </p>
+
+            <div className="text-sm sm:text-base pt-2">
+              {types}
+            </div>
+
+            <p className="pt-6 text-sm">
+              Daily Life Impacts
+            </p>
+
+            <div className="text-sm sm:text-base pt-2">
+              {dailylife}
+            </div>
+          </div>
+
+          {/* RIGHT — CHARTS */}
+          {charts && (
+            <div className="flex flex-col items-center justify-center gap-12 w-full">
+              {charts.map((chart, index) => {
+                const circumference = 314;
+                const filled = (chart.value / 100) * circumference;
+                const empty = circumference - filled;
+
+                return (
+                  <div
+                    key={index}
+                    className="flex flex-col sm:flex-row items-center gap-6 w-full justify-center"
+                  >
+                    {/* Donut */}
+                    <div className="relative w-32 h-32 shrink-0">
+                      <svg width="128" height="128">
+                        <circle
+                          cx="64"
+                          cy="64"
+                          r="50"
+                          stroke="#1E2230"
+                          strokeWidth="22"
+                          fill="none"
+                        />
+                        <circle
+                          cx="64"
+                          cy="64"
+                          r="50"
+                          stroke="#1B3AD3"
+                          strokeWidth="22"
+                          fill="none"
+                          strokeDasharray={`${filled} ${empty}`}
+                          strokeLinecap="round"
+                          transform="rotate(-90 64 64)"
+                        />
+                      </svg>
+
+                      <span className="absolute -top-2 right-0 bg-black text-white text-xs px-2 py-1 rounded-full">
+                        {chart.value}%
+                      </span>
+                    </div>
+
+                    {/* Glass Card */}
+                    <div className="relative w-full max-w-xs sm:max-w-sm">
+                      <div className="absolute inset-0 translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
+                      <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+                        • {chart.label}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* SOURCES */}
+        <div className="mt-16 flex flex-col sm:flex-row gap-10 text-sm">
+          <p>{firstSource}</p>
+          <p>{secondSource}</p>
+        </div>
+
+        {/* PAIN POINTS */}
+        <div className="mt-20 flex flex-col gap-10">
+          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold text-center sm:text-left">
+            Pain Points
+          </h4>
+
+          <div className="flex flex-col md:flex-row w-full items-center justify-center gap-8">
+
+            {/* Cognitive */}
+            <div className="relative w-full max-w-xs">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
+              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+                <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
+                <p className="text-[#FFFFFF]">{cognitiveText}</p>
+              </div>
+            </div>
+
+            {/* Emotional */}
+            <div className="relative w-full max-w-xs">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
+              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+                <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
+                <p className="text-[#FFFFFF]">{emotionalText}</p>
+              </div>
+            </div>
+
+            {/* Social */}
+            <div className="relative w-full max-w-xs">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
+              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+                <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
+                <p className="text-[#FFFFFF]">{socialText}</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

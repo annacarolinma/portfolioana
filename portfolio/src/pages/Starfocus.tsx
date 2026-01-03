@@ -24,6 +24,18 @@ export default function StarfocusPage() {
     { name: "Java", icon: <FaJava size={32} /> },
   ];
 
+  const researchCharts = [
+    {
+      value: 6.5,
+      label: "Around 5%–8% of the global population is diagnosed with ADHD, roughly 400 million people. (World)",
+    },
+    {
+      value: 7.6,
+      label: "7.6% of children and adolescents aged 6–17 are diagnosed with ADHD. (Brazil)",
+    },
+  ];
+
+
   return (
     <div className="bg-purple-500 w-full h-full items-center flex flex-col justify-center pt-10">
 
@@ -140,6 +152,8 @@ export default function StarfocusPage() {
               </li>
             </ul>
           }
+
+          //SOURCES ABOUT THE SEARCH
           firstSource={
           <>
             <span className="text-[#1B3AD3] font-semibold">
@@ -171,6 +185,30 @@ export default function StarfocusPage() {
             >
               https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade
             </a>
+          </>
+        }
+
+        // CHARTS
+        charts={researchCharts}
+
+        // PAIN POINTS
+        cognitiveTitle={"Cognitive challenges"}
+        cognitiveText={
+          <>
+            Difficulty maintaining attention,impulsivity, disorganization.
+          </>
+        }
+
+        emotionalTitle={"Emotional impact"}
+        emotionalText={
+          <>
+             Low motivation, frustration, low self-esteem
+          </>
+        }
+        socialTitle={"Social academic"}
+        socialText={
+          <>
+             Struggles with schoolwork and peer interactions.
           </>
         }
         />
