@@ -14,10 +14,10 @@ export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
   return (
     <section className="w-full h-full">
         <div className="w-full bg-gray-900 text-white px-4 py-12 sm:px-16 sm:py-16">
-            <div className="pl-2 pr-2 pt-2 pb-2 w-full flex flex-col sm:flex-row gap-10 md:gap-26">
+            <div className="pl-4 pr-4 pt-2 pb-2 w-full flex flex-col sm:flex-row gap-10 md:gap-26">
 
                 {/* Title */}
-                <div className="flex flex-row gap-2 items-start">
+                <div className="flex flex-row gap-2 items-start pl-4 sm:pl-1">
                     <h2 className="text-3xl sm:text-4xl font-bold w-full sm:w-32">
                     My design process
                     </h2>
@@ -34,7 +34,7 @@ export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
                         {/* Circle + label */}
                         <div className="flex flex-col items-center">
                         <div
-                            className={`w-8 h-8 lg:w-16 lg:h-16 rounded-full flex items-center justify-center font-bold transition
+                            className={`w-6 h-6 lg:w-16 lg:h-16 rounded-full flex items-center justify-center font-bold transition
                             ${
                                 step.id <= currentStep
                                 ? "bg-white text-gray-900"

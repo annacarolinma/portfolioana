@@ -7,6 +7,8 @@ import loginandhomestar from "../assets/images/loginandhomestar.png"
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
 import { useRef } from "react";
+import Research from "../components/projects/research";
+
 
 export default function StarfocusPage() {
 
@@ -88,7 +90,90 @@ export default function StarfocusPage() {
       />
 
       <div ref={researchRef}>
-        {/* <ResearchSection /> */}
+        <Research 
+          ResearchText=
+          {<>
+            We observed the daily routines of children with ADHD to identify challenges, pain points, and motivational factors.
+            In addition, we conducted desk research, reviewing articles, studies, and existing apps to understand best practices
+            in gamification, attention support, and engagement strategies. Insights on attention, impulsivity, and motivation guided
+            the design of a gamified, engaging app tailored to their needs.
+          </>} 
+          Definition={
+            <>  
+            Attention Deficit Hyperactivity Disorder (ADHD) is a neurodevelopmental disorder characterized by 
+            inattention, hyperactivity, and impulsivity.
+            </>
+          }
+          Symptons={
+            <ul className="list-disc pl-5 space-y-1">
+              <li>Difficulty maintaining focus on long tasks</li>
+              <li>Forgetting instructions or school materials</li>
+              <li>Restlessness and impulsivity</li>
+              <li>Difficulty following routines</li>
+            </ul>
+          }
+
+          types={
+            <ul className="list-disc pl-5 space-y-1">
+              <li>
+                <strong>Predominantly Inattentive:</strong> Difficulty maintaining attention
+              </li>
+              <li>
+                <strong>Predominantly Hyperactive-Impulsive:</strong> Hyperactivity and impulsivity
+              </li>
+              <li>
+                <strong>Combined Presentation:</strong> Combination of both types
+              </li>
+            </ul>
+          }
+
+          dailylife={
+            <ul className="list-disc pl-5 space-y-1">
+              <li>
+                <strong>Academic:</strong> Delays and difficulty completing tasks
+              </li>
+              <li>
+                <strong>Social:</strong> Frustration with rules and challenges interacting with peers
+              </li>
+              <li>
+                <strong>Habits:</strong> Difficulty organizing daily activities
+              </li>
+            </ul>
+          }
+          firstSource={
+          <>
+            <span className="text-[#1B3AD3] font-semibold">
+              Brazilian Institute Pensi. About Attention Deficit Hyperactivity Disorder (ADHD). 2023.
+            </span>
+            <br />
+            <a
+              href="https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-all hover:underline"
+            >
+              https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah
+            </a>
+          </>
+        }
+
+        secondSource={
+          <>
+            <span className="text-[#1B3AD3] font-semibold">
+              Brazilian Ministry of Health. Between 5% and 8% of the world population has ADHD. gov.br, 2022.
+            </span>
+            <br />
+            <a
+              href="https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="break-all hover:underline"
+            >
+              https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade
+            </a>
+          </>
+        }
+        />
       </div>
 
       <div ref={ideationRef}>
@@ -102,6 +187,8 @@ export default function StarfocusPage() {
       <div ref={conclusionRef}>
         {/* <ConclusionSection /> */}
       </div>
+
+      
     </div>
 
   );
