@@ -24,7 +24,7 @@ export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
                 </div>
 
                 {/* Steps */}
-                <div className="flex flex-colitems-center justify-center w-full mt-6 gap-4 lg:pl-24">
+                <div className="flex flex-colitems-center justify-center w-full mt-6 sm:gap-4 lg:pl-24">
                     {steps.map((step, index) => (
                     <div
                         key={step.id}

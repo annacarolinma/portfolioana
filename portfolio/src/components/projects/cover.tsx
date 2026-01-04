@@ -32,10 +32,10 @@ export default function ProjectCover({
         {/* Main content */}
         <main className="p-6 sm:p-16 bg-gray-200 flex flex-col sm:flex-col md:flex-row gap-8 w-full h-full">
             {/* Left column */}
-            <section className="flex flex-col w-full md:w-1/2 h-full p-16 order-2 md:order-1">
+            <section className="flex flex-col w-full md:w-1/2 h-full p-6 sm:p-16 order-2 md:order-1">
                 <h2 className="text-lg md:text-2xl mb-4 flex flex-col">
                     {subtitle && <span>{subtitle} </span>}
-                    <h1 className="text-6xl lg:text-8xl">{title}</h1>
+                    <h1 className="text-5xl lg:text-8xl">{title}</h1>
                 </h2>
 
                 {/* Tools */}
