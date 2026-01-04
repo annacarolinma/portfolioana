@@ -7,7 +7,7 @@ export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
   const steps = [
     { id: 1, label: "Research" },
     { id: 2, label: "Ideation" },
-    { id: 3, label: "Prototypes" },
+    { id: 3, label: "Prototype" },
     { id: 4, label: "Conclusion" },
   ];
 

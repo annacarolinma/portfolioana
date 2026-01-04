@@ -37,7 +37,7 @@ export default function StarfocusPage() {
 
 
   return (
-    <div className="bg-purple-500 w-full h-full items-center flex flex-col justify-center pt-10">
+    <div className="w-full h-full items-center flex flex-col justify-center pt-10">
 
       <ProjectCover
           title="Starfocus"

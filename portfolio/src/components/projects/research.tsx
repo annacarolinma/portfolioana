@@ -37,10 +37,9 @@ export default function Research({
   socialText,
 }: ResearchProps) {
   return (
-    <section className="w-full">
-
+    <>
       {/* TOP OVERVIEW */}
-      <div className="w-full bg-gray-100 text-[#1B1E23] px-6 py-12 sm:px-16 sm:py-16">
+      <div className="w-full text-[#1B1E23] px-6 py-12 sm:px-16 sm:py-16">
 
         {/* TITLE + TEXT */}
         <div className="flex flex-col items-start gap-4">
@@ -195,6 +194,6 @@ export default function Research({
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }
