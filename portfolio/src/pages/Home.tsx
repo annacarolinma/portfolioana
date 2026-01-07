@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12 p-8">
 
-      <div ref={ref1} className="fade-section w-full pb-12">
+      <div ref={ref1} className="fade-section w-full pb-12 pt-8">
         <Apresentation />
       </div>
 
