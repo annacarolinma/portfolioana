@@ -1,3 +1,5 @@
+import PersonasSection from "./personas/personasSection";
+
 type ResearchChart = {
   value: number;
   label: React.ReactNode;
@@ -21,6 +23,7 @@ type ResearchProps = {
   cognitiveIcon?: React.ReactNode;
   emotionalIcon?: React.ReactNode;
   socialIcon?: React.ReactNode;
+  userneeds?: React.ReactNode;
 };
 
 export default function Research({
@@ -41,6 +44,7 @@ export default function Research({
   cognitiveIcon,
   emotionalIcon,
   socialIcon,
+  userneeds,
 }: ResearchProps) {
   return (
     <>
@@ -48,7 +52,7 @@ export default function Research({
       <div className="w-full text-[#1B1E23] px-6 py-12 sm:px-16 sm:py-16">
 
         {/* TITLE + TEXT */}
-        <div className="flex flex-col items-start gap-4">
+        <div className="w-full flex flex-col items-start gap-4">
           <h2 className="text-2xl sm:text-4xl font-bold w-full text-start sm:text-left">
             1. Research
           </h2>
@@ -223,13 +227,23 @@ export default function Research({
           </h4>
 
           {/* User needs and persona */}
-          <div className="flex flex-col md:flex-row">
-            <h3 className=" w-90  text-sm font-bold">
+          <div className="flex flex-col md:flex-row gap-6">
+            <h3 className="w-90 text-md font-bold">
                 User needs
             </h3>
-            <p className="text-sm sm:text-base text-justify w-full">
-                
+            <p className="text-sm sm:text-base text-justify w-full md:pl-8">
+                {userneeds}
             </p>
+          </div>
+          <div className="w-full flex flex-col gap-6">
+            <h3 className="w-90 text-md font-bold">
+                Persona
+            </h3>
+            <div className="w-full">
+              <div className="flex justify-center items-center lg:pl-30">
+                <PersonasSection />
+              </div>
+            </div>
           </div>
         </div>
       </div>

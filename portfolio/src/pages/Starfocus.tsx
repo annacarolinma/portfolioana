@@ -215,7 +215,12 @@ export default function StarfocusPage() {
         cognitiveIcon={<MdOutlinePsychology size={80} className="text-white/90" />}
         emotionalIcon={<FaHeart size={80} className="text-white/90" />}
         socialIcon={<MdOutlineSchool  size={80} className="text-white/90" />}
-
+        userneeds={
+          <>
+            The app fosters motivation, quick rewards, guided organization, engaging interactions, 
+            and a sense of belonging, while visual and auditory feedback reinforces progress and achievements.
+          </>
+        }
         />
       </div>
 
@@ -251,3 +256,4 @@ export default function StarfocusPage() {
 //         </div>
 //     );
 // }
+
