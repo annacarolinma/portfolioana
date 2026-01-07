@@ -18,6 +18,9 @@ type ResearchProps = {
   emotionalText?: React.ReactNode;
   socialTitle?: React.ReactNode;
   socialText?: React.ReactNode;
+  cognitiveIcon?: React.ReactNode;
+  emotionalIcon?: React.ReactNode;
+  socialIcon?: React.ReactNode;
 };
 
 export default function Research({
@@ -35,6 +38,9 @@ export default function Research({
   emotionalText,
   socialTitle,
   socialText,
+  cognitiveIcon,
+  emotionalIcon,
+  socialIcon,
 }: ResearchProps) {
   return (
     <>
@@ -151,46 +157,79 @@ export default function Research({
         </div>
 
         {/* SOURCES */}
-        <div className="mt-16 flex flex-col sm:flex-row gap-10 text-sm">
+        <div className="mt-16 flex flex-col sm:flex-row gap-10 pl-8 text-sm">
           <p>{firstSource}</p>
           <p>{secondSource}</p>
         </div>
 
         {/* PAIN POINTS */}
-        <div className="mt-20 flex flex-col gap-10">
-          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold text-center sm:text-left">
+        <div className="mt-20 flex flex-col gap-10 p-8">
+          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
             Pain Points
           </h4>
 
-          <div className="flex flex-col md:flex-row w-full items-center justify-center gap-8">
+          <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
 
             {/* Cognitive */}
-            <div className="relative w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
-              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+            <div className="relative h-80 md:h-98 w-full max-w-xs ">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
+              <div className="gap-6 relative h-80 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
-                <p className="text-[#FFFFFF]">{cognitiveText}</p>
+                {cognitiveIcon && (
+                  <div className="mb-3 flex flex-col justify-center items-center">
+                    {cognitiveIcon}
+                  </div>
+                )}
+                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{cognitiveText}</p>
               </div>
             </div>
 
             {/* Emotional */}
-            <div className="relative w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
-              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+            <div className="relative md:h-98 h-80 w-full max-w-xs">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
+              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
-                <p className="text-[#FFFFFF]">{emotionalText}</p>
+                {emotionalIcon && (
+                  <div className="mb-3 flex flex-col text-center justify-center items-center">
+                    {emotionalIcon}
+                  </div>
+                )}
+                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{emotionalText}</p>
               </div>
             </div>
 
             {/* Social */}
-            <div className="relative w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
-              <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+            <div className="relative md:h-98 h-80 w-full max-w-xs">
+              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
+              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
-                <p className="text-[#FFFFFF]">{socialText}</p>
+                {socialIcon && (
+                  <div className="mb-3 flex flex-col justify-center items-center">
+                    {socialIcon}
+                  </div>
+                )}
+                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{socialText}</p>
               </div>
             </div>
+          </div>
 
+          
+        </div>
+
+        {/* TARGET AUDIENCE */}
+        <div className="mt-20 flex flex-col gap-10 p-8">
+          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
+            Identify the Target Audience
+          </h4>
+
+          {/* User needs and persona */}
+          <div className="flex flex-col md:flex-row">
+            <h3 className=" w-90  text-sm font-bold">
+                User needs
+            </h3>
+            <p className="text-sm sm:text-base text-justify w-full">
+                
+            </p>
           </div>
         </div>
       </div>

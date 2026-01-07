@@ -1,13 +1,14 @@
 // import Underconstructionpana from "../assets/images/Underconstructionpana.png";
 
 import ProjectCover from "../components/projects/cover";
-import { FaFigma, FaJava } from "react-icons/fa";
+import { FaFigma, FaJava, FaHeart } from "react-icons/fa";
 import { SiAdobeillustrator, SiKotlin } from "react-icons/si";
 import loginandhomestar from "../assets/images/loginandhomestar.png"
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
 import { useRef } from "react";
 import Research from "../components/projects/research";
+import { MdOutlinePsychology , MdOutlineSchool  } from "react-icons/md";
 
 
 export default function StarfocusPage() {
@@ -211,6 +212,10 @@ export default function StarfocusPage() {
              Struggles with schoolwork and peer interactions.
           </>
         }
+        cognitiveIcon={<MdOutlinePsychology size={80} className="text-white/90" />}
+        emotionalIcon={<FaHeart size={80} className="text-white/90" />}
+        socialIcon={<MdOutlineSchool  size={80} className="text-white/90" />}
+
         />
       </div>
 
