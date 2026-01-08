@@ -6,7 +6,7 @@ interface PersonaCardProps {
 
 export default function PersonaCard({ persona }: PersonaCardProps) {
   return (
-    <div className="w-full max-w-md lg:max-w-4xl bg-[#1E2230] text-white rounded-3xl p-6 sm:p-10 flex flex-col justify-center items-center lg:flex-row gap-10
+    <div className="w-full bg-[#1E2230] max-w-[92vw] md:max-w-3xl text-white rounded-3xl p-6 sm:p-10 flex flex-col justify-center items-center lg:flex-row gap-10
 ">
 
       {/* LEFT COLUMN */}

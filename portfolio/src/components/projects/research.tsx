@@ -49,7 +49,7 @@ export default function Research({
   return (
     <>
       {/* TOP OVERVIEW */}
-      <div className="w-full text-[#1B1E23] px-6 py-12 sm:px-16 sm:py-16">
+      <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:px-16 md:py-16 box-border">
 
         {/* TITLE + TEXT */}
         <div className="w-full flex flex-col items-start gap-4">
@@ -240,7 +240,7 @@ export default function Research({
                 Persona
             </h3>
             <div className="w-full">
-              <div className="flex justify-center items-center lg:pl-30">
+              <div className="flex justify-center items-center w-full">
                 <PersonasSection />
               </div>
             </div>
