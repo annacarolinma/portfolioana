@@ -8,11 +8,11 @@ type IdeationGoal = {
 };
 
 type IdeationProps = {
-  Ideationtext: React.ReactNode;
-  projectGoals: React.ReactNode;
-  goals: IdeationGoal[];
-  userFlows: UserFlow[];
-  prototypeLow?: PrototypeLow[];
+    Ideationtext: React.ReactNode;
+    projectGoals: React.ReactNode;
+    goals: readonly IdeationGoal[];
+    userFlows: readonly UserFlow[];
+    prototypeLow?: readonly PrototypeLow[];
 };
 
 type UserFlow = {
