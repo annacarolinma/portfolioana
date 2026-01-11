@@ -1,14 +1,17 @@
 // import Underconstructionpana from "../assets/images/Underconstructionpana.png";
 
 import ProjectCover from "../components/projects/cover";
-import { FaFigma, FaJava, FaHeart } from "react-icons/fa";
+import { FaFigma, FaJava } from "react-icons/fa";
 import { SiAdobeillustrator, SiKotlin } from "react-icons/si";
-import loginandhomestar from "../assets/images/loginandhomestar.png"
+import homeandlogincover from "../assets/images/homeandlogincover.png"
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
 import { useRef } from "react";
 import Research from "../components/projects/research";
-import { MdOutlinePsychology , MdOutlineSchool  } from "react-icons/md";
+import { researchData } from "../data/starfocus/research";
+import { ideationData } from "../data/starfocus/ideation";
+import Ideation from "../components/projects/ideation";
+import { ideationGoals } from "../data/starfocus/ideationGoals";
 
 
 export default function StarfocusPage() {
@@ -23,17 +26,6 @@ export default function StarfocusPage() {
     { name: "Adobe Illustrator", icon: <SiAdobeillustrator size={32} /> },
     { name: "Kotlin", icon: <SiKotlin size={32} /> },
     { name: "Java", icon: <FaJava size={32} /> },
-  ];
-
-  const researchCharts = [
-    {
-      value: 6.5,
-      label: "Around 5%–8% of the global population is diagnosed with ADHD, roughly 400 million people. (World)",
-    },
-    {
-      value: 7.6,
-      label: "7.6% of children and adolescents aged 6–17 are diagnosed with ADHD. (Brazil)",
-    },
   ];
 
 
@@ -54,7 +46,7 @@ export default function StarfocusPage() {
               </>
           }
           role="UI/UX Designer and Front-End & Back-End Developer."
-          images={[loginandhomestar]}
+          images={[homeandlogincover]}
       />
       <ProjectOverview
         overviewTitle="Project overview"
@@ -103,129 +95,40 @@ export default function StarfocusPage() {
       />
 
       <div ref={researchRef}>
-        <Research 
-          ResearchText=
-          {<>
-            We observed the daily routines of children with ADHD to identify challenges, pain points, and motivational factors.
-            In addition, we conducted desk research, reviewing articles, studies, and existing apps to understand best practices
-            in gamification, attention support, and engagement strategies. Insights on attention, impulsivity, and motivation guided
-            the design of a gamified, engaging app tailored to their needs.
-          </>} 
-          Definition={
-            <>  
-            Attention Deficit Hyperactivity Disorder (ADHD) is a neurodevelopmental disorder characterized by 
-            inattention, hyperactivity, and impulsivity.
-            </>
-          }
-          Symptons={
-            <ul className="list-disc pl-5 space-y-1">
-              <li>Difficulty maintaining focus on long tasks</li>
-              <li>Forgetting instructions or school materials</li>
-              <li>Restlessness and impulsivity</li>
-              <li>Difficulty following routines</li>
-            </ul>
-          }
+        <Research
+          ResearchText={researchData.intro}
+          Definition={researchData.definition}
+          Symptons={researchData.symptoms}
+          types={researchData.types}
+          dailylife={researchData.dailyLife}
+          charts={researchData.charts}
+          firstSource={researchData.sources.first}
+          secondSource={researchData.sources.second}
 
-          types={
-            <ul className="list-disc pl-5 space-y-1">
-              <li>
-                <strong>Predominantly Inattentive:</strong> Difficulty maintaining attention
-              </li>
-              <li>
-                <strong>Predominantly Hyperactive-Impulsive:</strong> Hyperactivity and impulsivity
-              </li>
-              <li>
-                <strong>Combined Presentation:</strong> Combination of both types
-              </li>
-            </ul>
-          }
+          cognitiveTitle={researchData.painPoints[0].title}
+          cognitiveText={researchData.painPoints[0].text}
+          cognitiveIcon={researchData.painPoints[0].icon}
 
-          dailylife={
-            <ul className="list-disc pl-5 space-y-1">
-              <li>
-                <strong>Academic:</strong> Delays and difficulty completing tasks
-              </li>
-              <li>
-                <strong>Social:</strong> Frustration with rules and challenges interacting with peers
-              </li>
-              <li>
-                <strong>Habits:</strong> Difficulty organizing daily activities
-              </li>
-            </ul>
-          }
+          emotionalTitle={researchData.painPoints[1].title}
+          emotionalText={researchData.painPoints[1].text}
+          emotionalIcon={researchData.painPoints[1].icon}
 
-          //SOURCES ABOUT THE SEARCH
-          firstSource={
-          <>
-            <span className="text-[#1B3AD3] font-semibold">
-              Brazilian Institute Pensi. About Attention Deficit Hyperactivity Disorder (ADHD). 2023.
-            </span>
-            <br />
-            <a
-              href="https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="break-all hover:underline"
-            >
-              https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah
-            </a>
-          </>
-        }
+          socialTitle={researchData.painPoints[2].title}
+          socialText={researchData.painPoints[2].text}
+          socialIcon={researchData.painPoints[2].icon}
 
-        secondSource={
-          <>
-            <span className="text-[#1B3AD3] font-semibold">
-              Brazilian Ministry of Health. Between 5% and 8% of the world population has ADHD. gov.br, 2022.
-            </span>
-            <br />
-            <a
-              href="https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="break-all hover:underline"
-            >
-              https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade
-            </a>
-          </>
-        }
-
-        // CHARTS
-        charts={researchCharts}
-
-        // PAIN POINTS
-        cognitiveTitle={"Cognitive challenges"}
-        cognitiveText={
-          <>
-            Difficulty maintaining attention,impulsivity, disorganization.
-          </>
-        }
-
-        emotionalTitle={"Emotional impact"}
-        emotionalText={
-          <>
-             Low motivation, frustration, low self-esteem
-          </>
-        }
-        socialTitle={"Social academic"}
-        socialText={
-          <>
-             Struggles with schoolwork and peer interactions.
-          </>
-        }
-        cognitiveIcon={<MdOutlinePsychology size={80} className="text-white/90" />}
-        emotionalIcon={<FaHeart size={80} className="text-white/90" />}
-        socialIcon={<MdOutlineSchool  size={80} className="text-white/90" />}
-        userneeds={
-          <>
-            The app fosters motivation, quick rewards, guided organization, engaging interactions, 
-            and a sense of belonging, while visual and auditory feedback reinforces progress and achievements.
-          </>
-        }
+          userneeds={researchData.userNeeds}
         />
       </div>
 
       <div ref={ideationRef}>
-        {/* <IdeationSection /> */}
+        <Ideation
+          Ideationtext={ideationData.Ideationtext}
+          projectGoals={ideationData.projectGoals}
+          goals={ideationGoals.goals}
+          userFlows={ideationData.userFlows}
+          prototypeLow={ideationData.prototypeLow}
+        />
       </div>
 
       <div ref={prototypeRef}>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import PersonaCard from "./personaCard";
-import { personas } from "../../../data/starfocus/personas";
+import { personas } from "../../../../data/starfocus/personas";
 
 export default function PersonasSection() {
   const [current, setCurrent] = useState(0);

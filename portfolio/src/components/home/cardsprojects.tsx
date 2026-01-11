@@ -8,7 +8,7 @@ import "../../App.css";
 
 export default function CardsProject() {
   return (
-    <div className="w-full min-h-90 mt-6 flex flex-col justify-center items-start" >
+    <div className="w-full h-full mt-6 flex flex-col justify-center items-start" >
          {/* Title */}
         <div className="flex flex-row justify-start items-start sm:pl-8">
             <BraceBlue/>
@@ -17,7 +17,7 @@ export default function CardsProject() {
         <div className="w-full flex flex-col justify-between items-center sm:items-start p-4">
            
             {/* Div projects */}
-            <div className="w-84 flex flex-row justify-start sm:w-full overflow-x-auto scrollbar-hide p-2 h-full pt-4">
+            <div className="w-84 flex flex-row justify-start sm:w-full overflow-x-auto scrollbar-hide p-6 h-full pt-4">
                 <div className="flex gap-10 snap-x snap-mandatory w-max mx-auto lg:justify-center">
                     <div className="snap-center">
                     <ProjectCard
@@ -33,6 +33,7 @@ export default function CardsProject() {
                         image={orbsui}
                         title="Orbs"
                         description="Personal Finance Management App."
+                        link="/orbs"
                     />
                     </div>
 
@@ -41,6 +42,7 @@ export default function CardsProject() {
                         image={auroraui}
                         title="Aurora"
                         description="Load more projects..."
+                        link="/aurora"
                     />
                     </div>
                 </div>

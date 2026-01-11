@@ -1,8 +1,8 @@
-import PersonasSection from "./personas/personasSection";
+import PersonasSection from "./starfocus/personas/personasSection";
 
-type ResearchChart = {
-  value: number;
-  label: React.ReactNode;
+export type ResearchChart = {
+  readonly value: number;
+  readonly label: React.ReactNode;
 };
 
 type ResearchProps = {
@@ -11,7 +11,7 @@ type ResearchProps = {
   Symptons: React.ReactNode;
   types: React.ReactNode;
   dailylife: React.ReactNode;
-  charts?: ResearchChart[];
+  charts?: readonly ResearchChart[];
   firstSource?: React.ReactNode;
   secondSource?: React.ReactNode;
   cognitiveTitle?: React.ReactNode;
@@ -49,7 +49,7 @@ export default function Research({
   return (
     <>
       {/* TOP OVERVIEW */}
-      <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:px-16 md:py-16 box-border">
+      <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:p-18 box-border">
 
         {/* TITLE + TEXT */}
         <div className="w-full flex flex-col items-start gap-4">

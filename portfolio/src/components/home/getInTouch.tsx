@@ -54,7 +54,7 @@ export default function GetInTouch() {
               </a>
 
                <a
-                href="https://www.instagram.com/watasyhayo_/?igsh=MW0wemIyZmprNTM0aQ%3D%3D&utm_source=qr#"
+                href="https://www.instagram.com/anach.design/?igsh=MW0wemIyZmprNTM0aQ%3D%3D&utm_source=qr"
                 target="_blank"
                 className="relative group w-fit cursor-pointer text-md sm:text-lg md:text-lg lg:text-4xl"
               >
