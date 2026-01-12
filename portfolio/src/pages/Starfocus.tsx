@@ -30,7 +30,7 @@ export default function StarfocusPage() {
 
 
   return (
-    <div className="w-full h-full items-center flex flex-col justify-center pt-10">
+    <div className="w-full min-h-screen items-center flex flex-col justify-center pt-10 p-2">
 
       <ProjectCover
           title="Starfocus"
@@ -92,7 +92,7 @@ export default function StarfocusPage() {
             block: "start",
           });
         }}
-      />
+      /> 
 
       <div ref={researchRef}>
         <Research
@@ -145,18 +145,4 @@ export default function StarfocusPage() {
   );
 }
 
-
-// export default function StarfocusPage() {
-//     return (
-//         <div className="p-4 w-full h-full items-center flex flex-col justify-center">
-//             <h1 className="text-3xl font-bold">Starfocus</h1>
-//             <img 
-//                 src={Underconstructionpana} 
-//                 alt="Under construction" 
-//                 className="h-1/2 w-1/2 object-cover rounded-lg"
-//             />
-//             <p className="text-2xl">Under construction.</p>
-//         </div>
-//     );
-// }
 

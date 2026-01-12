@@ -12,7 +12,7 @@ const ProjectCard = ({ image, title, description, link }: ProjectCardProps) => {
   const cardContent = (
     <div
       className="
-        bg-white rounded-2xl shadow-md overflow-hidden
+        bg-[#1B1E23] rounded-2xl shadow-md overflow-hidden
         w-64 sm:w-80
         h-80
         flex flex-col justify-center items-center
@@ -32,11 +32,11 @@ const ProjectCard = ({ image, title, description, link }: ProjectCardProps) => {
 
      
       <div className="h-32 p-4 text-center flex flex-col justify-center items-center">
-        <h2 className="text-lg font-semibold text-gray-800 truncate">
+        <h2 className="text-lg font-semibold text-white truncate">
           {title}
         </h2>
 
-        <p className="text-gray-500 text-sm mt-2 text-center line-clamp-3">
+        <p className="text-white text-sm mt-2 text-center line-clamp-3">
           {description}
         </p>
       </div>

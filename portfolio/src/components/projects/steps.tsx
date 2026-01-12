@@ -13,7 +13,7 @@ export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
 
   return (
     <section className="w-full h-full">
-        <div className="w-full bg-gray-900 text-white px-4 py-12 sm:px-16 sm:py-16">
+        <div className="w-full  text-white px-4 py-12 sm:px-16 sm:py-16">
             <div className="pl-4 pr-4 pt-2 pb-2 w-full flex flex-col sm:flex-row gap-10 md:gap-26">
 
                 {/* Title */}

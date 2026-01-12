@@ -25,15 +25,15 @@ export default function Topbar() {
   };
 
   return (
-    <nav className="bg-gray-100 w-full p-8 md:p-12 md:pl-20 md:pr-20 h-24 pt-2 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
+    <nav className="w-full  p-8 md:p-12 md:pl-20 md:pr-20 h-24 pt-2 flex flex-row justify-between items-center fixed top-0 left-0 z-50">
 
       {/* LOGO */}
-      <div className="text-xl font-silkscreen text-[#2B2B2B]">
+      <div className="text-xl font-silkscreen text-[#D9D9D9]">
         Ana Carolina
       </div>
 
       {/* MENU DESKTOP */}
-      <div className="hidden md:flex gap-6 text-[#2B2B2B]">
+      <div className="hidden md:flex gap-6 text-[#D9D9D9]">
         {links.map((link) => (
           <button
             key={link.to}
@@ -76,7 +76,7 @@ export default function Topbar() {
 
       {/* BOTÃO MOBILE */}
       <button
-        className="md:hidden text-2xl text-[#2B2B2B]"
+        className="md:hidden text-2xl text-[#D9D9D9]"
         onClick={() => setMenuOpen(!menuOpen)}
       >
         {menuOpen ? <IoMdClose /> : <IoMdMenu />}
@@ -84,11 +84,11 @@ export default function Topbar() {
 
       {/* MENU MOBILE */}
       {menuOpen && (
-        <div className="fixed inset-0 bg-gray-100 flex flex-col md:hidden z-[999]">
+        <div className="fixed inset-0 bg-[#1E2130] flex flex-col md:hidden z-[999]">
 
           <div className="w-full flex justify-end p-6">
             <button
-              className="text-3xl text-[#2B2B2B]"
+              className="text-3xl text-[#D9D9D9]"
               onClick={() => setMenuOpen(false)}
             >
               <IoMdClose />

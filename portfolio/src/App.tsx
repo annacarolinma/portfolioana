@@ -1,27 +1,62 @@
 import './App.css';
-import {Routes, Route, BrowserRouter } from "react-router-dom";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
 import CardsProject from "./components/home/cardsprojects";
 import StarfocusPage from "./pages/Starfocus";
 import RootLayoutCliente from "./layouts/RootLayoutCliente";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import OrbsPage from './pages/Orbs';
-// import Projects from "./pages/Projects";
 
 export default function App() {
   return (
     <BrowserRouter>
-      <RootLayoutCliente>
-        <Routes>
-          <Route path="/" element={<Home />} /> 
-          <Route path="/about" element={<About />}/>
-          <Route path="/" element={<CardsProject />} />
-          <Route path="/starfocus" element={<StarfocusPage />} />
-          <Route path="/orbs" element={<OrbsPage />} />
-        </Routes>
-      </RootLayoutCliente>
+      <Routes>
+        {/* Rota Home com background */}
+        <Route 
+          path="/" 
+          element={
+            <RootLayoutCliente showBackground={true}>
+              <Home />
+            </RootLayoutCliente>
+          } 
+        />
+
+        {/* Outras rotas sem background */}
+        <Route 
+          path="/about" 
+          element={
+            <RootLayoutCliente>
+              <About />
+            </RootLayoutCliente>
+          } 
+        />
+        <Route 
+          path="/starfocus" 
+          element={
+            <RootLayoutCliente>
+              <StarfocusPage />
+            </RootLayoutCliente>
+          } 
+        />
+        <Route 
+          path="/orbs" 
+          element={
+            <RootLayoutCliente>
+              <OrbsPage />
+            </RootLayoutCliente>
+          } 
+        />
+
+        {/* Exemplo de rota extra */}
+        <Route 
+          path="/cards" 
+          element={
+            <RootLayoutCliente>
+              <CardsProject />
+            </RootLayoutCliente>
+          } 
+        />
+      </Routes>
     </BrowserRouter>
   );
 }
-
-{/* <Route path="/projects" element={<Projects />} />  */}

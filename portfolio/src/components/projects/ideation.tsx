@@ -34,7 +34,7 @@ export default function Ideation({
 }: IdeationProps) {
     const [zoomImage, setZoomImage] = useState<string | null>(null);
   return (
-    <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:p-18 box-border ">
+    <div className="w-full text-white max-w-full overflow-x-hidden px-4 py-12 md:p-18 box-border ">
 
       {/* Title + text */}
       <div className="w-full flex flex-col items-start gap-4">
@@ -95,11 +95,11 @@ export default function Ideation({
                 </h4>
 
                 {prototypeLow && (
-                    <div className="bg-amber-200 mt-8 w-full overflow-x-auto flex gap-6 snap-x snap-mandatory">
+                    <div className="mt-8 w-full overflow-x-auto flex gap-6 snap-x snap-mandatory">
                         {prototypeLow.map((item) => (
                             <div
                                 key={item.title}
-                                className="bg-[#1B1E23] w-3/5 sm:w-full rounded-2xl flex-shrink-0 cursor-zoom-in snap-start flex flex-col items-start p-4"
+                                className=" w-3/5 sm:w-full rounded-2xl flex-shrink-0 cursor-zoom-in snap-start flex flex-col items-start p-4"
                                 >
                                 {/* Título acima da imagem */}
                                 <h4 className="text-white font-bold mb-2">{item.title}</h4>

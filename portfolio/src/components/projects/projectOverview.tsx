@@ -15,7 +15,7 @@ export default function ProjectOverview({
     <section className="w-full h-full">
       
         {/* TOP OVERVIEW */}
-        <div className="w-full bg-gray-900 text-white px-2 py-2 sm:px-16 sm:py-16">
+        <div className="w-full text-white px-2 py-2 sm:px-16 sm:py-16">
             <div className="w-full pl-16 pr-16 p-6 flex flex-col md:flex-row justify-start items-center gap-4">
 
                 <div className="flex flex-col md:flex-row gap-4">
@@ -32,7 +32,7 @@ export default function ProjectOverview({
         </div>
 
         {/* BOTTOM SECTIONS */}
-        <div className="w-full bg-gray-100 px-2 py-12 sm:px-16">
+        <div className="w-full px-2 py-12 sm:px-16">
 
             <div className="w-full flex flex-col pl-16 pr-16 p-4 gap-8 justify-start items-center">
                 {/* Challenge */}

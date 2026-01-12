@@ -1,4 +1,4 @@
-import PersonasSection from "./starfocus/personas/personasSection";
+
 
 export type ResearchChart = {
   readonly value: number;
@@ -49,7 +49,7 @@ export default function Research({
   return (
     <>
       {/* TOP OVERVIEW */}
-      <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:p-18 box-border">
+      <div className="w-full text-white px-4 py-6 md:p-18 ">
 
         {/* TITLE + TEXT */}
         <div className="w-full flex flex-col items-start gap-4">
@@ -63,7 +63,7 @@ export default function Research({
         </div>
 
         {/* INSIGHTS */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-16 p-8 w-full items-center">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 p-8 w-full items-center">
 
           {/* LEFT — TEXT */}
           <div className="flex flex-col w-full">
@@ -124,7 +124,7 @@ export default function Research({
                           cx="64"
                           cy="64"
                           r="50"
-                          stroke="#1E2230"
+                          stroke="#E3E3E3"
                           strokeWidth="22"
                           fill="none"
                         />
@@ -148,8 +148,8 @@ export default function Research({
 
                     {/* Glass Card */}
                     <div className="relative w-full max-w-xs sm:max-w-sm">
-                      <div className="absolute inset-0 translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
-                      <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
+                      
+                      <div className="relative p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
                         • {chart.label}
                       </div>
                     </div>
@@ -176,8 +176,8 @@ export default function Research({
 
             {/* Cognitive */}
             <div className="relative h-80 md:h-98 w-full max-w-xs ">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative h-80 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
+              
+              <div className="gap-6 relative h-80 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
                 {cognitiveIcon && (
                   <div className="mb-3 flex flex-col justify-center items-center">
@@ -190,8 +190,8 @@ export default function Research({
 
             {/* Emotional */}
             <div className="relative md:h-98 h-80 w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
+              
+              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
                 {emotionalIcon && (
                   <div className="mb-3 flex flex-col text-center justify-center items-center">
@@ -204,8 +204,8 @@ export default function Research({
 
             {/* Social */}
             <div className="relative md:h-98 h-80 w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
+              
+              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
                 <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
                 {socialIcon && (
                   <div className="mb-3 flex flex-col justify-center items-center">
@@ -220,31 +220,22 @@ export default function Research({
           
         </div>
 
-        {/* TARGET AUDIENCE */}
-        <div className="mt-20 flex flex-col gap-10 p-8">
+        
+        <div className="w-full mt-20 flex flex-col gap-10 p-8">
           <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
             Identify the Target Audience
           </h4>
 
-          {/* User needs and persona */}
-          <div className="flex flex-col md:flex-row gap-6">
-            <h3 className="w-90 text-md font-bold">
+          {/* User needs */}
+          <div className="flex flex-col md:flex-col gap-6">
+            <h3 className="w-full max-w-full text-md font-bold">
                 User needs
             </h3>
-            <p className="text-sm sm:text-base text-justify w-full md:pl-8">
+            <p className="lg:w-3/5 text-sm sm:text-base text-justify w-full">
                 {userneeds}
             </p>
           </div>
-          <div className="w-full flex flex-col gap-6">
-            <h3 className="w-90 text-md font-bold">
-                Persona
-            </h3>
-            <div className="w-full">
-              <div className="flex justify-center items-center w-full">
-                <PersonasSection />
-              </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </>

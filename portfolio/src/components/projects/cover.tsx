@@ -27,10 +27,8 @@ export default function ProjectCover({
 }: ProjectCoverProps) {
   return (
     <div className="w-full h-full project-cover">
-        {/* Breadcrumb */}
-        <p className="breadcrumb">Portfolio &gt; {title}</p>
         {/* Main content */}
-        <main className="p-6 sm:p-16 flex flex-col sm:flex-col md:flex-row gap-8 w-full h-full">
+        <main className="p-6 md:p-16 flex flex-col sm:flex-col md:flex-row gap-8 w-full h-full">
             {/* Left column */}
             <section className="flex flex-col w-full md:w-1/2 h-full p-6 sm:p-16 order-2 md:order-1">
                 <h2 className="text-lg md:text-2xl mb-4 flex flex-col">
@@ -45,7 +43,7 @@ export default function ProjectCover({
                         {tools.map((tool) => (
                             <div
                                 key={tool.name}
-                                className="tool-icon bg-[#D2D2D2] w-12 h-12 sm:w-14 sm:h-14 lg:w-18 lg:h-18 rounded p-2 shadow flex items-center justify-center"
+                                className="tool-icon border-1 border-white/10 w-12 h-12 sm:w-14 sm:h-14 lg:w-18 lg:h-18 rounded-2xl p-2 shadow flex items-center justify-center"
                                 title={tool.name}
                             >
                                 {tool.icon}
@@ -56,11 +54,11 @@ export default function ProjectCover({
                 </div>
 
                 {/* Categories */}
-                <div className="categories flex flex-wrap gap-4 mb-2 w-90 pt-2">
+                <div className="categories flex flex-wrap gap-4 mb-2 w-64 pt-2">
                     {categories.map((cat) => (
                         <span
                         key={cat}
-                        className="category px-4 py-1 border-2 border-black font-medium hover:bg-black hover:text-white transition rounded-full text-sm cursor-default flex items-center gap-1"
+                        className="category px-4 py-1 border-2 border-white font-medium hover:bg-white hover:text-black transition rounded-full text-sm cursor-default flex items-center gap-1"
                         >
                         <HiArrowUpRight className="text-lg sm:text-xl" />
                         {cat}
@@ -68,7 +66,7 @@ export default function ProjectCover({
                     ))}
                 </div>
                 {/* Description */}
-                <div className="description flex flex-col w-full text-sm pt-8 mb-4 gap-4">
+                <div className="description flex flex-col w-full text-sm pt-8 mb-4 gap-4 ">
                     <h2 className="text-xl sm:text-2xl font-bold">Description:</h2>
                     <p>{description}</p>
                     
@@ -86,14 +84,14 @@ export default function ProjectCover({
                 images 
                 w-full md:w-1/2 
                 flex gap-6 justify-center md:items-center
-                order-1 md:order-2
+                order-1 md:order-20
                 ">
                 {images.map((src, index) => (
                     <img
                     key={index}
                     src={src}
                     alt={`${title} screenshot ${index + 1}`}
-                    className="md:w-5/6 lg:w-4/5 sm:h-64 md:h-64 lg:h-auto h-64"
+                    className="max-w-full md:w-5/6 lg:w-4/5 sm:h-64 md:h-64 lg:h-auto h-64"
                     />
                 ))}
             </section>
