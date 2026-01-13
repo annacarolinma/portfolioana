@@ -12,6 +12,10 @@ import { researchData } from "../data/starfocus/research";
 import { ideationData } from "../data/starfocus/ideation";
 import Ideation from "../components/projects/ideation";
 import { ideationGoals } from "../data/starfocus/ideationGoals";
+import Prototypes from "../components/projects/prototypes";
+import { prototypesData } from "../data/starfocus/prototypes";
+import Conclusion from "../components/projects/conclusion";
+import { conclusionData } from "../data/starfocus/conclusion";
 
 
 export default function StarfocusPage() {
@@ -30,7 +34,7 @@ export default function StarfocusPage() {
 
 
   return (
-    <div className="w-full min-h-screen items-center flex flex-col justify-center pt-10 p-2">
+    <div className="w-full min-h-screen items-center flex flex-col justify-center pt-10 p-6 md:p-12">
 
       <ProjectCover
           title="Starfocus"
@@ -48,18 +52,13 @@ export default function StarfocusPage() {
           role="UI/UX Designer and Front-End & Back-End Developer."
           images={[homeandlogincover]}
       />
+
+      <div className="w-full max-w-7xl my-16 flex justify-center">
+        <div className="w-full h-px bg-white/30 shadow-[0_0_12px_rgba(255,255,255,0.25)]" />
+      </div>
+
+
       <ProjectOverview
-        overviewTitle="Project overview"
-        overviewText={
-            <>
-            This app was developed as an academic project to address a real need
-            for a specific target audience: <em className="text-[#D211EC] italic font-semibold">children with ADHD</em>. 
-            It was designed to help them stay organized in an engaging and dynamic way.
-            Rather than being just another task manager, the app transforms daily
-            activities into a fun and rewarding experience through a gamified
-            system.
-            </>
-        }
         thechallenge={
           <>
           The main challenge was to create a digital solution that truly engages 
@@ -78,6 +77,7 @@ export default function StarfocusPage() {
         }
         
       />
+
       <Steps
         onStepChange={(step) => {
           const map = {
@@ -121,22 +121,39 @@ export default function StarfocusPage() {
         />
       </div>
 
+      
+      <div className="w-full max-w-7xl my-16 flex justify-center">
+        <div className="w-full h-px bg-white/30 shadow-[0_0_12px_rgba(255,255,255,0.25)]" />
+      </div>
+
       <div ref={ideationRef}>
         <Ideation
           Ideationtext={ideationData.Ideationtext}
           projectGoals={ideationData.projectGoals}
           goals={ideationGoals.goals}
           userFlows={ideationData.userFlows}
-          prototypeLow={ideationData.prototypeLow}
         />
       </div>
 
+      <div className="w-full max-w-7xl my-16 flex justify-center">
+        <div className="w-full h-px bg-white/30 shadow-[0_0_12px_rgba(255,255,255,0.25)]" />
+      </div>
+
       <div ref={prototypeRef}>
-        {/* <PrototypesSection /> */}
+        <Prototypes 
+          Prototypetext={prototypesData.Prototypetext}
+          HighFidelity={prototypesData.highFidelity}
+        />
+      </div>
+
+      <div className="w-full max-w-7xl my-16 flex justify-center">
+        <div className="w-full h-px bg-white/30 shadow-[0_0_12px_rgba(255,255,255,0.25)]" />
       </div>
 
       <div ref={conclusionRef}>
-        {/* <ConclusionSection /> */}
+        <Conclusion 
+          Conclusiotext={conclusionData.conclusiontext}
+        />
       </div>
 
       

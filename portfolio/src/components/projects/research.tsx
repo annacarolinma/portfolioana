@@ -44,29 +44,28 @@ export default function Research({
   cognitiveIcon,
   emotionalIcon,
   socialIcon,
-  userneeds,
 }: ResearchProps) {
   return (
     <>
       {/* TOP OVERVIEW */}
-      <div className="w-full text-white px-4 py-6 md:p-18 ">
+      <div className="w-full text-white px-4 py-6 mb-8">
 
         {/* TITLE + TEXT */}
-        <div className="w-full flex flex-col items-start gap-4">
-          <h2 className="text-2xl sm:text-4xl font-bold w-full text-start sm:text-left">
+        <div className="w-full flex flex-col items-center justify-center gap-4">
+          <h2 className="text-2xl flex items-center justify-center sm:text-4xl font-bold w-full">
             1. Research
           </h2>
 
-          <p className="text-sm sm:text-base text-justify p-8 w-full sm:w-1/2">
+          <p className="text-sm sm:text-base text-justify items-center justify-center p-8 w-full sm:w-3/4">
             {ResearchText}
           </p>
         </div>
 
         {/* INSIGHTS */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6 p-8 w-full items-center">
+        <div className="mt-10 flex flex-col lg:flex-row gap-12 p-8 sm:w-full items-center justify-center">
 
           {/* LEFT — TEXT */}
-          <div className="flex flex-col w-full">
+          <div className="flex flex-col w-full lg:w-1/2 max-w-3xl">
             <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
               Insights
             </h4>
@@ -104,138 +103,85 @@ export default function Research({
             </div>
           </div>
 
-          {/* RIGHT — CHARTS */}
+          {/* RIGHT — INFO CARDS */}
           {charts && (
-            <div className="flex flex-col items-center justify-center gap-12 w-full">
-              {charts.map((chart, index) => {
-                const circumference = 314;
-                const filled = (chart.value / 100) * circumference;
-                const empty = circumference - filled;
+            <div className="flex flex-col items-center justify-center gap-6 w-full lg:w-1/2 max-w-md">
+              
+              {/* Card 1 */}
+              <div className="w-full p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
+                • {charts[0]?.label}
+              </div>
 
-                return (
-                  <div
-                    key={index}
-                    className="flex flex-col sm:flex-row items-center gap-6 w-full justify-center"
-                  >
-                    {/* Donut */}
-                    <div className="relative w-32 h-32 shrink-0">
-                      <svg width="128" height="128">
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r="50"
-                          stroke="#E3E3E3"
-                          strokeWidth="22"
-                          fill="none"
-                        />
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r="50"
-                          stroke="#1B3AD3"
-                          strokeWidth="22"
-                          fill="none"
-                          strokeDasharray={`${filled} ${empty}`}
-                          strokeLinecap="round"
-                          transform="rotate(-90 64 64)"
-                        />
-                      </svg>
+              {/* Card 2 */}
+              <div className="w-full p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
+                • {charts[1]?.label}
+              </div>
 
-                      <span className="absolute -top-2 right-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        {chart.value}%
-                      </span>
-                    </div>
-
-                    {/* Glass Card */}
-                    <div className="relative w-full max-w-xs sm:max-w-sm">
-                      
-                      <div className="relative p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
-                        • {chart.label}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
             </div>
           )}
         </div>
-
         {/* SOURCES */}
-        <div className="mt-16 flex flex-col sm:flex-row gap-10 pl-8 text-sm">
-          <p>{firstSource}</p>
-          <p>{secondSource}</p>
+        <div className="mt-20 w-full flex justify-center">
+          <div className="w-full max-w-7xl flex flex-col sm:flex-row gap-12 px-8 text-sm text-center sm:text-left">
+            <p>{firstSource}</p>
+            <p>{secondSource}</p>
+          </div>
         </div>
+
 
         {/* PAIN POINTS */}
-        <div className="mt-20 flex flex-col gap-10 p-8">
-          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
-            Pain Points
-          </h4>
+        <div className="mt-20 w-full flex justify-center">
+          <div className=" w-full max-w-7xl flex flex-col gap-10 px-8">
 
-          <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
+            <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+              Pain Points
+            </h4>
 
-            {/* Cognitive */}
-            <div className="relative h-80 md:h-98 w-full max-w-xs ">
-              
-              <div className="gap-6 relative h-80 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
-                {cognitiveIcon && (
-                  <div className="mb-3 flex flex-col justify-center items-center">
-                    {cognitiveIcon}
-                  </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{cognitiveText}</p>
+            <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
+
+              {/* Cognitive */}
+              <div className="relative h-80 md:h-98 w-full max-w-xs ">
+                
+                <div className="gap-6 relative h-76 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-[#1B1E23] backdrop-blur-xl border-1 border-white/80 shadow-lg">
+                  <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
+                  {cognitiveIcon && (
+                    <div className="mb-3 flex flex-col justify-center items-center">
+                      {cognitiveIcon}
+                    </div>
+                  )}
+                  <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{cognitiveText}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Emotional */}
-            <div className="relative md:h-98 h-80 w-full max-w-xs">
-              
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
-                {emotionalIcon && (
-                  <div className="mb-3 flex flex-col text-center justify-center items-center">
-                    {emotionalIcon}
-                  </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{emotionalText}</p>
+              {/* Emotional */}
+              <div className="relative md:h-98 h-80 w-full max-w-xs">
+                
+                <div className="gap-6 relative md:h-98 h-76 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-[#1B1E23] backdrop-blur-xl border-1 border-white/80 shadow-lg">
+                  <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
+                  {emotionalIcon && (
+                    <div className="mb-3 flex flex-col text-center justify-center items-center">
+                      {emotionalIcon}
+                    </div>
+                  )}
+                  <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{emotionalText}</p>
+                </div>
               </div>
-            </div>
 
-            {/* Social */}
-            <div className="relative md:h-98 h-80 w-full max-w-xs">
-              
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/20 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
-                {socialIcon && (
-                  <div className="mb-3 flex flex-col justify-center items-center">
-                    {socialIcon}
-                  </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{socialText}</p>
+              {/* Social */}
+              <div className="relative md:h-98 h-80 w-full max-w-xs">
+                
+                <div className="gap-6 relative md:h-98 h-76 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-[#1B1E23] backdrop-blur-xl border-1 border-white/80 shadow-lg">
+                  <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
+                  {socialIcon && (
+                    <div className="mb-3 flex flex-col justify-center items-center">
+                      {socialIcon}
+                    </div>
+                  )}
+                  <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{socialText}</p>
+                </div>
               </div>
             </div>
           </div>
-
-          
-        </div>
-
-        
-        <div className="w-full mt-20 flex flex-col gap-10 p-8">
-          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
-            Identify the Target Audience
-          </h4>
-
-          {/* User needs */}
-          <div className="flex flex-col md:flex-col gap-6">
-            <h3 className="w-full max-w-full text-md font-bold">
-                User needs
-            </h3>
-            <p className="lg:w-3/5 text-sm sm:text-base text-justify w-full">
-                {userneeds}
-            </p>
-          </div>
-
         </div>
       </div>
     </>

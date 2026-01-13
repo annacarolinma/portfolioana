@@ -59,7 +59,7 @@ export default function Apresentation() {
       </div>
 
       {/* Buttons */}
-      <div className="mt-6 flex flex-row gap-6 pt-10 text-sm sm:text-sm md:text-base lg:text-lg">
+      <div className="mt-6 flex flex-row px-2 py-4 md:px-6 md:py-3 gap-6 pt-10 text-xs sm:text-sm md:text-base lg:text-lg">
         {/* View my work */}
         <a href="#projects" className="relative">
           <button id="view-my-work-btn">
@@ -99,7 +99,7 @@ export default function Apresentation() {
         <a
           href="#contact"
           className="
-            px-6 py-3 text-center flex justify-center items-center
+            px-2 py-4 md:px-6 md:py-3 text-center flex justify-center items-center
             text-xs sm:text-xs md:text-sm lg:text-base
             font-spacemono
             text-[#D9D9D9]

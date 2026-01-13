@@ -15,7 +15,7 @@ export default function GetInTouch() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
 
           {/* ================= LEFT ================= */}
-          <div className="rounded-2xl border md:col-span-1 h-fit border-white/10 w-full bg-[#1B1E23]/80 backdrop-blur-xl gap-18 p-8 mt-8 sm:mt-24">
+          <div className="rounded-2xl w-fit border md:col-span-1 h-fit border-white/10 bg-[#1B1E23]/80 backdrop-blur-xl gap-18 p-8 mt-8 sm:mt-24">
           
             <h2 className="text-2xl lg:text-8xl font-semibold mb-6">
               Get in <span className="text-pink-500 italic">Touch</span>
@@ -32,7 +32,7 @@ export default function GetInTouch() {
                 carolinamorellichaves@gmail.com
               </p>
 
-              <div className="flex gap-8 flex-col lg:flex-row text-white mt-8">
+              <div className="flex gap-8 md:flex-col lg:flex-row text-white mt-8">
                 {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/ana-carolina-morelli-chaves-8959a0228/"
