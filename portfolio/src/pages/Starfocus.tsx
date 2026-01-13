@@ -1,9 +1,7 @@
 // import Underconstructionpana from "../assets/images/Underconstructionpana.png";
 
 import ProjectCover from "../components/projects/cover";
-import { FaFigma, FaJava } from "react-icons/fa";
-import { SiAdobeillustrator, SiKotlin } from "react-icons/si";
-import homeandlogincover from "../assets/images/homeandlogincover.png"
+import coverstarfocus from "../assets/images/coverstarfocus.svg"
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
 import { useRef } from "react";
@@ -25,22 +23,13 @@ export default function StarfocusPage() {
   const prototypeRef = useRef<HTMLDivElement>(null);
   const conclusionRef = useRef<HTMLDivElement>(null);
 
-  const tools = [
-    { name: "Figma", icon: <FaFigma size={32} /> },
-    { name: "Adobe Illustrator", icon: <SiAdobeillustrator size={32} /> },
-    { name: "Kotlin", icon: <SiKotlin size={32} /> },
-    { name: "Java", icon: <FaJava size={32} /> },
-  ];
-
-
   return (
     <div className="w-full min-h-screen items-center flex flex-col justify-center pt-10 p-6 md:p-12">
 
       <ProjectCover
           title="Starfocus"
           subtitle="study case:"
-          tools={tools}
-          categories={["Academic", "UI/UX design", "Mobile", "Android Studio"]}
+          categories={["Academic", "UI/UX design", "Mobile", "Android Studio", "Kotlin", "Java", "Figma", "Adobe Illustrator"]}
           description={
               <>
               A gamified mobile app designed to <em>help children with ADHD</em> stay
@@ -49,8 +38,7 @@ export default function StarfocusPage() {
               development.
               </>
           }
-          role="UI/UX Designer and Front-End & Back-End Developer."
-          images={[homeandlogincover]}
+          images={[coverstarfocus]}
       />
 
       <div className="w-full max-w-7xl my-16 flex justify-center">
