@@ -1,72 +1,90 @@
+
+
+import ScrollReveal from "../animations/scrollReveal";
+
 interface StepsProps {
   currentStep?: number;
   onStepChange?: (step: number) => void;
 }
 
-export default function Steps({ currentStep = 1, onStepChange }: StepsProps) {
+export default function Steps({
+  currentStep = 1,
+  onStepChange,
+}: StepsProps) {
   const steps = [
     { id: 1, label: "Research" },
     { id: 2, label: "Ideation" },
-    { id: 3, label: "Prototype" },
+    { id: 3, label: "Prototypes" },
     { id: 4, label: "Conclusion" },
   ];
 
   return (
-    <section className="w-full h-full">
-        <div className="w-full bg-gray-900 text-white px-4 py-12 sm:px-16 sm:py-16">
-            <div className="pl-4 pr-4 pt-2 pb-2 w-full flex flex-col sm:flex-row gap-10 md:gap-26">
+    <section className="w-full flex justify-center mt-8 mb-16">
+      <div className="w-full text-white flex justify-center pt-8">
+        <ScrollReveal delay={200}>
+          <div className="w-full flex flex-col items-center gap-8">
 
-                {/* Title */}
-                <div className="flex flex-row gap-2 items-start pl-4 sm:pl-1">
-                    <h2 className="text-3xl sm:text-4xl font-bold w-full sm:w-32">
-                    My design process
-                    </h2>
-                </div>
+            {/* Title */}
+            <h2 className="text-2xl sm:text-4xl font-bold text-center">
+              My design process
+            </h2>
 
-                {/* Steps */}
-                <div className="flex flex-colitems-center justify-center w-full mt-6 sm:gap-4 lg:pl-24">
-                    {steps.map((step, index) => (
+            {/* Steps */}
+            <div className="flex flex-col items-center">
+
+              {/* Circles + lines */}
+              <div className="flex items-center justify-center">
+                {steps.map((step, index) => (
+                  <div
+                    key={step.id}
+                    className="flex items-center cursor-pointer"
+                    onClick={() => onStepChange?.(step.id)}
+                  >
+                    {/* Circle */}
                     <div
-                        key={step.id}
-                        className="flex items-start w-full cursor-pointer lg:text-2xl"
-                        onClick={() => onStepChange?.(step.id)}
+                      className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center font-bold transition
+                        ${
+                          step.id <= currentStep
+                            ? "bg-white text-gray-900"
+                            : "bg-gray-700 text-gray-400"
+                        }
+                      `}
                     >
-                        {/* Circle + label */}
-                        <div className="flex flex-col items-center">
-                        <div
-                            className={`w-6 h-6 lg:w-16 lg:h-16 rounded-full flex items-center justify-center font-bold transition
-                            ${
-                                step.id <= currentStep
-                                ? "bg-white text-gray-900"
-                                : "bg-gray-700 text-gray-400"
-                            }
-                            `}
-                        >
-                            {step.id}
-                        </div>
-
-                        <span className="mt-2 text-xs sm:text-sm lg:text-xl text-gray-300">
-                            {step.label}
-                        </span>
-                        </div>
-
-                        {/* Line */}
-                        {index < steps.length - 1 && (
-                        <div
-                            className={`flex-1 h-[4px] mt-4 w-full
-                                ${
-                                step.id < currentStep
-                                    ? "bg-white"
-                                    : "bg-gray-700"
-                                }
-                            `}
-                            />
-                        )}
+                      {step.id}
                     </div>
-                    ))}
-                </div>
+
+                    {/* Line */}
+                    {index < steps.length - 1 && (
+                      <div
+                        className={`h-[2px] w-10 sm:w-14 mx-2
+                          ${
+                            step.id < currentStep
+                              ? "bg-white"
+                              : "bg-gray-600"
+                          }
+                        `}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Labels */}
+              <div className="flex justify-center mt-3 gap-6 sm:gap-10">
+                {steps.map(step => (
+                  <span
+                    key={step.id}
+                    className="text-xs sm:text-sm text-gray-300 text-center w-16 sm:w-20"
+                  >
+                    {step.label}
+                  </span>
+                ))}
+              </div>
+
             </div>
-        </div>
+          </div>
+        </ScrollReveal>
+      </div>
     </section>
   );
 }

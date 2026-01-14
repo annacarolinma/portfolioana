@@ -1,59 +1,47 @@
+
+import ScrollReveal from "../animations/scrollReveal";
+
 type ProjectOverviewProps = {
   goal: React.ReactNode;
   thechallenge: React.ReactNode;
-  overviewTitle: string;
-  overviewText: React.ReactNode;
 };
 
 export default function ProjectOverview({
   goal,
   thechallenge,
-  overviewTitle,
-  overviewText,
 }: ProjectOverviewProps) {
   return (
-    <section className="w-full h-full">
-      
-        {/* TOP OVERVIEW */}
-        <div className="w-full bg-gray-900 text-white px-2 py-2 sm:px-16 sm:py-16">
-            <div className="w-full pl-16 pr-16 p-6 flex flex-col md:flex-row justify-start items-center gap-4">
-
-                <div className="flex flex-col md:flex-row gap-4">
-                    <h2 className="text-3xl sm:text-4xl font-bold w-90">
-                        {overviewTitle}
-                    </h2>
-
-                    <p className="text-sm sm:text-base sm:text-justify w-full">
-                        {overviewText}
-                    </p>
-                </div>
-                
-            </div>
-        </div>
+    <section className="w-full flex items-center justify-center h-full pt-8">
 
         {/* BOTTOM SECTIONS */}
-        <div className="w-full bg-gray-100 px-2 py-12 sm:px-16">
+        <div className="sm:w-5/6 flex items-center justify-center px-2 py-8">
 
-            <div className="w-full flex flex-col pl-16 pr-16 p-4 gap-8 justify-start items-center">
+            <div className="sm:w-5/6 flex flex-col md:flex-row gap-12 justify-center items-center">
                 {/* Challenge */}
-                <div className="flex flex-col md:flex-row">
-                    <h3 className="text-xl font-bold w-90">
-                        Challenge
-                    </h3>
-                    <p className="text-sm sm:text-base text-justify w-full">
-                        {thechallenge}
-                    </p>
-                </div>
+                <ScrollReveal delay={200}>
+                    <div className="w-5/6 flex flex-col gap-2">
+                        <h3 className="text-xl font-bold w-90">
+                            Challenge
+                        </h3>
+                        <p className="text-sm sm:text-base text-justify w-full">
+                            {thechallenge}
+                        </p>
+                    </div>
+                </ScrollReveal>
+
 
                 {/* Goal */}
-                <div className="flex flex-col md:flex-row">
-                    <h3 className="text-xl font-bold w-90">
-                        Goal
-                    </h3>
-                    <p className="text-sm sm:text-base text-justify w-full">
-                        {goal}
-                    </p>
-                </div>
+                <ScrollReveal delay={300}>
+                    <div className="w-5/6 flex-col flex md:flex-col gap-2">
+                        <h3 className="text-xl font-bold w-90">
+                            Goal
+                        </h3>
+                        <p className="text-sm sm:text-base text-justify w-full">
+                            {goal}
+                        </p>
+                    </div>
+                </ScrollReveal>
+                
             </div>
         </div>
     </section>

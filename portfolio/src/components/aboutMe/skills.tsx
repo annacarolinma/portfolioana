@@ -16,14 +16,14 @@ export default function Skills() {
     <div className="w-full h-full flex flex-col justify-start items-start" >
       <div className="w-full h-fullflex flex-col justify-start items-start sm:flex-col">
         <div className="flex flex-col justify-center items-start hello-animate pt-2 pb-6 sm:pb-4">
-          <h1 className=" text-xl sm:text-3xl md:text-7xl font-spacemono text-[#2B2B2B]" >Skills</h1>
+          <h1 className=" text-xl sm:text-3xl md:text-7xl font-spacemono text-[#D9D9D9]" >Skills</h1>
         </div>
         <div className="h-full w-full flex flex-row justify-start items-center hello-animate">
           <div className="flex flex-start gap-4 flex-wrap">
             {skills.map((skill) => (
               <div
                 key={skill}
-                className="flex items-start gap-2 px-3 py-2 border-2 text-sm sm:text-lg border-black rounded-full font-medium hover:bg-black hover:text-white transition"
+                className="flex items-start gap-2 px-3 py-2 border-2 text-sm sm:text-lg border-[#D9D9D9] rounded-full font-medium hover:bg-[#1B3AD3] hover:text-white transition"
               >
                 <HiArrowUpRight className="text-lg sm:text-xl" />
                 <span >{skill}</span>

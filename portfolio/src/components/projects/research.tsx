@@ -1,4 +1,4 @@
-import PersonasSection from "./starfocus/personas/personasSection";
+import ScrollReveal from "../animations/scrollReveal";
 
 export type ResearchChart = {
   readonly value: number;
@@ -44,205 +44,141 @@ export default function Research({
   cognitiveIcon,
   emotionalIcon,
   socialIcon,
-  userneeds,
 }: ResearchProps) {
   return (
     <>
-      {/* TOP OVERVIEW */}
-      <div className="w-full text-[#1B1E23] max-w-[100vw] overflow-x-hidden px-4 py-12 md:p-18 box-border">
+      <div className="w-full text-white px-4 py-6 mb-8">
 
         {/* TITLE + TEXT */}
-        <div className="w-full flex flex-col items-start gap-4">
-          <h2 className="text-2xl sm:text-4xl font-bold w-full text-start sm:text-left">
-            1. Research
-          </h2>
+        <ScrollReveal>
+          <div className="w-full flex flex-col items-center justify-center gap-4">
+            <h2 className="text-2xl sm:text-4xl font-bold w-full text-center">
+              1. Research
+            </h2>
 
-          <p className="text-sm sm:text-base text-justify p-8 w-full sm:w-1/2">
-            {ResearchText}
-          </p>
-        </div>
+            <p className="text-sm sm:text-base sm:text-justify p-8 w-full sm:w-3/4">
+              {ResearchText}
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* INSIGHTS */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-16 p-8 w-full items-center">
+        <ScrollReveal delay={300}>
+          <div className="mt-10 flex flex-col lg:flex-row gap-12 p-8 items-center justify-center">
 
-          {/* LEFT — TEXT */}
-          <div className="flex flex-col w-full">
-            <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
-              Insights
-            </h4>
+            {/* LEFT — TEXT */}
+            <div className="flex flex-col w-full lg:w-1/2 max-w-3xl">
+              <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+                Insights
+              </h4>
 
-            <p className="pt-4 text-sm font-bold italic">
-              Definition and Symptoms
-            </p>
+              <p className="pt-4 text-sm font-bold italic">
+                Definition and Symptoms
+              </p>
 
-            <div className="text-sm sm:text-base text-justify pt-4">
-              {Definition}
+              <div className="text-sm sm:text-base sm:text-justify pt-4">
+                {Definition}
+              </div>
+
+              <p className="pt-6 text-sm">
+                Common symptoms in children include:
+              </p>
+
+              <div className="text-sm sm:text-base pt-2">
+                {Symptons}
+              </div>
+
+              <p className="pt-6 text-sm">
+                Types of ADHD
+              </p>
+
+              <div className="text-sm sm:text-base pt-2">
+                {types}
+              </div>
+
+              <p className="pt-6 text-sm">
+                Daily Life Impacts
+              </p>
+
+              <div className="text-sm sm:text-base pt-2">
+                {dailylife}
+              </div>
             </div>
 
-            <p className="pt-6 text-sm">
-              Common symptoms in children include:
-            </p>
-
-            <div className="text-sm sm:text-base pt-2">
-              {Symptons}
-            </div>
-
-            <p className="pt-6 text-sm">
-              Types of ADHD
-            </p>
-
-            <div className="text-sm sm:text-base pt-2">
-              {types}
-            </div>
-
-            <p className="pt-6 text-sm">
-              Daily Life Impacts
-            </p>
-
-            <div className="text-sm sm:text-base pt-2">
-              {dailylife}
-            </div>
-          </div>
-
-          {/* RIGHT — CHARTS */}
-          {charts && (
-            <div className="flex flex-col items-center justify-center gap-12 w-full">
-              {charts.map((chart, index) => {
-                const circumference = 314;
-                const filled = (chart.value / 100) * circumference;
-                const empty = circumference - filled;
-
-                return (
-                  <div
-                    key={index}
-                    className="flex flex-col sm:flex-row items-center gap-6 w-full justify-center"
-                  >
-                    {/* Donut */}
-                    <div className="relative w-32 h-32 shrink-0">
-                      <svg width="128" height="128">
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r="50"
-                          stroke="#1E2230"
-                          strokeWidth="22"
-                          fill="none"
-                        />
-                        <circle
-                          cx="64"
-                          cy="64"
-                          r="50"
-                          stroke="#1B3AD3"
-                          strokeWidth="22"
-                          fill="none"
-                          strokeDasharray={`${filled} ${empty}`}
-                          strokeLinecap="round"
-                          transform="rotate(-90 64 64)"
-                        />
-                      </svg>
-
-                      <span className="absolute -top-2 right-0 bg-black text-white text-xs px-2 py-1 rounded-full">
-                        {chart.value}%
-                      </span>
-                    </div>
-
-                    {/* Glass Card */}
-                    <div className="relative w-full max-w-xs sm:max-w-sm">
-                      <div className="absolute inset-0 translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-3xl" />
-                      <div className="relative p-6 rounded-2xl text-sm bg-white/30 backdrop-blur-xl border border-white/30 shadow-lg">
-                        • {chart.label}
-                      </div>
-                    </div>
+            {/* RIGHT — INFO CARDS */}
+            {charts && (
+              <div className="flex flex-col items-center justify-center gap-6 w-full lg:w-1/2 max-w-md">
+                <ScrollReveal delay={400}>
+                  <div className="w-full p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
+                    • {charts[0]?.label}
                   </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+                </ScrollReveal>
+
+                <ScrollReveal delay={500}>
+                  <div className="w-full p-6 rounded-2xl text-sm bg-white/20 backdrop-blur-xl border border-white/30 shadow-lg">
+                    • {charts[1]?.label}
+                  </div>
+                </ScrollReveal>
+              </div>
+            )}
+          </div>
+        </ScrollReveal>
 
         {/* SOURCES */}
-        <div className="mt-16 flex flex-col sm:flex-row gap-10 pl-8 text-sm">
-          <p>{firstSource}</p>
-          <p>{secondSource}</p>
-        </div>
+        <ScrollReveal delay={400}>
+          <div className="mt-20 w-full flex justify-center">
+            <div className="w-full max-w-7xl flex flex-col sm:flex-row gap-12 px-8 text-sm text-center sm:text-left">
+              <p>{firstSource}</p>
+              <p>{secondSource}</p>
+            </div>
+          </div>
+        </ScrollReveal>
 
         {/* PAIN POINTS */}
-        <div className="mt-20 flex flex-col gap-10 p-8">
-          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
-            Pain Points
-          </h4>
+        <div className="mt-20 w-full flex justify-center">
+          <div className="w-full max-w-7xl flex flex-col gap-10 px-8">
 
-          <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
+            <ScrollReveal>
+              <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+                Pain Points
+              </h4>
+            </ScrollReveal>
 
-            {/* Cognitive */}
-            <div className="relative h-80 md:h-98 w-full max-w-xs ">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative h-80 md:h-98 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{cognitiveTitle}</h3>
-                {cognitiveIcon && (
-                  <div className="mb-3 flex flex-col justify-center items-center">
-                    {cognitiveIcon}
+            <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
+
+              {/* Cognitive */}
+              <ScrollReveal delay={200}>
+                <div className="relative h-80 md:h-98 w-full max-w-xs">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                    <h3 className="font-bold text-white">{cognitiveTitle}</h3>
+                    {cognitiveIcon && <div>{cognitiveIcon}</div>}
+                    <p className="text-white text-center">{cognitiveText}</p>
                   </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{cognitiveText}</p>
-              </div>
-            </div>
+                </div>
+              </ScrollReveal>
 
-            {/* Emotional */}
-            <div className="relative md:h-98 h-80 w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{emotionalTitle}</h3>
-                {emotionalIcon && (
-                  <div className="mb-3 flex flex-col text-center justify-center items-center">
-                    {emotionalIcon}
+              {/* Emotional */}
+              <ScrollReveal delay={400}>
+                <div className="relative h-80 md:h-98 w-full max-w-xs">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                    <h3 className="font-bold text-white">{emotionalTitle}</h3>
+                    {emotionalIcon && <div>{emotionalIcon}</div>}
+                    <p className="text-white text-center">{emotionalText}</p>
                   </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{emotionalText}</p>
-              </div>
-            </div>
+                </div>
+              </ScrollReveal>
 
-            {/* Social */}
-            <div className="relative md:h-98 h-80 w-full max-w-xs">
-              <div className="absolute inset-0 -translate-x-6 translate-y-4 bg-[#1B3AD3]/90 rounded-4xl" />
-              <div className="gap-6 relative md:h-98 h-80 p-6 rounded-4xl text-sm flex flex-col translate-y-10 justify-center items-center bg-white/30 backdrop-blur-xl border-1 border-white/80 shadow-lg">
-                <h3 className="font-bold mb-2 text-[#FFFFFF]">{socialTitle}</h3>
-                {socialIcon && (
-                  <div className="mb-3 flex flex-col justify-center items-center">
-                    {socialIcon}
+              {/* Social */}
+              <ScrollReveal delay={600}>
+                <div className="relative h-80 md:h-98 w-full max-w-xs">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                    <h3 className="font-bold text-white">{socialTitle}</h3>
+                    {socialIcon && <div>{socialIcon}</div>}
+                    <p className="text-white text-center">{socialText}</p>
                   </div>
-                )}
-                <p className="text-[#FFFFFF] flex flex-col text-center justify-center items-center">{socialText}</p>
-              </div>
-            </div>
-          </div>
+                </div>
+              </ScrollReveal>
 
-          
-        </div>
-
-        {/* TARGET AUDIENCE */}
-        <div className="mt-20 flex flex-col gap-10 p-8">
-          <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold sm:text-left">
-            Identify the Target Audience
-          </h4>
-
-          {/* User needs and persona */}
-          <div className="flex flex-col md:flex-row gap-6">
-            <h3 className="w-90 text-md font-bold">
-                User needs
-            </h3>
-            <p className="text-sm sm:text-base text-justify w-full md:pl-8">
-                {userneeds}
-            </p>
-          </div>
-          <div className="w-full flex flex-col gap-6">
-            <h3 className="w-90 text-md font-bold">
-                Persona
-            </h3>
-            <div className="w-full">
-              <div className="flex justify-center items-center w-full">
-                <PersonasSection />
-              </div>
             </div>
           </div>
         </div>

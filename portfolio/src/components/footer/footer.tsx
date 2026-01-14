@@ -22,13 +22,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gray-100 w-full p-6 md:p-10 flex flex-row justify-between items-center border-t border-[#2B2B2B] mt-14">
+    <footer className="relative w-full p-6 md:p-10 flex flex-row justify-between items-center border-t border-[#2B2B2B] mt-14">
 
       {/* Borda superior */}
-      <div className="md:block absolute top-0 left-0 w-full border-t border-[#2B2B2B]" />
+      <div className="md:block absolute top-0 left-0 w-full border-t border-[#D9D9D9]" />
 
       {/* MENU DESKTOP */}
-      <div className="md:flex gap-12 text-[#2B2B2B]">
+      <div className="md:flex gap-12 text-[#D9D9D9]">
         {links.map((link) => (
           <button
             key={link.to}
@@ -70,7 +70,7 @@ export default function Footer() {
       </div>
 
       {/* LOGO */}
-      <div className="text-md sm:text-lg font-silkscreen text-[#2B2B2B]">
+      <div className="text-md sm:text-lg font-silkscreen text-[#D9D9D9]">
         Ana Carolina
       </div>
     </footer>
