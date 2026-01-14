@@ -13,7 +13,6 @@
   "engines": {
     "node": "20.x"
   },
-
   "dependencies": {
     "gsap": "^3.14.2",
     "react": "^19.1.1",
