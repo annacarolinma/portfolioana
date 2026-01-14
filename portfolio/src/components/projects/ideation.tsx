@@ -37,7 +37,7 @@ export default function Ideation({
             2. Ideation
           </h2>
 
-          <p className="text-sm sm:text-base sm:text-justify p-8 w-full sm:w-3/4">
+          <p className="text-sm sm:text-base flex items-center justify-center sm:text-justify p-10 sm:p-8 w-full md:w-3/4">
             {Ideationtext}
           </p>
         </div>
@@ -45,9 +45,9 @@ export default function Ideation({
 
       {/* Project goals */}
     <ScrollReveal delay={300}>
-        <div className="flex flex-col w-full p-8 gap-6 mt-2 items-center justify-center">
+        <div className="flex flex-col w-full sm:p-8 gap-6 mt-2 items-center justify-center">
 
-        <div className="w-full flex flex-col lg:w-5/6 max-w-7xl">
+        <div className="w-full flex flex-col p-8 sm:p-8 lg:w-5/6 max-w-7xl">
             <h4 className="text-md sm:text-lg font-bold">
             Project Goals
             </h4>
@@ -69,7 +69,7 @@ export default function Ideation({
     </ScrollReveal>
 
       {/* Userflow */}
-      <div className="w-full flex flex-col gap-6 items-start lg:w-5/6 max-w-7xl mt-16 mx-auto">
+      <div className="w-full flex flex-col gap-6 items-start p-6 sm:p-2 lg:w-5/6 max-w-7xl mt-16 mx-auto">
         <ScrollReveal delay={400}>
           <h4 className="text-md sm:text-lg font-bold">
             User flow

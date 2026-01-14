@@ -5,7 +5,7 @@ type GoalsCardProps = {
 
 export default function GoalsCard({ title, content }: GoalsCardProps) {
   return (
-    <div className="bg-[#1B1E23] border-white/10 border-1 rounded-2xl p-6 w-98 h-98 max-w-sm shadow-lg">
+    <div className="bg-[#1B1E23] border-white/10 border-1 rounded-2xl p-6 w-84 h-98 max-w-sm shadow-lg">
         {/* Botões estilo terminal */}
         <div className="flex items-center gap-2 mb-6">
             <span className="w-3 h-3 bg-red-500 rounded-full"></span>
@@ -18,7 +18,7 @@ export default function GoalsCard({ title, content }: GoalsCardProps) {
             <h3 >{title}</h3>
         </header>
 
-        <div className="text-xs sm:text-md text-[#FFFFFF] gap-6 font-normal md:leading-6 ">
+        <div className="text-sm sm:text-md text-[#FFFFFF] gap-6 font-normal md:leading-6 ">
             {content}
         </div>
     </div>
