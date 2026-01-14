@@ -1,3 +1,6 @@
+
+import ScrollReveal from "../animations/scrollReveal";
+
 type ProjectOverviewProps = {
   goal: React.ReactNode;
   thechallenge: React.ReactNode;
@@ -15,24 +18,30 @@ export default function ProjectOverview({
 
             <div className="sm:w-5/6 flex flex-col md:flex-row gap-12 justify-center items-center">
                 {/* Challenge */}
-                <div className="w-5/6 flex flex-col gap-2">
-                    <h3 className="text-xl font-bold w-90">
-                        Challenge
-                    </h3>
-                    <p className="text-sm sm:text-base text-justify w-full">
-                        {thechallenge}
-                    </p>
-                </div>
+                <ScrollReveal delay={200}>
+                    <div className="w-5/6 flex flex-col gap-2">
+                        <h3 className="text-xl font-bold w-90">
+                            Challenge
+                        </h3>
+                        <p className="text-sm sm:text-base text-justify w-full">
+                            {thechallenge}
+                        </p>
+                    </div>
+                </ScrollReveal>
+
 
                 {/* Goal */}
-                <div className="w-5/6 flex-col flex md:flex-col gap-2">
-                    <h3 className="text-xl font-bold w-90">
-                        Goal
-                    </h3>
-                    <p className="text-sm sm:text-base text-justify w-full">
-                        {goal}
-                    </p>
-                </div>
+                <ScrollReveal delay={300}>
+                    <div className="w-5/6 flex-col flex md:flex-col gap-2">
+                        <h3 className="text-xl font-bold w-90">
+                            Goal
+                        </h3>
+                        <p className="text-sm sm:text-base text-justify w-full">
+                            {goal}
+                        </p>
+                    </div>
+                </ScrollReveal>
+                
             </div>
         </div>
     </section>

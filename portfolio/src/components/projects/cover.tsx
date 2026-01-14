@@ -47,9 +47,18 @@ export default function ProjectCover({
                     ))}
                 </div>
                 {/* Description */}
-                <div className="description flex flex-col w-full md:w-3/5 text-center items-center justify-center text-sm pt-8 mb-4 gap-4 ">
+                <div className="description flex flex-col w-full md:w-3/5 text-center items-center justify-center text-sm pt-8 gap-2 ">
                     <p>{description}</p>
-                    
+                    <p className="font-bold mt-6">GitHub repository</p>
+                    <a
+                        href="https://github.com/PI4-T1/StarFocus"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-[#d842ec] text-[#D211EC] transition text-sm"
+                        >
+                        View the project code on GitHub
+                    </a>
+
                 </div>
 
             </section>
