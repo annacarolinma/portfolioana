@@ -37,7 +37,7 @@ export default function Ideation({
             2. Ideation
           </h2>
 
-          <p className="text-sm sm:text-base flex items-center justify-center sm:text-justify p-10 sm:p-8 w-full md:w-3/4">
+          <p className="text-sm sm:text-base flex items-center justify-center sm:text-justify p-8 sm:p-8 w-full md:w-3/4">
             {Ideationtext}
           </p>
         </div>
