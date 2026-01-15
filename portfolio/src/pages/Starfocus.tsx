@@ -13,7 +13,8 @@ import { prototypesData } from "../data/starfocus/prototypes";
 import Conclusion from "../components/projects/conclusion";
 import { conclusionData } from "../data/starfocus/conclusion";
 import { useEffect } from "react";
-
+import { challengesData } from "../data/starfocus/larningchalenge";
+import Learning from "../components/projects/learning";
 
 export default function StarfocusPage() {
   const researchRef = useRef<HTMLDivElement>(null);
@@ -154,9 +155,15 @@ export default function StarfocusPage() {
       </div>
 
       <div ref={conclusionRef}>
-        
         <Conclusion Conclusiotext={conclusionData.conclusiontext} />
-      
+      </div>
+
+      <div className="w-full max-w-7xl my-6 flex justify-center">
+        <div className="w-full h-px bg-white/30 shadow-[0_0_12px_rgba(255,255,255,0.25)]" />
+      </div>
+
+      <div>
+        <Learning items={challengesData} />
       </div>
     </div>
   );
