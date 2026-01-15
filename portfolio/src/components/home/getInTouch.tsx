@@ -13,8 +13,7 @@ export default function GetInTouch() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -26,8 +25,6 @@ export default function GetInTouch() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    setError(false);
-    setSuccess(false);
 
     const data = {
       from_name: `${form.firstName} ${form.lastName}`,
@@ -47,7 +44,6 @@ export default function GetInTouch() {
       )
       .then(() => {
         toast.success("Message sent successfully <3", { id: toastId });
-        setSuccess(true);
         setForm({
           firstName: "",
           lastName: "",
@@ -59,12 +55,12 @@ export default function GetInTouch() {
       .catch((err) => {
         console.error(err);
         toast.error("Failed to send message", { id: toastId });
-        setError(true);
       })
       .finally(() => {
         setLoading(false);
       });
     }
+
 
   return (
     <section className="w-full flex justify-center py-18 px-4">
