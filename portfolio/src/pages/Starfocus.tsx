@@ -12,6 +12,7 @@ import Prototypes from "../components/projects/prototypes";
 import { prototypesData } from "../data/starfocus/prototypes";
 import Conclusion from "../components/projects/conclusion";
 import { conclusionData } from "../data/starfocus/conclusion";
+import { useEffect } from "react";
 
 
 export default function StarfocusPage() {
@@ -19,6 +20,13 @@ export default function StarfocusPage() {
   const ideationRef = useRef<HTMLDivElement>(null);
   const prototypeRef = useRef<HTMLDivElement>(null);
   const conclusionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: "auto", 
+      });
+  }, []);
 
   return (
     <div className="w-full min-h-screen items-center flex flex-col justify-center pt-10 p-6 md:p-12">
