@@ -9,7 +9,7 @@ interface SelectorProps {
 const Selector: React.FC<SelectorProps> = ({
   className = "",
   stroke = "#1B3AD3",
-  fillRect = "white",
+  fillRect = "#1B1E23",
 }) => {
   return (
     <svg

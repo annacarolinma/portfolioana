@@ -7,10 +7,23 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import OrbsPage from './pages/Orbs';
 import AuroraPage from './pages/Aurora';
+import { Toaster } from "react-hot-toast";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 4000,
+          style: {
+            background: "#1B1E23",
+            color: "#fff",
+            border: "1px solid rgba(255,255,255,0.1)",
+          },
+        }}
+      />
+
       <Routes>
         {/* Rota Home com background */}
         <Route 
@@ -22,27 +35,29 @@ export default function App() {
           } 
         />
 
-        {/* Outras rotas sem background */}
+        {/* Outras rotas */}
         <Route 
           path="/about" 
           element={
-            <RootLayoutCliente>
+            <RootLayoutCliente showBackground={true}>
               <About />
             </RootLayoutCliente>
           } 
         />
+
         <Route 
           path="/starfocus" 
           element={
-            <RootLayoutCliente>
+            <RootLayoutCliente showBackground={true}>
               <StarfocusPage />
             </RootLayoutCliente>
           } 
         />
+
         <Route 
           path="/orbs" 
           element={
-            <RootLayoutCliente>
+            <RootLayoutCliente showBackground={true}>
               <OrbsPage />
             </RootLayoutCliente>
           } 
@@ -51,13 +66,12 @@ export default function App() {
         <Route 
           path="/aurora" 
           element={
-            <RootLayoutCliente>
+            <RootLayoutCliente showBackground={true}>
               <AuroraPage />
             </RootLayoutCliente>
           } 
         />
 
-        {/* Exemplo de rota extra */}
         <Route 
           path="/cards" 
           element={

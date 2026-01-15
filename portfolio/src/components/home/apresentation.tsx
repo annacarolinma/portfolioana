@@ -59,9 +59,9 @@ export default function Apresentation() {
       </div>
 
       {/* Buttons */}
-      <div className="mt-6 flex flex-row px-2 py-4 md:px-6 md:py-3 gap-6 pt-10 text-xs sm:text-sm md:text-base lg:text-lg">
+      <div className="opacity-0 animate-fadeInUp mt-6 flex flex-row px-2 py-4 md:px-6 md:py-3 gap-6 pt-10 text-xs sm:text-sm md:text-base lg:text-lg">
         {/* View my work */}
-        <a href="#projects" className="relative">
+        <a href="#projects" className="relative ">
           <button id="view-my-work-btn">
             View my work
 

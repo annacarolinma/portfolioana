@@ -1,44 +1,93 @@
 import "../../App.css";
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
+import toast from "react-hot-toast";
 
 export default function GetInTouch() {
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
 
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError(false);
+    setSuccess(false);
+
+    const data = {
+      from_name: `${form.firstName} ${form.lastName}`,
+      reply_to: form.email,
+      phone: form.phone,
+      message: form.message,
+    };
+
+    const toastId = toast.loading("Sending message...");
+
+    emailjs
+      .send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        data,
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      )
+      .then(() => {
+        toast.success("Message sent successfully <3", { id: toastId });
+        setSuccess(true);
+        setForm({
+          firstName: "",
+          lastName: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+      })
+      .catch((err) => {
+        console.error(err);
+        toast.error("Failed to send message", { id: toastId });
+        setError(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+    }
 
   return (
     <section className="w-full flex justify-center py-18 px-4">
-      {/* CONTAINER GERAL */}
       <div className="w-full max-w-7xl relative">
-
-        {/* ===== TÍTULO DA SEÇÃO ===== */}
-       
-
-        {/* GRID */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-
           {/* ================= LEFT ================= */}
-          <div className="rounded-2xl w-fit border md:col-span-1 h-fit border-white/10 bg-[#1B1E23]/80 backdrop-blur-xl gap-18 p-8 mt-8 sm:mt-24">
-          
+          <div className="rounded-2xl w-full border md:col-span-1 h-fit border-white/10 bg-[#1B1E23]/80 backdrop-blur-xl p-8 mt-8 sm:mt-24">
             <h2 className="text-2xl lg:text-8xl font-semibold mb-6">
               Get in <span className="text-pink-500 italic">Touch</span>
             </h2>
-            {/* <p className="text-md md:text-xl text-white mb-8 font-poppins">
-              Contact <span className="text-[#1B3AD3] md:text-md font-mono font-bold italic">informations</span>
-            </p> */}
 
-            <div className="space-y-2 text-lg ">
-              <p className="break-all italic font-bold text-[#1B3AD3]">
-                E-mail
-              </p>
+            <div className="space-y-2 text-lg">
+              <p className="italic font-bold text-[#1B3AD3]">E-mail</p>
               <p className="break-all font-poppins text-white/90">
                 carolinamorellichaves@gmail.com
               </p>
 
-              <div className="flex gap-8 md:flex-col lg:flex-row text-white mt-8">
+              <div className=" flex gap-8 md:flex-col lg:flex-row text-white mt-8">
                 {/* LinkedIn */}
                 <a
                   href="https://www.linkedin.com/in/ana-carolina-morelli-chaves-8959a0228/"
-                  target="_blank"
-                 
-                >
+                  target="_blank">
+                    
                   <button className="Btn">
                     <span className="BG"></span>
                     <span className="svgContainer">
@@ -95,8 +144,6 @@ export default function GetInTouch() {
                     </span>
                   </button>
                 </a>
-                
-
                 {/* Instagram */}
                 <a
                  href="https://www.instagram.com/anach.design/?igsh=MW0wemIyZmprNTM0aQ%3D%3D&utm_source=qr"
@@ -117,59 +164,111 @@ export default function GetInTouch() {
                       </svg>
                     </span>
                   </button>
-                  
                 </a>
-                
-              </div>
+              </div> 
             </div>
           </div>
 
           {/* ================= RIGHT ================= */}
-          <div className=" rounded-2xl border md:col-span-2 border-white/10 w-full bg-[#1B1E23]/80 backdrop-blur-xl p-8">
+          <div className="rounded-2xl border md:col-span-2 border-white/10 w-full bg-[#1B1E23]/80 backdrop-blur-xl p-8">
             <h3 className="text-2xl mb-10 font-poppins">
-              Send me a <span className="text-pink-500 font-mono font-bold italic"> message</span>
+              Send me a{" "}
+              <span className="text-pink-500 font-mono font-bold italic">
+                message
+              </span>
             </h3>
 
-            <form className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                "First Name",
-                "Last Name",
-                "Email",
-                "Phone Number",
-              ].map(label => (
-                <div key={label}>
-                  <label className="block text-sm text-white/60 mb-2">
-                    {label}
-                  </label>
-                  <input
-                    type="text"
-                    className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition"
-                  />
-                </div>
-              ))}
+            <form
+              onSubmit={handleSubmit}
+              className="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+              {/* First Name */}
+              <div>
+                <label className="block text-sm text-white/60 mb-2">
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={form.firstName}
+                  onChange={handleChange}
+                  required
+                  className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition"
+                />
+              </div>
 
+              {/* Last Name */}
+              <div>
+                <label className="block text-sm text-white/60 mb-2">
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={form.lastName}
+                  onChange={handleChange}
+                  required
+                  className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition"
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className="block text-sm text-white/60 mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition"
+                />
+              </div>
+
+              {/* Phone */}
+              <div>
+                <label className="block text-sm text-white/60 mb-2">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  value={form.phone}
+                  onChange={handleChange}
+                  className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition"
+                />
+              </div>
+
+              {/* Message */}
               <div className="md:col-span-2">
                 <label className="block text-sm text-white/60 mb-2">
                   Message
                 </label>
                 <textarea
+                  name="message"
                   rows={4}
+                  value={form.message}
+                  onChange={handleChange}
+                  required
                   placeholder="Write your message..."
                   className="w-full bg-transparent border-b border-white/20 focus:border-blue-500 outline-none py-2 transition resize-none"
                 />
               </div>
 
+              {/* Button */}
               <div className="md:col-span-2">
                 <button
                   type="submit"
-                  className="w-full mt-4 py-3 rounded-lg bg-[#1B3AD3] hover:bg-[#142CA6] active:bg-[#0F1F7A] transition-all text-white font-medium shadow-lg"
+                  disabled={loading}
+                  className="w-full mt-4 py-3 rounded-lg bg-[#1B3AD3] hover:bg-[#142CA6] active:bg-[#0F1F7A] transition-all text-white font-medium shadow-lg disabled:opacity-50"
                 >
-                  Send Message
+                  {loading ? "Sending..." : "Send Message"}
                 </button>
               </div>
             </form>
           </div>
-
         </div>
       </div>
     </section>
