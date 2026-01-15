@@ -6,6 +6,7 @@ import RootLayoutCliente from "./layouts/RootLayoutCliente";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import OrbsPage from './pages/Orbs';
+import AuroraPage from './pages/Aurora';
 
 export default function App() {
   return (
@@ -43,6 +44,15 @@ export default function App() {
           element={
             <RootLayoutCliente>
               <OrbsPage />
+            </RootLayoutCliente>
+          } 
+        />
+
+        <Route 
+          path="/aurora" 
+          element={
+            <RootLayoutCliente>
+              <AuroraPage />
             </RootLayoutCliente>
           } 
         />

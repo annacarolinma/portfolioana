@@ -45,7 +45,7 @@ export default function Apresentation() {
         <h2 className="text-[#D9D9D9] text-xs sm:text-sm md:text-2xl lg:text-4xl font-spacemono">
           ui/ux designer & developer
         </h2>
-        <Secondbrace className="w-3 h-3 md:w-6 md:h-6" /> {/* Ajuste tamanho conforme quiser */}
+        <Secondbrace className="w-3 h-3 md:w-6 md:h-6" /> 
       </div>
 
       <div className="relative flex flex-col items-center text-center md:pt-2 pt-2">

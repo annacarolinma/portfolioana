@@ -57,7 +57,7 @@ export default function Ideation({
         {/* cards project goals */}
         <div className="flex flex-col w-full justify-center items-center lg:flex-row gap-6 mt-12">
             {goals.map((goal, index) => (
-            <ScrollReveal key={goal.title} delay={index * 120}>
+            <ScrollReveal key={goal.title} delay={index * 280}>
                 <GoalsCard
                 title={goal.title}
                 content={goal.content}

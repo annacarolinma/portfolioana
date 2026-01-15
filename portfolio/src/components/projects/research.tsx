@@ -147,7 +147,7 @@ export default function Research({
             <div className="flex flex-col md:flex-row w-full items-center justify-center gap-10">
 
               {/* Cognitive */}
-              <ScrollReveal delay={200}>
+              <ScrollReveal delay={400}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
                   <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{cognitiveTitle}</h3>
@@ -158,7 +158,7 @@ export default function Research({
               </ScrollReveal>
 
               {/* Emotional */}
-              <ScrollReveal delay={400}>
+              <ScrollReveal delay={600}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
                   <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{emotionalTitle}</h3>
@@ -169,7 +169,7 @@ export default function Research({
               </ScrollReveal>
 
               {/* Social */}
-              <ScrollReveal delay={600}>
+              <ScrollReveal delay={800}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
                   <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{socialTitle}</h3>
