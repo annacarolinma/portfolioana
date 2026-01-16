@@ -67,7 +67,7 @@ export default function GetInTouch() {
       <div className="w-full max-w-7xl relative">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* ================= LEFT ================= */}
-          <div className="rounded-2xl w-full border md:col-span-1 h-fit border-white/10 bg-[#1B1E23]/80 backdrop-blur-xl p-8 mt-8 sm:mt-24">
+          <div className="rounded-2xl w-full md:col-span-1 h-full backdrop-blur-xl p-8 mt-8 sm:-mt-0.5">
             <h2 className="text-2xl lg:text-8xl font-semibold mb-6">
               Get in <span className="text-pink-500 italic">Touch</span>
             </h2>
@@ -166,7 +166,7 @@ export default function GetInTouch() {
           </div>
 
           {/* ================= RIGHT ================= */}
-          <div className="rounded-2xl border md:col-span-2 border-white/10 w-full bg-[#1B1E23]/80 backdrop-blur-xl p-8">
+          <div className="rounded-2xl border md:col-span-2 border-white/10 w-full p-8">
             <h3 className="text-2xl mb-10 font-poppins">
               Send me a{" "}
               <span className="text-pink-500 font-mono font-bold italic">

@@ -10,7 +10,7 @@ export default function Footer() {
   const links = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
-    { to: "/projects", label: "Projects" },
+    { to: "/myworld", label: "My World" },
   ];
 
   const handleNavigate = (to: string) => {

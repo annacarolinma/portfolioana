@@ -6,8 +6,8 @@ import "../../App.css";
 
 export default function Apresentation() {
   return (
-    <div className="w-full min-h-84 mt-4 pl-10 pr-10 pt-12 flex flex-col justify-start items-center" >
-      <div className=" w-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
+    <div className=" w-full h-full mt-4 pl-10 pr-10 pt-26 flex flex-col justify-start items-center" >
+      <div className=" w-full h-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
         <div className="flex flex-row justify-center items-center hello-animate">
           <Brace/>
           <TextType
