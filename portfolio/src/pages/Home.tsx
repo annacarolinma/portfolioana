@@ -17,7 +17,7 @@ export default function Home() {
       </div>
 
       
-      <div id="projects" ref={ref2} className="fade-section w-full pt-18 mb-8">
+      <div id="projects" ref={ref2} className="fade-section w-full h-full pt-18 mb-8">
         <CardsProject />
       </div>
 
