@@ -10,7 +10,7 @@ interface RootLayoutClienteProps {
 
 export default function RootLayoutCliente({
   children,
-  showBackground = false, // por padrão não mostra o light background
+  showBackground = false, // por padrão não mostra o background
 }: RootLayoutClienteProps) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#1B1E23] text-white">

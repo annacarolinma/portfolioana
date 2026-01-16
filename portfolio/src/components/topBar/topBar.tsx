@@ -12,7 +12,7 @@ export default function Topbar() {
   const links = [
     { to: "/", label: "Home" },
     { to: "/about", label: "About me" },
-    { to: "/my world", label: "My World" },
+    { to: "/myworld", label: "My World" },
   ];
 
   const handleNavigate = (to: string) => {

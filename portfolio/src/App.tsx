@@ -8,6 +8,7 @@ import About from "./pages/About";
 import OrbsPage from './pages/Orbs';
 import AuroraPage from './pages/Aurora';
 import { Toaster } from "react-hot-toast";
+import MyWorldPage from "./pages/MyWorld";
 
 export default function App() {
   return (
@@ -77,6 +78,15 @@ export default function App() {
           element={
             <RootLayoutCliente>
               <CardsProject />
+            </RootLayoutCliente>
+          } 
+        />
+
+        <Route 
+          path="/myworld" 
+          element={
+            <RootLayoutCliente showBackground={true}>
+              <MyWorldPage />
             </RootLayoutCliente>
           } 
         />
