@@ -69,10 +69,11 @@ export default function ProjectCover({
             {/* Left column */}
             <section className="flex flex-col w-full h-full p-6 items-center justify-center ">
                 <ScrollReveal delay={200}>
-                    <h2 className="text-lg md:text-2xl mb-4 flex flex-col items-center justify-center ">
-                    {subtitle && <span>{subtitle} </span>}
-                    <h1 className="text-5xl lg:text-8xl">{title}</h1>
-                    </h2>
+                    <div className="text-lg md:text-2xl mb-4 flex flex-col items-center justify-center">
+                        {subtitle && <span>{subtitle}</span>}
+                        <h1 className="text-5xl lg:text-8xl">{title}</h1>
+                    </div>
+
                     {/* Categories */}
                     <div className="categories flex flex-row flex-wrap items-center justify-center gap-4 mb-2 w-full lg:full pt-2">
                         <div className="flex flex-row items-center justify-center flex-wrap lg:w-3/5 w-full gap-4">

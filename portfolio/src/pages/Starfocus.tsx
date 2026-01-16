@@ -30,34 +30,34 @@ export default function StarfocusPage() {
   }, []);
 
   return (
-    <div className="w-full h-screen flex flex-col justify-center items-center p-6 md:p-12">
+    <div className="w-full min-h-screen flex flex-col items-center p-6 md:p-12">
 
-      <div className="w-full h-full">
-        <ProjectCover
-          title="Starfocus"
-          subtitle="study case:"
-          categories={[
-            "Academic",
-            "UI/UX design",
-            "Mobile",
-            "Android Studio",
-            "Firebase",
-            "Kotlin",
-            "Java",
-            "Figma",
-            "Adobe Illustrator",
-          ]}
-          description={
-            <>
-              A gamified mobile app designed to <em>help children with ADHD</em>{" "}
-              stay organized and focused through interactive tasks and rewards.
-              Developed as a university project combining UI/UX design and
-              full-stack development.
-            </>
-          }
-          images={[coverstarfocus]}
-        />
-      </div>
+      
+      <ProjectCover
+        title="Starfocus"
+        subtitle="study case:"
+        categories={[
+          "Academic",
+          "UI/UX design",
+          "Mobile",
+          "Android Studio",
+          "Firebase",
+          "Kotlin",
+          "Java",
+          "Figma",
+          "Adobe Illustrator",
+        ]}
+        description={
+          <>
+            A gamified mobile app designed to <em>help children with ADHD</em>{" "}
+            stay organized and focused through interactive tasks and rewards.
+            Developed as a university project combining UI/UX design and
+            full-stack development.
+          </>
+        }
+        images={[coverstarfocus]}
+      />
+    
 
 
 

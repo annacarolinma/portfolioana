@@ -2,8 +2,16 @@ import Lottie from "lottie-react";
 import webDevAnimation from "../assets/images/programmingwebsitepurple.json";
 import DecryptedText from "../components/animations/decrypted-text";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 
 export default function AuroraPage() {
+  useEffect(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: "auto", 
+        });
+  }, []);
+  
   return (
     <div className="w-full h-screen flex flex-row items-center justify-center gap-4 p-4">
       

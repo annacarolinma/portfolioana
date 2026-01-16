@@ -22,9 +22,10 @@ export default function Conclusion({
               4. Conclusion
             </h2>
             
-              <p className="text-sm sm:text-base sm:text-justify items-center justify-center p-8 w-full sm:w-3/4">
-                {Conclusiotext}
-              </p>
+             <div className="text-sm sm:text-base sm:text-justify p-8 w-full sm:w-3/4 space-y-4">
+              {Conclusiotext}
+            </div>
+
            
           </div>
         </div>
