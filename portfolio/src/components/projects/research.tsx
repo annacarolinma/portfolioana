@@ -8,9 +8,9 @@ export type ResearchChart = {
 type ResearchProps = {
   ResearchText: React.ReactNode;
   Definition: React.ReactNode;
-  Symptons: React.ReactNode;
-  types: React.ReactNode;
-  dailylife: React.ReactNode;
+  Symptons?: React.ReactNode;
+  types?: React.ReactNode;
+  dailylife?: React.ReactNode;
   charts?: readonly ResearchChart[];
   firstSource?: React.ReactNode;
   secondSource?: React.ReactNode;
@@ -45,18 +45,21 @@ export default function Research({
   emotionalIcon,
   socialIcon,
 }: ResearchProps) {
+
+  const isOrbsLayout = !Symptons && !types && !dailylife;
+
   return (
     <>
       <div className="w-full text-white px-4 py-6 mb-8">
 
         {/* TITLE + TEXT */}
         <ScrollReveal>
-          <div className="w-full flex flex-col items-center justify-center gap-4">
+          <div className="w-full flex max-w-7xl flex-col items-center justify-center gap-4">
             <h2 className="text-2xl sm:text-4xl font-bold w-full text-center">
               1. Research
             </h2>
 
-            <p className="text-sm sm:text-base sm:text-justify p-8 w-full sm:w-3/4">
+            <p className="text-sm sm:text-base sm:text-justify p-8 w-full">
               {ResearchText}
             </p>
           </div>
@@ -67,42 +70,62 @@ export default function Research({
           <div className="mt-10 flex flex-col lg:flex-row gap-12 p-8 items-center justify-center">
 
             {/* LEFT — TEXT */}
-            <div className="flex flex-col w-full lg:w-1/2 max-w-3xl">
+            <div
+              className={`flex flex-col w-full ${
+                isOrbsLayout ? "w-full max-w-7xl" : " max-w-3xl"
+              }`}
+            >
+
               <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
                 Insights
               </h4>
 
               <p className="pt-4 text-sm font-bold italic">
-                Definition and Symptoms
+                Definition
               </p>
 
               <div className="text-sm sm:text-base sm:text-justify pt-4">
                 {Definition}
               </div>
 
-              <p className="pt-6 text-sm">
-                Common symptoms in children include:
-              </p>
+              {Symptons && (
+                <>
+                  <p className="pt-6 text-sm">
+                    Common symptoms in children include:
+                  </p>
 
-              <div className="text-sm sm:text-base pt-2">
-                {Symptons}
-              </div>
+                  <div className="text-sm sm:text-base pt-2">
+                    {Symptons}
+                  </div>
+                </>
+              )}
 
-              <p className="pt-6 text-sm">
-                Types of ADHD
-              </p>
 
-              <div className="text-sm sm:text-base pt-2">
-                {types}
-              </div>
+              {types && (
+                <>
+                  <p className="pt-6 text-sm">
+                    Types of ADHD
+                  </p>
 
-              <p className="pt-6 text-sm">
-                Daily Life Impacts
-              </p>
+                  <div className="text-sm sm:text-base pt-2">
+                    {types}
+                  </div>
+                </>
+              )}
 
-              <div className="text-sm sm:text-base pt-2">
-                {dailylife}
-              </div>
+
+              {dailylife && (
+                <>
+                  <p className="pt-6 text-sm">
+                    Daily Life Impacts
+                  </p>
+
+                  <div className="text-sm sm:text-base pt-2">
+                    {dailylife}
+                  </div>
+                </>
+              )}
+
             </div>
 
             {/* RIGHT — INFO CARDS */}
@@ -126,7 +149,7 @@ export default function Research({
 
         {/* SOURCES */}
         <ScrollReveal delay={400}>
-          <div className="mt-20 w-full flex justify-center">
+          <div className="mt-20 mb-6 w-full flex justify-center">
             <div className="w-full max-w-7xl flex flex-col sm:flex-row gap-12 px-8 text-sm text-center sm:text-left">
               <p>{firstSource}</p>
               <p>{secondSource}</p>
@@ -135,7 +158,7 @@ export default function Research({
         </ScrollReveal>
 
         {/* PAIN POINTS */}
-        <div className="mt-20 w-full flex justify-center">
+        <div className="mt-4 w-full max-w-7XDXCsdxsxl flex justify-center ">
           <div className="w-full max-w-7xl flex flex-col gap-10 px-8">
 
             <ScrollReveal>
@@ -149,7 +172,7 @@ export default function Research({
               {/* Cognitive */}
               <ScrollReveal delay={400}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 text-center rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{cognitiveTitle}</h3>
                     {cognitiveIcon && <div>{cognitiveIcon}</div>}
                     <p className="text-white text-center">{cognitiveText}</p>
@@ -160,7 +183,7 @@ export default function Research({
               {/* Emotional */}
               <ScrollReveal delay={600}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{emotionalTitle}</h3>
                     {emotionalIcon && <div>{emotionalIcon}</div>}
                     <p className="text-white text-center">{emotionalText}</p>
@@ -171,7 +194,7 @@ export default function Research({
               {/* Social */}
               <ScrollReveal delay={800}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{socialTitle}</h3>
                     {socialIcon && <div>{socialIcon}</div>}
                     <p className="text-white text-center">{socialText}</p>

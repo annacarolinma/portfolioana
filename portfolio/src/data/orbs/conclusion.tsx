@@ -2,18 +2,19 @@ export const conclusionData = {
   conclusiontext: (
     <>
       <p>
-        StarFocusApp demonstrates how research-driven design and iterative
-        prototyping can create an engaging and motivating experience for
-        children with ADHD. Through low-, mid-, and high-fidelity prototypes,
-        we refined user flows, layouts, and interactions to ensure clarity,
-        accessibility, and fun.
+        Orbs demonstrates how research-driven design and iterative prototyping
+        can create an accessible and meaningful personal finance experience for
+        young adults. Through continuous exploration and refinement, we focused
+        on clarity, usability, and trust to help users better understand and
+        manage their financial behavior.
       </p>
 
       <p className="mt-4">
-        The final solution combines gamified task management, story-based
-        mini-games, and a customizable monster companion to promote focus,
-        habit formation, and engagement. Visual and auditory feedback reinforces
-        progress and achievements, making the app both enjoyable and educational.
+        The final solution combines expense tracking, goal setting, and
+        AI-powered insights to support informed decision-making and healthier
+        financial habits. By presenting financial data in a clear and
+        non-judgmental way, Orbs reduces anxiety around money management and
+        encourages long-term engagement.
       </p>
 
       <p className="mt-6 font-bold">
@@ -22,23 +23,25 @@ export const conclusionData = {
 
       <ul className="mt-4 list-disc list-inside space-y-2">
         <li>
-          <strong>Expanded features:</strong> new mini-games, additional monster
-          customizations, and integration with real-life rewards.
+          <strong>Expanded financial features:</strong> investment tracking,
+          shared budgets, and deeper integrations with banking services.
         </li>
         <li>
-          <strong>Enhanced user experience:</strong> adaptive feedback,
-          personalized task suggestions, and improved accessibility options.
+          <strong>Smarter personalization:</strong> more advanced AI-driven
+          insights, predictive budgeting, and adaptive recommendations based on
+          user behavior.
         </li>
         <li>
-          <strong>Engagement &amp; retention:</strong> daily or weekly challenges,
-          and safe ways for children to share achievements with family or friends.
+          <strong>Education &amp; engagement:</strong> interactive learning
+          modules, goal-based challenges, and progress-driven motivation
+          strategies.
         </li>
       </ul>
 
       <p className="mt-6">
-        These enhancements aim to keep the app fun, motivating, and supportive,
-        ensuring long-term engagement while continuing to help children build
-        positive habits.
+        These enhancements aim to make Orbs a long-term financial companion,
+        empowering users to build confidence, consistency, and autonomy in
+        managing their personal finances.
       </p>
     </>
   ),

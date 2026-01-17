@@ -56,6 +56,8 @@ export default function StarfocusPage() {
           </>
         }
         images={[coverstarfocus]}
+        
+        repoUrl="https://github.com/PI4-T1/StarFocus"
       />
     
 
@@ -145,11 +147,15 @@ export default function StarfocusPage() {
       </div>
 
       <div ref={prototypeRef}>
-       
+              
         <Prototypes
           Prototypetext={prototypesData.Prototypetext}
-          HighFidelity={prototypesData.highFidelity}
+          HighFidelity={prototypesData.HighFidelity}
+          images={prototypesData.images}
+          demoVideo={prototypesData.demoVideo}
+          designSolutions={prototypesData.designSolutions}
         />
+
         
       </div>
 

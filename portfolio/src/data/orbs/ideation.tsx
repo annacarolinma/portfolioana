@@ -1,55 +1,37 @@
 
-import loginFlow from "../../assets/images/loginandhomestar.png";
-import taskFlow from "../../assets/images/taskflowmanagement.png";
-import lowfidelity from "../../assets/images/lowfidelity.png";
+import singuporbsflow from "../../assets/images/singuporbsflow.png";
+import expensestrackingorbs from "../../assets/images/expensestrackingorbs.png";
 
 
 export const ideationData = {
   Ideationtext: (
     <>
-      Based on research insights, we generated creative solutions to help children with 
-      ADHD stay focused and motivated. The app features a gamified task system, where 
-      completing tasks unlocks story chapters, mini-games, and character skins. Visual and
-       auditory cues, real-time guidance, and interactive feedback make task completion 
-       engaging and rewarding, supporting learning, habit formation, and motivation.
+      Based on research insights, we explored solutions to help young adults gain clarity 
+      and confidence in managing their personal finances. Orbs was designed as an intelligent 
+      financial planner that combines expense tracking, goal setting, and AI-powered guidance. 
+      By transforming financial data into clear insights and personalized recommendations, 
+      the platform encourages healthier financial habits and long-term engagement.
     </>
   ),
 
   projectGoals: (
     <>
-      User research revealed that children with ADHD often struggle to stay focused, organized, and motivated. 
-      They respond better to visual cues, clear guidance, and reward-based feedback that make completing tasks feel fun and achievable.
+      User research revealed that young adults often feel overwhelmed and anxious about 
+      managing money due to low financial literacy and lack of clear guidance. They need 
+      simple, accessible tools that provide visibility over their finances, actionable 
+      insights, and non-judgmental support to help them make informed decisions.
     </>
   ),
 
   userFlows: [
     {
-      title: "Login",
-      image: loginFlow,
+      title: "Onboarding & Login",
+      image: singuporbsflow,
     },
     {
-      title: "Task Management",
-      image: taskFlow,
+      title: "Expense Tracking & Insights",
+      image: expensestrackingorbs,
     },
   ],
-
-  prototypeLow: [
-    {
-      title: "Features",
-      image: lowfidelity,
-      text: (
-        <>
-          "The low-fidelity prototypes allowed us to test and refine the
-          app’s layout and structure before adding visual design elements. 
-          By using simple wireframes, we focused on the user flow, hierarchy of information, 
-          and placement of key elements such as task lists, reward screens, and navigation menus.",
-
-          Feedback from early testing helped us reorganize screens, 
-          simplify interactions, and prioritize important content, ensuring a clear and intuitive experience for children before moving to higher-fidelity designs."
-        </>
-      )
-    },
-  ]
-  
 
 } as const;

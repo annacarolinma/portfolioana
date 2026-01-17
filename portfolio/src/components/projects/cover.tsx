@@ -8,20 +8,24 @@ import ScrollReveal from "../animations/scrollReveal";
 gsap.registerPlugin(ScrollTrigger);
 
 type ProjectCoverProps = {
-  title: string;
-  subtitle?: string;
-  categories: string[];
-  description: React.ReactNode; 
-  images: string[]; 
+    title: string;
+    subtitle?: string;
+    categories: string[];
+    description: React.ReactNode; 
+    images: string[];
+    repoUrl?: string;
+    repoLabel?: string;
 };
 
 
 export default function ProjectCover({
-  title,
-  subtitle,
-  categories,
-  description,
-  images
+    title,
+    subtitle,
+    categories,
+    description,
+    images,
+    repoUrl,
+    repoLabel,
 }: ProjectCoverProps) {
 
     const imgRef = useRef<HTMLImageElement>(null);
@@ -59,7 +63,7 @@ export default function ProjectCover({
                 ref={imgRef}
                 src={images[0]}
                 alt={`${title} cover`}
-                className="w-89 md:w-1/2 lg:w-1/2 mb-2"
+                className="w-89 md:w-1/2 lg:w-1/2 mb-2 mt-8 "
             />
         )}
 
@@ -95,18 +99,21 @@ export default function ProjectCover({
                     <div className="description flex flex-col w-full md:full text-center items-center justify-center text-sm pt-8 gap-2 ">
                         <div className=" flex flex-col items-center justify-center w-full md:w-3/5 gap-4">
                             <p>{description}</p>
-                            <div className="gap-6">
-                                <p className="font-bold mt-6">GitHub repository</p>
-                                <a
-                                    href="https://github.com/PI4-T1/StarFocus"
+                            {repoUrl && (
+                                <div className="gap-6">
+                                    <p className="font-bold mt-6">
+                                    {repoLabel ?? "GitHub repository"}
+                                    </p>
+                                    <a
+                                    href={repoUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="underline hover:text-[#d842ec] text-[#D211EC] transition text-sm"
                                     >
                                     View the project code on GitHub
-                                </a>
-                            </div>
-                            
+                                    </a>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </ScrollReveal>

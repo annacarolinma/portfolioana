@@ -47,7 +47,7 @@ export default function Ideation({
     <ScrollReveal delay={300}>
         <div className="flex flex-col w-full sm:p-8 gap-6 mt-2 items-center justify-center">
 
-        <div className="w-full flex flex-col p-8 sm:p-8 lg:w-5/6 max-w-7xl">
+        <div className="w-full flex flex-col p-8 sm:p-2 lg:w-5/6 max-w-7xl">
             <h4 className="text-md sm:text-lg font-bold">
             Project Goals
             </h4>

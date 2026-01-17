@@ -1,7 +1,6 @@
 
 import loginFlow from "../../assets/images/loginandhomestar.png";
 import taskFlow from "../../assets/images/taskflowmanagement.png";
-import lowfidelity from "../../assets/images/lowfidelity.png";
 
 
 export const ideationData = {
@@ -32,24 +31,5 @@ export const ideationData = {
       image: taskFlow,
     },
   ],
-
-  prototypeLow: [
-    {
-      title: "Features",
-      image: lowfidelity,
-      text: (
-        <>
-          "The low-fidelity prototypes allowed us to test and refine the
-          app’s layout and structure before adding visual design elements. 
-          By using simple wireframes, we focused on the user flow, hierarchy of information, 
-          and placement of key elements such as task lists, reward screens, and navigation menus.",
-
-          Feedback from early testing helped us reorganize screens, 
-          simplify interactions, and prioritize important content, ensuring a clear and intuitive experience for children before moving to higher-fidelity designs."
-        </>
-      )
-    },
-  ]
-  
 
 } as const;

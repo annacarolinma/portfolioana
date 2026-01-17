@@ -1,121 +1,51 @@
-import { MdOutlinePsychology, MdOutlineSchool } from "react-icons/md";
-import { FaHeart } from "react-icons/fa";
+import {
+  MdOutlineVisibilityOff,
+  MdOutlineSentimentVeryDissatisfied,
+  MdOutlineBlock,
+} from "react-icons/md";
+
 
 export const researchData = {
   intro: (
     <>
-      We observed the daily routines of children with ADHD to identify challenges,
-      pain points, and motivational factors. In addition, we conducted desk research,
-      reviewing articles, studies, and existing apps to understand best practices in
-      gamification, attention support, and engagement strategies. Insights on attention,
-      impulsivity, and motivation guided the design of a gamified, engaging app tailored
-      to their needs.
+      The research was conducted in a qualitative and exploratory manner, based on the personal experiences of the team and informal conversations 
+      with close friends who are beginning their adult lives. These individuals share similar realities, such as entering their first job, recently 
+      achieving financial independence, and having little prior exposure to formal financial education.
+      The goal was not to collect statistical data, but to identify behavioral patterns, recurring pain points, 
+      and real needs experienced in everyday life.
     </>
   ),
 
   definition: (
     <>
-      Attention Deficit Hyperactivity Disorder (ADHD) is a neurodevelopmental disorder
-      characterized by inattention, hyperactivity, and impulsivity.
+      During the research, we identified several recurring patterns that reflect common behavioral and emotional challenges faced by young adults when managing their personal finances. These patterns reveal not only practical difficulties, but also psychological barriers that directly influence financial decision-making and long-term habits.
+
+      Difficulty understanding where money goes by the end of the month
+      Lack of clarity about how much can be spent without guilt
+      Use of scattered notes or financial apps that are abandoned after a few weeks
+      Feelings of frustration and anxiety when dealing with personal finances
+      A desire for simple, practical, and non-judgmental guidance
+      Interest in learning, but resistance to complex or overly technical financial content
     </>
   ),
 
-  symptoms: (
-    <ul className="list-disc pl-5 space-y-1">
-      <li>Difficulty maintaining focus on long tasks</li>
-      <li>Forgetting instructions or school materials</li>
-      <li>Restlessness and impulsivity</li>
-      <li>Difficulty following routines</li>
-    </ul>
-  ),
-
-  types: (
-    <ul className="list-disc pl-5 space-y-1">
-      <li><strong>Predominantly Inattentive:</strong> Difficulty maintaining attention</li>
-      <li><strong>Predominantly Hyperactive-Impulsive:</strong> Hyperactivity and impulsivity</li>
-      <li><strong>Combined Presentation:</strong> Combination of both types</li>
-    </ul>
-  ),
-
-  dailyLife: (
-    <ul className="list-disc pl-5 space-y-1">
-      <li><strong>Academic:</strong> Delays and difficulty completing tasks</li>
-      <li><strong>Social:</strong> Frustration with rules and challenges interacting with peers</li>
-      <li><strong>Habits:</strong> Difficulty organizing daily activities</li>
-    </ul>
-  ),
-
-  charts: [
-    {
-      value: 6.5,
-      label:
-        "Around 5%–8% of the global population is diagnosed with ADHD, roughly 400 million people. (World)",
-    },
-    {
-      value: 7.6,
-      label:
-        "7.6% of children and adolescents aged 6–17 are diagnosed with ADHD. (Brazil)",
-    },
-  ],
-
-  sources: {
-    first: (
-      <>
-        <span className="text-[#1B3AD3] font-semibold">
-          Brazilian Institute Pensi. About Attention Deficit Hyperactivity Disorder (ADHD). 2023.
-        </span>
-        <br />
-        <a
-          href="https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="break-all hover:underline"
-        >
-          https://institutopensi.org.br/falando-sobre-o-transtorno-do-deficit-de-atencao-com-hiperatividade-tdah
-        </a>
-      </>
-    ),
-    second: (
-      <>
-        <span className="text-[#1B3AD3] font-semibold">
-          Brazilian Ministry of Health. Between 5% and 8% of the world population has ADHD. gov.br, 2022.
-        </span>
-        <br />
-        <a
-          href="https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="break-all hover:underline"
-        >
-          https://www.gov.br/saude/pt-br/assuntos/noticias/2022/setembro/entre-5-e-8-da-populacao-mundial-apresenta-transtorno-de-deficit-de-atencao-com-hiperatividade
-        </a>
-      </>
-    ),
-  },
 
   painPoints: [
     {
-      title: "Cognitive challenges",
-      text: <>Difficulty maintaining attention, impulsivity, disorganization.</>,
-      icon: <MdOutlinePsychology size={80} className="text-white/90" />,
+      title: " Lack of Financial Visibility",
+      text: <>Users struggle to understand where their money goes each month, making it difficult to track expenses and maintain financial control.</>,
+      icon: <MdOutlineVisibilityOff size={80} className="text-white/90" />,
     },
     {
-      title: "Emotional impact",
-      text: <>Low motivation, frustration, low self-esteem.</>,
-      icon: <FaHeart size={80} className="text-white/90" />,
+      title: "Emotional Stress and Decision Anxiety",
+      text: <>Financial decisions often cause guilt and anxiety, leading users to avoid planning or abandon financial tools.</>,
+      icon: <MdOutlineSentimentVeryDissatisfied size={80} className="text-white/90" />,
     },
     {
-      title: "Social academic",
-      text: <>Struggles with schoolwork and peer interactions.</>,
-      icon: <MdOutlineSchool size={80} className="text-white/90" />,
+      title: "Low Engagement with Complex Tools",
+      text: <>Complex and technical financial solutions discourage learning and result in low long-term user engagement.</>,
+      icon: <MdOutlineBlock size={80} className="text-white/90" />,
     },
   ],
 
-  userNeeds: (
-    <>
-      The app fosters motivation, quick rewards, guided organization, engaging
-      interactions, and a sense of belonging, while visual and auditory feedback
-      reinforces progress and achievements.
-    </>
-  ),
 } as const;

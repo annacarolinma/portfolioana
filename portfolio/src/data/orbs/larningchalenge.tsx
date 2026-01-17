@@ -1,28 +1,26 @@
-
-
 export const challengesData = [
   {
-    title: "First experience with Java and server development",
+    title: "First experience using AI in a financial product",
     content: `
-One of the biggest challenges was working with Java for the first time to create the app’s server. 
-We had to learn backend concepts, data handling, and communication with the Firebase database. 
-This process helped me understand how the server interacts with the app and the importance of properly structuring routes, endpoints, and user authentication.
+One of the main challenges was integrating artificial intelligence for the first time in a real product context.
+We needed to understand how AI-generated insights could be meaningful, accurate, and responsible, while avoiding overwhelming or judgmental feedback.
+This process helped us learn how to design AI as a supportive tool that guides users rather than replaces their decision-making.
     `,
   },
   {
-    title: "Android Studio development and Kotlin programming",
+    title: "Designing a simple interface for complex financial information",
     content: `
-Working with Android Studio was also a new experience. 
-Learning to create mobile interfaces, handle responsive layouts, and integrate functionalities using Kotlin required a lot of practice. 
-This challenge helped me gain a deeper understanding of Android app architecture and how programming logic connects with the user interface.
+Presenting financial data in a clear and approachable way was a major challenge.
+Budgets, expenses, goals, and insights involve dense information that can easily become overwhelming.
+This pushed us to focus on information hierarchy, progressive disclosure, and visual clarity to ensure users could quickly understand their financial situation without stress.
     `,
   },
   {
-    title: "Creating illustrations and visual elements",
+    title: "Using Tailwind CSS to build a complex and scalable interface",
     content: `
-In addition to programming, designing the app’s visual elements was a significant learning experience. 
-Developing characters, stories, and scenes to make them playful and engaging required attention to design, visual cohesion, and consistency with the app’s concept. 
-This challenge strengthened my creative and interface design skills.
+Building Orbs’ interface with Tailwind CSS required careful planning to manage consistency across complex layouts.
+As the interface grew, maintaining spacing, typography, and responsive behavior became increasingly challenging.
+This experience strengthened our ability to structure reusable components, apply design systems, and scale complex interfaces efficiently.
     `,
   },
 ];

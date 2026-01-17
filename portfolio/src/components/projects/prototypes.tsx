@@ -1,36 +1,35 @@
 
 import { useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import Group1 from "../../assets/images/starfocus/Group1.png";
-import Group2 from "../../assets/images/starfocus/Group2.png";
-import Group3 from "../../assets/images/starfocus/Group3.png";
-import Group6 from "../../assets/images/starfocus/Group6.png";
-import Group7 from "../../assets/images/starfocus/Group7.png";
-import Group9 from "../../assets/images/starfocus/Group9.png";
-import Group10 from "../../assets/images/starfocus/Group10.png";
-import Group11 from "../../assets/images/starfocus/Group11.png";
-import Group12 from "../../assets/images/starfocus/Group12.png";
-import Group13 from "../../assets/images/starfocus/Group13.png";
-import Group14 from "../../assets/images/starfocus/Group14.png";
-import Group15 from "../../assets/images/starfocus/Group15.png";
-import demo from "../../assets/images/starfocus/video/demo.webm"
+export type MediaSource = string;
 import { HiPlay, HiPause } from "react-icons/hi2";
 import ScrollReveal from "../animations/scrollReveal";
+
+export type DesignSolutionItem = {
+  title: string;
+  description: React.ReactNode;
+};
 
 type PrototypesProps = {
   Prototypetext: React.ReactNode;
   HighFidelity: React.ReactNode;
+  images: readonly MediaSource[];
+  demoVideo?: MediaSource;
+  designSolutions: readonly DesignSolutionItem[];
+  variant?: "default" | "orbs";
 };
+
 
 export default function Prototypes({
   Prototypetext,
   HighFidelity,
+  designSolutions,
+  images,
+  demoVideo,
+  variant = "default",
 }: PrototypesProps) {
 
-  const prototypeImages = [
-    Group1, Group2, Group3, Group6, Group7, Group9,
-    Group10, Group11, Group12, Group13, Group14, Group15,
-  ];
+  const prototypeImages = images;
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -88,16 +87,26 @@ export default function Prototypes({
                 {prototypeImages.map((src, index) => (
                   <div
                     key={index}
-                    className="
-                      flex-[0_0_75%]
-                      sm:flex-[0_0_42%]
-                      lg:flex-[0_0_28%]
-                    "
-                  >
+                    className={
+                      variant === "orbs"
+                        ? `
+                          flex-[0_0_100%]
+                          sm:flex-[0_0_70%]
+                          lg:flex-[0_0_80%]
+                        `
+                        : `
+                          flex-[0_0_75%]
+                          sm:flex-[0_0_42%]
+                          lg:flex-[0_0_28%]
+                        `
+                      }
+                    >
                     <img
                       src={src}
                       alt={`High fidelity prototype ${index + 1}`}
-                      className="rounded-lg w-5/6 h-auto"
+                       className={`rounded-lg h-auto ${
+                          variant === "orbs" ? "w-full" : "w-5/6"
+                        }`}
                       loading="lazy"
                     />
                   </div>
@@ -106,61 +115,53 @@ export default function Prototypes({
             </div>
           </ScrollReveal>
 
-          {/* DESIGN SOLUTION */}
-          <div className="mt-8">
-            <ScrollReveal delay={300}>
-              <h4 className="text-md sm:text-lg font-bold">
-                Design solution
-              </h4>
-            </ScrollReveal>
+          
 
-            <ScrollReveal delay={400}>
-              <div className="w-full flex flex-col mt-8 gap-4">
-                <h4 className="text-lg font-bold">
-                  Tasks and child’s progress
+            {/* DESIGN SOLUTION */}
+            <div className="mt-8">
+              <ScrollReveal delay={300}>
+                <h4 className="text-md sm:text-lg font-bold">
+                  Design solution
                 </h4>
-                <p>
-                  Home: Provides an overview of the child’s tasks for the day,
-                  progress, and upcoming rewards. The layout highlights important
-                  actions and uses clear visual cues for motivation.
-                </p>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
 
-            <ScrollReveal delay={500}>
-              <div className="w-full flex flex-col mt-8 gap-4">
-                <h4 className="text-lg font-bold">
-                  Reward Map
-                </h4>
-                <p>
-                  Story: Unlockable story chapters and mini-games appear here.
-                  Children interact with their monster character, helping it
-                  overcome challenges caused by the villain through engaging
-                  mini-games.
-                </p>
-              </div>
-            </ScrollReveal>
-          </div>
+              {designSolutions.map((solution, index) => (
+                <ScrollReveal key={index} delay={400 + index * 100}>
+                  <div className="w-full flex flex-col mt-8 gap-4">
+                    <h4 className="text-lg font-bold">
+                      {solution.title}
+                    </h4>
+                    <p>
+                      {solution.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              ))}
+            </div>
 
           {/* APP DEMO */}
           <ScrollReveal delay={600}>
             <div className="mt-8">
               <h4 className="text-md sm:text-lg font-bold">
-                App Demo
+                Demo
               </h4>
 
               <div className="flex justify-center mt-8">
-                <div className="relative w-64 max-w-4xl">
-                  <video
-                    ref={videoRef}
-                    src={demo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="rounded-xl w-full"
-                  />
+                  <div className={`relative max-w-4xl ${
+                      variant === "orbs" ? "w-full" : "w-64"
+                    }`}>
+                  {demoVideo && (
+                    <video
+                      ref={videoRef}
+                      src={demoVideo}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="rounded-xl w-full"
+                    />
+                  )}
 
                   <button
                     onClick={togglePlay}
