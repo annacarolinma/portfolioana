@@ -1,5 +1,5 @@
 import './App.css';
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
 import CardsProject from "./components/home/cardsprojects";
 import StarfocusPage from "./pages/Starfocus";
 import RootLayoutCliente from "./layouts/RootLayoutCliente";
@@ -12,7 +12,7 @@ import MyWorldPage from "./pages/MyWorld";
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
       <Toaster
         position="top-center"
         toastOptions={{
@@ -26,6 +26,7 @@ export default function App() {
       />
 
       <Routes>
+        {/* Rota Home com background */}
         <Route 
           path="/" 
           element={
@@ -35,6 +36,7 @@ export default function App() {
           } 
         />
 
+        {/* Outras rotas */}
         <Route 
           path="/about" 
           element={
@@ -88,10 +90,7 @@ export default function App() {
             </RootLayoutCliente>
           } 
         />
-
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </>
+    </BrowserRouter>
   );
 }
-
