@@ -2,7 +2,7 @@ import ProjectCover from "../components/projects/cover";
 import coverstarfocus from "../assets/images/coverstarfocus.svg";
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import Research from "../components/projects/research";
 import { researchData } from "../data/starfocus/research";
 import { ideationData } from "../data/starfocus/ideation";
@@ -12,7 +12,6 @@ import Prototypes from "../components/projects/prototypes";
 import { prototypesData } from "../data/starfocus/prototypes";
 import Conclusion from "../components/projects/conclusion";
 import { conclusionData } from "../data/starfocus/conclusion";
-import { useEffect } from "react";
 import { challengesData } from "../data/starfocus/larningchalenge";
 import Learning from "../components/projects/learning";
 
@@ -22,12 +21,14 @@ export default function StarfocusPage() {
   const prototypeRef = useRef<HTMLDivElement>(null);
   const conclusionRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "auto", 
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
     });
   }, []);
+
 
   return (
     <div className="w-full min-h-screen flex flex-col items-center p-6 md:p-12">

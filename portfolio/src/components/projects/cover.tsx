@@ -31,30 +31,50 @@ export default function ProjectCover({
     const imgRef = useRef<HTMLImageElement>(null);
 
     useEffect(() => {
-        if (!imgRef.current) return;
+        const ctx = gsap.context(() => {
+            const img = imgRef.current;
+            if (!img) return;
 
-        gsap.fromTo(
-            imgRef.current,
-            {
-            scale: 1.8,        
-            opacity: 0,       
-            filter: "blur(10px)"
-            },
-            {
-            scale: 1,          // tamanho normal
-            opacity: 1,
-            filter: "blur(0px)",
-            duration: 1.2,
-            ease: "power3.out",
-            scrollTrigger: {
-                trigger: imgRef.current,
-                start: "top 80%", // quando a animação começa
-                end: "top 80%",   
-                scrub: false,     
-            },
+            const onLoad = () => {
+                gsap.fromTo(
+                    img,
+                    {
+                        scale: 1.8,
+                        opacity: 0,
+                        filter: "blur(10px)",
+                    },
+                    {
+                        scale: 1,
+                        opacity: 1,
+                        filter: "blur(0px)",
+                        duration: 1.2,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: img,
+                            start: "top 80%",
+                        },
+                    }
+                );
+
+
+                ScrollTrigger.refresh();
+            };
+
+            if (img.complete) {
+                onLoad();
+            } else {
+                img.addEventListener("load", onLoad);
             }
-        );
-        }, []);
+
+            // cleanup específico do evento da imagem
+            return () => {
+                img.removeEventListener("load", onLoad);
+            };
+        });
+
+        return () => ctx.revert();
+    }, []);
+
 
   return (
     <div className="w-full h-full flex flex-col items-center justify-center project-cover pt-8">
