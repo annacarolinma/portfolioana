@@ -5,9 +5,17 @@ import { useFadeInOnScroll } from "../hooks/useFadeInOnScroll";
 import TiltedCard from "../components/animations/tiltedCard";
 import me from "../assets/images/me.jpeg";
 import Journey from "../components/aboutMe/journey";
+import { useEffect } from "react";
 
 export default function About() {
    const ref3 = useFadeInOnScroll<HTMLDivElement>();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "auto", 
+    });
+  }, []);
   
   return (
     <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12 pb-8 mt-12 gap-12 ">

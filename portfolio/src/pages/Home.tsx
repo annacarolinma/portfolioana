@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Skills from "../components/aboutMe/skills";
 import Apresentation from "../components/home/apresentation";
 import CardsProject from "../components/home/cardsprojects";
@@ -8,6 +9,13 @@ export default function Home() {
   const ref1 = useFadeInOnScroll<HTMLDivElement>();
   const ref2 = useFadeInOnScroll<HTMLDivElement>();
   const ref3 = useFadeInOnScroll<HTMLDivElement>();
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "auto", 
+    });
+  }, []);
 
   return (
     <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12 pb-8 mt-12 gap-12">

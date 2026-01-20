@@ -23,10 +23,10 @@ export default function StarfocusPage() {
   const conclusionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: "auto", 
-      });
+    window.scrollTo({
+      top: 0,
+      behavior: "auto", 
+    });
   }, []);
 
   return (
