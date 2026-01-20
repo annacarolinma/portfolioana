@@ -9,10 +9,12 @@ import OrbsPage from './pages/Orbs';
 import AuroraPage from './pages/Aurora';
 import { Toaster } from "react-hot-toast";
 import MyWorldPage from "./pages/MyWorld";
+import ScrollToTop from "./utils/scrollToTop";
 
 export default function App() {
   return (
     <BrowserRouter>
+     <ScrollToTop />
       <Toaster
         position="top-center"
         toastOptions={{

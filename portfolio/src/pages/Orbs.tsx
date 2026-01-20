@@ -2,7 +2,6 @@ import ProjectCover from "../components/projects/cover";
 import coverorbs from "../assets/images/coverorbs.svg";
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
-import { useLayoutEffect, useRef } from "react";
 import Research from "../components/projects/research";
 import { researchData } from "../data/orbs/research";
 import { ideationData } from "../data/orbs/ideation";
@@ -14,20 +13,15 @@ import Conclusion from "../components/projects/conclusion";
 import { conclusionData } from "../data/orbs/conclusion";
 import { challengesData } from "../data/orbs/larningchalenge";
 import Learning from "../components/projects/learning";
+import { useRef } from "react";
 
 export default function OrbsPage() {
+
   const researchRef = useRef<HTMLDivElement>(null);
   const ideationRef = useRef<HTMLDivElement>(null);
   const prototypeRef = useRef<HTMLDivElement>(null);
   const conclusionRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-  }, []);
 
 
   return (

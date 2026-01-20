@@ -2,7 +2,6 @@ import ProjectCover from "../components/projects/cover";
 import coverstarfocus from "../assets/images/coverstarfocus.svg";
 import ProjectOverview from "../components/projects/projectOverview";
 import Steps from "../components/projects/steps";
-import { useLayoutEffect, useRef } from "react";
 import Research from "../components/projects/research";
 import { researchData } from "../data/starfocus/research";
 import { ideationData } from "../data/starfocus/ideation";
@@ -14,20 +13,15 @@ import Conclusion from "../components/projects/conclusion";
 import { conclusionData } from "../data/starfocus/conclusion";
 import { challengesData } from "../data/starfocus/larningchalenge";
 import Learning from "../components/projects/learning";
+import { useRef } from "react";
 
 export default function StarfocusPage() {
+
   const researchRef = useRef<HTMLDivElement>(null);
   const ideationRef = useRef<HTMLDivElement>(null);
   const prototypeRef = useRef<HTMLDivElement>(null);
   const conclusionRef = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-  }, []);
 
 
   return (
