@@ -7,6 +7,7 @@ import Group9 from "../../assets/images/orbs/browser-6.png";
 import Group10 from "../../assets/images/orbs/browser-7.png";
 import Group11 from "../../assets/images/orbs/browser-8.png";
 import Group12 from "../../assets/images/orbs/browser-9.png";
+import Group8 from "../../assets/images/orbs/signup.png"
 
 import orbsvideo from "../../assets/images/orbsvideo.webm";
 
@@ -31,6 +32,7 @@ export const prototypesData = {
   ),
 
   images: [
+    Group8,
     Group1,
     Group2,
     Group3,
