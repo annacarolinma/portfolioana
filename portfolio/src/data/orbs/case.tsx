@@ -1,8 +1,8 @@
 import type { CaseStudyData } from "../../components/caseStudy/types";
 import type { Lang } from "../../i18n/LanguageContext";
-import coverorbs from "../../assets/images/coverorbs.svg";
-import singuporbsflow from "../../assets/images/singuporbsflow.png";
-import expensestrackingorbs from "../../assets/images/expensestrackingorbs.png";
+import coverorbs from "../../assets/images/coverorbs.webp";
+import singuporbsflow from "../../assets/images/singuporbsflow.webp";
+import expensestrackingorbs from "../../assets/images/expensestrackingorbs.webp";
 import { prototypesData } from "./prototypes";
 
 // Facts below were checked against the Orbs-FrontEnd and Orbs-BackEnd repositories.

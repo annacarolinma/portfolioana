@@ -1,8 +1,8 @@
 import ProjectCard, { type Project } from "./projectCard";
 import SectionHeader from "./sectionHeader";
 import ScrollReveal from "../animations/scrollReveal";
-import starfocusui from "../../assets/images/starfocusui.png";
-import orbsui from "../../assets/images/orbsui.png";
+import starfocusui from "../../assets/images/starfocusui.webp";
+import orbsui from "../../assets/images/orbsui.webp";
 import { FaGithub } from "react-icons/fa";
 import { SITE } from "../../data/site";
 import { useTr } from "../../i18n/LanguageContext";

@@ -1,8 +1,8 @@
 import type { CaseStudyData } from "../../components/caseStudy/types";
 import type { Lang } from "../../i18n/LanguageContext";
-import coverstarfocus from "../../assets/images/coverstarfocus.svg";
-import loginFlow from "../../assets/images/loginandhomestar.png";
-import taskFlow from "../../assets/images/taskflowmanagement.png";
+import coverstarfocus from "../../assets/images/coverstarfocus.webp";
+import loginFlow from "../../assets/images/loginandhomestar.webp";
+import taskFlow from "../../assets/images/taskflowmanagement.webp";
 import { prototypesData } from "./prototypes";
 
 // Facts below were checked against the StarFocus repository (app + Java server).

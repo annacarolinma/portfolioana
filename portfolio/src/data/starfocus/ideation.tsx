@@ -1,6 +1,6 @@
 
-import loginFlow from "../../assets/images/loginandhomestar.png";
-import taskFlow from "../../assets/images/taskflowmanagement.png";
+import loginFlow from "../../assets/images/loginandhomestar.webp";
+import taskFlow from "../../assets/images/taskflowmanagement.webp";
 
 
 export const ideationData = {

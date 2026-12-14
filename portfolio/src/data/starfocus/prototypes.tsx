@@ -1,17 +1,17 @@
-import Group1 from "../../assets/images/starfocus/Group1.png";
-import Group2 from "../../assets/images/starfocus/Group2.png";
-import Group3 from "../../assets/images/starfocus/Group3.png";
-import Group6 from "../../assets/images/starfocus/Group6.png";
-import Group7 from "../../assets/images/starfocus/Group7.png";
-import Group9 from "../../assets/images/starfocus/Group9.png";
-import Group10 from "../../assets/images/starfocus/Group10.png";
-import Group11 from "../../assets/images/starfocus/Group11.png";
-import Group12 from "../../assets/images/starfocus/Group12.png";
-import Group13 from "../../assets/images/starfocus/Group13.png";
-import Group14 from "../../assets/images/starfocus/Group14.png";
-import Group15 from "../../assets/images/starfocus/Group15.png";
+import Group1 from "../../assets/images/starfocus/Group1.webp";
+import Group2 from "../../assets/images/starfocus/Group2.webp";
+import Group3 from "../../assets/images/starfocus/Group3.webp";
+import Group6 from "../../assets/images/starfocus/Group6.webp";
+import Group7 from "../../assets/images/starfocus/Group7.webp";
+import Group9 from "../../assets/images/starfocus/Group9.webp";
+import Group10 from "../../assets/images/starfocus/Group10.webp";
+import Group11 from "../../assets/images/starfocus/Group11.webp";
+import Group12 from "../../assets/images/starfocus/Group12.webp";
+import Group13 from "../../assets/images/starfocus/Group13.webp";
+import Group14 from "../../assets/images/starfocus/Group14.webp";
+import Group15 from "../../assets/images/starfocus/Group15.webp";
 
-import demo from "../../assets/images/starfocus/video/demo.webm";
+import demo from "../../assets/images/starfocus/video/starfocus-demo.mp4";
 
 import type { DesignSolutionItem } from "../../components/projects/prototypes";
 export const prototypesData = {

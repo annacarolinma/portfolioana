@@ -1,15 +1,15 @@
-import Group1 from "../../assets/images/orbs/browser-1.png";
-import Group2 from "../../assets/images/orbs/browser-2.png";
-import Group3 from "../../assets/images/orbs/browser-3.png";
-import Group6 from "../../assets/images/orbs/browser-4.png";
-import Group7 from "../../assets/images/orbs/browser-5.png";
-import Group9 from "../../assets/images/orbs/browser-6.png";
-import Group10 from "../../assets/images/orbs/browser-7.png";
-import Group11 from "../../assets/images/orbs/browser-8.png";
-import Group12 from "../../assets/images/orbs/browser-9.png";
-import Group8 from "../../assets/images/orbs/signup.png"
+import Group1 from "../../assets/images/orbs/browser-1.webp";
+import Group2 from "../../assets/images/orbs/browser-2.webp";
+import Group3 from "../../assets/images/orbs/browser-3.webp";
+import Group6 from "../../assets/images/orbs/browser-4.webp";
+import Group7 from "../../assets/images/orbs/browser-5.webp";
+import Group9 from "../../assets/images/orbs/browser-6.webp";
+import Group10 from "../../assets/images/orbs/browser-7.webp";
+import Group11 from "../../assets/images/orbs/browser-8.webp";
+import Group12 from "../../assets/images/orbs/browser-9.webp";
+import Group8 from "../../assets/images/orbs/signup.webp"
 
-import orbsvideo from "../../assets/images/orbsvideo.webm";
+import orbsvideo from "../../assets/images/orbs-demo.mp4";
 
 import type { DesignSolutionItem } from "../../components/projects/prototypes";
 

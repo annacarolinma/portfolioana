@@ -1,6 +1,6 @@
 
-import singuporbsflow from "../../assets/images/singuporbsflow.png";
-import expensestrackingorbs from "../../assets/images/expensestrackingorbs.png";
+import singuporbsflow from "../../assets/images/singuporbsflow.webp";
+import expensestrackingorbs from "../../assets/images/expensestrackingorbs.webp";
 
 
 export const ideationData = {

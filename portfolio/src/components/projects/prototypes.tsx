@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTr } from "../../i18n/LanguageContext";
 import useEmblaCarousel from "embla-carousel-react";
 export type MediaSource = string;
@@ -37,7 +37,27 @@ export default function Prototypes({
   const prototypeImages = images;
 
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  // Only download and play the demo when it scrolls into view (saves mobile data).
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !reduceMotion) {
+          video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        } else if (!entry.isIntersecting && !video.paused) {
+          video.pause();
+          setIsPlaying(false);
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [demoVideo]);
 
   const togglePlay = () => {
     if (!videoRef.current) return;
@@ -115,6 +135,7 @@ export default function Prototypes({
                       }
                     >
                     <img
+                      decoding="async"
                       src={src}
                       alt={`High fidelity prototype ${index + 1}`}
                        className={`rounded-lg h-auto ${
@@ -167,11 +188,10 @@ export default function Prototypes({
                     <video
                       ref={videoRef}
                       src={demoVideo}
-                      autoPlay
                       loop
                       muted
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       className="rounded-xl w-full"
                     />
                   )}
