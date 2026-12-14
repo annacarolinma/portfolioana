@@ -26,7 +26,7 @@ export const ideationGoals = {
       content: (
         <>
           <p className="text-justify">
-            Orbs is designed as a <span className="text-[#D211EC] font-bold">
+            Orbs is designed as a <span className="text-[#B794FF] font-bold">
             calm, intuitive, and non-judgmental financial experience
             </span>, helping young adults visualize their spending, reflect on habits, 
             and make better decisions without pressure. The interface prioritizes 

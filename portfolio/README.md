@@ -1,73 +1,64 @@
-# React + TypeScript + Vite
+# Ana Carolina — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Ana Carolina**, a full-stack developer with a designer's eye.
+Live at **[portfolioana.vercel.app](https://portfolioana.vercel.app/)**.
 
-Currently, two official plugins are available:
+It presents my case studies (research → design → code), the stack I work with, and a contact form.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- **React 19 + TypeScript**, bundled with **Vite**
+- **Tailwind CSS v4** for styling, with design tokens in `src/App.css`
+- **React Router** with lazy-loaded routes (each case study is its own chunk)
+- **Framer Motion** and **GSAP** for animations; **OGL** (WebGL) for the particle background
+- **Vercel Function + Resend** for the contact form (`api/contact.ts`), with server-side validation and a honeypot field
+- Deployed on **Vercel**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design
 
-## Expanding the ESLint configuration
+- Dark theme: near-black base with violet (`#9B6BFF`) and pink (`#F062C0`) accents
+- Code/IDE visual language: editor window in the hero, file tabs on project cards, `// 01.` section labels
+- Type: **Inter** for text, **JetBrains Mono** for code-flavored details
+- Respects `prefers-reduced-motion`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project structure
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+  components/
+    home/         hero (apresentation + codeWindow), project cards, contact
+    aboutMe/      stack groups, journey timeline
+    projects/     reusable case-study sections (cover, research, ideation, prototypes...)
+    backgrounds/  particle field + grid background
+  data/
+    site.ts       links and contact info
+    orbs/, starfocus/   content for each case study
+  pages/          Home, About, Orbs, Starfocus, NotFound
+api/
+  contact.ts      serverless function that sends the contact form via Resend
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Running locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cd portfolio
+npm install
+npm run dev
 ```
+
+The contact form posts to `/api/contact`, a Vercel serverless function. It needs these
+environment variables in Vercel (Settings → Environment Variables), **without** a `VITE_` prefix
+so they never reach the browser:
+
+```
+RESEND_API_KEY=re_...           # from resend.com
+CONTACT_TO_EMAIL=you@email.com  # inbox that receives the messages
+CONTACT_FROM=                   # optional, needs a verified domain in Resend
+```
+
+`npm run dev` serves the site only. To test the form locally, run `vercel dev`
+with the same variables in a `.env` file.
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/ana-carolina-morelli-chaves-8959a0228/) · [GitHub](https://github.com/annacarolinma) · carolinamorellichaves@gmail.com

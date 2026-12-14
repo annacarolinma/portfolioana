@@ -61,7 +61,7 @@ export const researchData = {
   sources: {
     first: (
       <>
-        <span className="text-[#1B3AD3] font-semibold">
+        <span className="text-[#9B6BFF] font-semibold">
           Brazilian Institute Pensi. About Attention Deficit Hyperactivity Disorder (ADHD). 2023.
         </span>
         <br />
@@ -77,7 +77,7 @@ export const researchData = {
     ),
     second: (
       <>
-        <span className="text-[#1B3AD3] font-semibold">
+        <span className="text-[#9B6BFF] font-semibold">
           Brazilian Ministry of Health. Between 5% and 8% of the world population has ADHD. gov.br, 2022.
         </span>
         <br />

@@ -95,7 +95,7 @@ export default function ProjectCover({
                 <ScrollReveal delay={200}>
                     <div className="text-lg md:text-2xl mb-4 flex flex-col items-center justify-center">
                         {subtitle && <span>{subtitle}</span>}
-                        <h1 className="text-5xl lg:text-8xl">{title}</h1>
+                        <h1 className="text-5xl lg:text-8xl font-extrabold tracking-tight text-white">{title}</h1>
                     </div>
 
                     {/* Categories */}
@@ -116,7 +116,7 @@ export default function ProjectCover({
                 </ScrollReveal>
                 {/* Description */}
                 <ScrollReveal>
-                    <div className="description flex flex-col w-full md:full text-center items-center justify-center text-sm pt-8 gap-2 ">
+                    <div className="description flex flex-col w-full md:full text-center items-center justify-center text-base sm:text-lg text-[#B7B2C6] pt-8 gap-2 ">
                         <div className=" flex flex-col items-center justify-center w-full md:w-3/5 gap-4">
                             <p>{description}</p>
                             {repoUrl && (
@@ -128,7 +128,7 @@ export default function ProjectCover({
                                     href={repoUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="underline hover:text-[#d842ec] text-[#D211EC] transition text-sm"
+                                    className="underline hover:text-[#B794FF] text-[#B794FF] transition text-sm"
                                     >
                                     View the project code on GitHub
                                     </a>

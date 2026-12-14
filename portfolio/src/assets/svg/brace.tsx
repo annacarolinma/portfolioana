@@ -1,4 +1,4 @@
-const Brace = ({ fill = "#D211EC", className = "" }) => {
+const Brace = ({ fill = "#B794FF", className = "" }) => {
   return (
     <svg
       viewBox="0 0 33 130"

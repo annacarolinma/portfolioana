@@ -7,7 +7,7 @@ interface PinkSelectorProps {
 
 const PinkSelector: React.FC<PinkSelectorProps> = ({
   className = "",
-  stroke = "#D211EC",
+  stroke = "#B794FF",
 }) => {
   return (
     <svg

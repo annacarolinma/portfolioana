@@ -1,112 +1,67 @@
 import { Link } from "react-router-dom";
+import { HiArrowRight } from "react-icons/hi2";
+import { useTr } from "../../i18n/LanguageContext";
 
-interface ProjectCardProps {
+type T = { en: string; pt: string };
+
+export interface Project {
+  slug: string;
   image: string;
   title: string;
-  description: string;
-  technologies?: string[];
-  link?: string;
+  type: T; // e.g. "Android app · Team project"
+  description: T;
+  role: T;
+  technologies: string[];
+  link: string;
 }
 
-const ProjectCard = ({
-  image,
-  title,
-  description,
-  technologies = [],
-  link,
-}: ProjectCardProps) => {
-  const Card = (
-    <article
-      className="
-        group relative
-        w-full
-        rounded-2xl overflow-hidden
-        bg-gradient-to-b from-[#1B1E23] to-[#14161A]
-        border border-white/10
-        transition-all duration-300
-        hover:-translate-y-2 hover:shadow-xl hover:shadow-[#D211EC]/10
-      "
-    >
-      <div className="flex flex-col sm:flex-row">
-        {/* Image */}
-        <div className="relative sm:w-89 h-48 sm:h-auto overflow-hidden">
-          <img
-            src={image}
-            alt={title}
-            className="
-              w-full h-full object-cover
-              transition-transform duration-500
-              group-hover:scale-110
-            "
-          />
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+  const tr = useTr();
+  const { image, title, type, description, role, technologies, link } = project;
+  const reverse = index % 2 === 1;
 
-          {/* Overlay */}
-          <div
-            className="
-              absolute inset-0
-              bg-gradient-to-r sm:bg-gradient-to-l
-              from-black/70 via-black/20 to-transparent
-            "
-          />
-        </div>
+  return (
+    <Link to={link} className="group block">
+      <article className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#110F18]/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#9B6BFF]/40 hover:shadow-[0_20px_60px_-25px_rgba(155,107,255,0.45)]">
+        <div className={`flex flex-col md:flex-row ${reverse ? "md:flex-row-reverse" : ""}`}>
+          {/* image */}
+          <div className="relative flex items-center overflow-hidden bg-[#0B0A10] md:w-[46%]">
+            <img
+              src={image}
+              alt={`${title}`}
+              loading="lazy"
+              className="aspect-[355/224] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
 
-        {/* Content */}
-        <div className="flex flex-col justify-between p-6 gap-4">
-          <div className="flex flex-col gap-3">
-            <h2 className="text-xl font-semibold text-white">
-              {title}
-            </h2>
+          {/* content */}
+          <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-8">
+            <div className="flex flex-col gap-4">
+              <p className="text-sm text-[#9C97AD]">{tr(type)}</p>
+              <h3 className="text-2xl font-bold text-white sm:text-3xl">{title}</h3>
+              <p className="leading-relaxed text-[#B7B2C6]">{tr(description)}</p>
 
-            {/* Technologies */}
-            {technologies.length > 0 && (
+              <p className="text-sm text-[#9C97AD]">
+                <span className="font-medium text-[#C9B6FF]">{tr({ en: "My role:", pt: "Meu papel:" })}</span> {tr(role)}
+              </p>
+
               <ul className="flex flex-wrap gap-2">
                 {technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="
-                      text-xs font-medium
-                      px-2 py-1 rounded-full
-                      bg-white/5 text-[#CFCFD8]
-                      border border-white/10
-                    "
-                  >
+                  <li key={tech} className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 text-xs text-[#CFC9DE]">
                     {tech}
                   </li>
                 ))}
               </ul>
-            )}
+            </div>
 
-            <p className="text-sm text-[#B5B5C0] leading-relaxed line-clamp-3">
-              {description}
-            </p>
-          </div>
-
-          {/* CTA */}
-          <span
-            className="
-              inline-flex items-center gap-2
-              text-sm font-semibold
-              text-[#D211EC]
-              opacity-80 group-hover:opacity-100
-              transition-opacity
-            "
-          >
-            View case
-            <span className="transition-transform group-hover:translate-x-1">
-              →
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#C9B6FF]">
+              {tr({ en: "Read the case study", pt: "Ler o estudo de caso" })}
+              <HiArrowRight className="transition-transform group-hover:translate-x-1" />
             </span>
-          </span>
+          </div>
         </div>
-      </div>
-    </article>
-  );
-
-  return link ? (
-    <Link to={link} className="block">
-      {Card}
+      </article>
     </Link>
-  ) : (
-    Card
   );
 };
 

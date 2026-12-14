@@ -1,77 +1,43 @@
-"use client";
-
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { FaGithub, FaLinkedinIn, FaBehance } from "react-icons/fa";
+import SectionLink from "../../utils/sectionLink";
+import { NAV_LINKS, SITE } from "../../data/site";
+import { useTr } from "../../i18n/LanguageContext";
 
 export default function Footer() {
-  const navigate = useNavigate();
-  const [activeLink, setActiveLink] = useState<string | null>(null);
-
-  const links = [
-    { to: "/", label: "Home" },
-    { to: "/about", label: "About" },
-    { to: "/myworld", label: "My World" },
-  ];
-
-  const handleNavigate = (to: string) => {
-    setActiveLink(to);
-
-    setTimeout(() => {
-      navigate(to);
-    }, 160); // tempo pra animação aparecer
-  };
+  const year = new Date().getFullYear();
+  const tr = useTr();
 
   return (
-    <footer className="relative w-full p-6 md:p-10 flex flex-row justify-between items-center border-t border-[#2B2B2B] mt-14">
+    <footer className="mt-24 border-t border-white/[0.06]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="space-y-2">
+          <p className="font-silkscreen text-base">Ana Carolina</p>
+          <p className="text-sm text-[#9C97AD]">
+            {tr({ en: "Designed and built by me", pt: "Desenhado e desenvolvido por mim" })} · {year}
+          </p>
+        </div>
 
-      {/* Borda superior */}
-      <div className="md:block absolute top-0 left-0 w-full border-t border-[#D9D9D9]" />
+        <ul className="flex flex-wrap gap-5 text-sm text-[#9C97AD]">
+          {NAV_LINKS.map((link) => (
+            <li key={link.to}>
+              <SectionLink to={link.to} className="transition-colors hover:text-[#ECE9F3]">
+                {tr(link.label)}
+              </SectionLink>
+            </li>
+          ))}
+        </ul>
 
-      {/* MENU DESKTOP */}
-      <div className="md:flex gap-12 text-[#D9D9D9]">
-        {links.map((link) => (
-          <button
-            key={link.to}
-            onClick={() => handleNavigate(link.to)}
-            className="relative text-lg font-spacemono group outline-none flex flex-col sm:flex-row pt-2"
-          >
-            {link.label}
-
-            {/* Linha azul */}
-            <span
-              className={`
-                absolute left-1/2 -translate-x-1/2 bottom-[-6px]
-                h-[2px] bg-blue-600 rounded-full transition-all duration-300
-                ${activeLink === link.to ? "w-full" : "w-0"}
-                group-hover:w-full
-              `}
-            />
-
-            {/* Risquinhos laterais */}
-            <span
-              className={`
-                absolute bottom-[-8px] left-0 w-[2px] h-[8px]
-                bg-blue-600 rounded-full transition-opacity duration-300
-                ${activeLink === link.to ? "opacity-100" : "opacity-0"}
-                group-hover:opacity-100
-              `}
-            />
-
-            <span
-              className={`
-                absolute bottom-[-8px] right-0 w-[2px] h-[8px]
-                bg-blue-600 rounded-full transition-opacity duration-300
-                ${activeLink === link.to ? "opacity-100" : "opacity-0"}
-                group-hover:opacity-100
-              `}
-            />
-          </button>
-        ))}
-      </div>
-
-      {/* LOGO */}
-      <div className="text-md sm:text-lg font-silkscreen text-[#D9D9D9]">
-        Ana Carolina
+        <div className="flex gap-3 text-[#9C97AD]">
+          <a href={SITE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition-colors hover:text-[#ECE9F3]">
+            <FaGithub size={20} />
+          </a>
+          <a href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-[#ECE9F3]">
+            <FaLinkedinIn size={20} />
+          </a>
+          <a href={SITE.behance} target="_blank" rel="noreferrer" aria-label="Behance" className="transition-colors hover:text-[#ECE9F3]">
+            <FaBehance size={20} />
+          </a>
+        </div>
       </div>
     </footer>
   );

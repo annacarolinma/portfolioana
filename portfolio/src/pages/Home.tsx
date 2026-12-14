@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Skills from "../components/aboutMe/skills";
 import Apresentation from "../components/home/apresentation";
 import CardsProject from "../components/home/cardsprojects";
@@ -6,36 +5,24 @@ import GetInTouch from "../components/home/getInTouch";
 import { useFadeInOnScroll } from "../hooks/useFadeInOnScroll";
 
 export default function Home() {
-  const ref1 = useFadeInOnScroll<HTMLDivElement>();
-  const ref2 = useFadeInOnScroll<HTMLDivElement>();
-  const ref3 = useFadeInOnScroll<HTMLDivElement>();
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: "auto", 
-    });
-  }, []);
+  const projectsRef = useFadeInOnScroll<HTMLDivElement>();
+  const contactRef = useFadeInOnScroll<HTMLDivElement>();
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-start pt-12 pb-8 mt-12 gap-12">
+    <div className="flex w-full flex-col gap-28">
+      <Apresentation />
 
-      <div ref={ref1} className="fade-section flex flex-col justify-center items-center w-full pb-6 pt-18">
-        <Apresentation />
-      </div>
-
-      
-      <div id="projects" ref={ref2} className="fade-section w-full h-full pt-18 mb-8">
+      <div id="projects" ref={projectsRef} className="fade-section scroll-mt-24">
         <CardsProject />
       </div>
 
-      <Skills />
-
-      <div id="contact" ref={ref3} className="fade-section w-full pt-2 mt-8">
-        <GetInTouch />
+      <div id="stack" className="scroll-mt-24">
+        <Skills />
       </div>
 
+      <div id="contact" ref={contactRef} className="fade-section scroll-mt-24">
+        <GetInTouch />
+      </div>
     </div>
   );
 }
-

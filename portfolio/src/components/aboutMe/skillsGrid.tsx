@@ -54,7 +54,7 @@ export default function SkillsIconsGrid() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="text-xl sm:text-2xl md:text-3xl font-spacemono text-[#D9D9D9]"
+        className="text-xl sm:text-2xl md:text-3xl font-spacemono text-[#ECE9F3]"
       >
         Skills
       </motion.h2>

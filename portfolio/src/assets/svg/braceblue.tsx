@@ -1,4 +1,4 @@
-const BraceBlue = ({ fill = "#1B3AD3", className = "" }) => {
+const BraceBlue = ({ fill = "#9B6BFF", className = "" }) => {
   return (
     <svg
       width="13"

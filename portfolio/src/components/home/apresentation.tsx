@@ -1,122 +1,93 @@
+import { FaGithub, FaLinkedinIn, FaBehance } from "react-icons/fa";
+import { HiArrowRight } from "react-icons/hi2";
 import Brace from "../../assets/svg/brace.tsx";
-import Selector from "../../assets/svg/selector.tsx";
-import Secondbrace from "../../assets/svg/secondbrace.tsx"
 import TextType from "./texttype";
-import "../../App.css"; 
+import Keycaps from "./keycaps";
+import { SITE } from "../../data/site";
+import SectionLink from "../../utils/sectionLink";
+import { useLang, useTr } from "../../i18n/LanguageContext";
 
 export default function Apresentation() {
+  const { lang } = useLang();
+  const tr = useTr();
+
   return (
-    <div className=" w-full h-full mt-4 pl-10 pr-10 pt-26 flex flex-col justify-start items-center" >
-      <div className=" w-full h-full flex flex-row justify-center items-center gap-2 text-center flex-wrap sm:flex-row sm:gap-3">
-        <div className="flex flex-row justify-center items-center hello-animate">
-          <Brace/>
+    <section className="mx-auto grid w-full max-w-6xl items-center gap-16 px-6 pt-32 pb-10 md:pt-40 lg:grid-cols-[1.15fr_auto]">
+      {/* Left: text */}
+      <div className="flex min-w-0 flex-col items-start">
+        {/* Hello World, with Ana's brace */}
+        <div className="hello-animate flex items-center gap-3">
+          <Brace className="!h-10 sm:!h-14" />
           <TextType
-            as="h1"
-            text="Hello World,"
+            key={lang}
+            as="p"
+            text={tr({ en: "Hello World,", pt: "Olá mundo," })}
             typingSpeed={60}
-            pauseDuration={2000}
             loop={false}
             showCursor={false}
-            className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#D9D9D9]"
+            className="text-2xl text-[#ECE9F3] sm:text-3xl font-mono"
           />
         </div>
-       
-         {/* Container com meu nome + Seletor */}
-        <div className="relative flex items-center">
-          <TextType
-            as="h1"
-            text="I'm Ana"
-            typingSpeed={60}           // velocidade de digitação
-            pauseDuration={2000}       // tempo antes de apagar (se loop=true)
-            loop={false}               // não repete
-            showCursor={true}          // mostrar cursor
-            className="text-xl sm:text-3xl md:text-7xl font-spacemono text-[#D9D9D9]"
-            initialDelay={1300}        // sincroniza com animação do hello
-          />
-          {/* Seletor animado */}
-          <div className= "selector-animate absolute -right-4 sm:-right-8 md:-right-10 top-1/2 -translate-y-1/2">
-            <Selector/>
-          </div>
-        </div>
-      </div>
 
- 
-      <div className="mt-4 text-center md:pt-6 flex items-center justify-center gap-2 opacity-0 animate-fadeInUp">
-        <h2 className="text-[#D9D9D9] text-xs sm:text-sm md:text-2xl lg:text-4xl font-spacemono">
-          ui/ux designer & developer
-        </h2>
-        <Secondbrace className="w-3 h-3 md:w-6 md:h-6" /> 
-      </div>
-
-      <div className="relative flex flex-col items-center text-center md:pt-2 pt-2">
-        <p className=" text-[#D9D9D9] text-[10px] sm:text-xs md:text-sm lg:text-lg font-spacemono opacity-0 animate-fadeInUp">
-          Shaping ideas into seamless digital experiences —{" "}
-          <span className="relative inline-block concept-text">
-            from concept to code
-            {/* <PinkSelector className="animate-pinkHighlight  bottom-0 right-0 -left-4/5 transform translate-x-1/5 " /> */}
+        <h1 className="hello-animate mt-5 text-5xl font-extrabold tracking-tight text-white sm:text-7xl" style={{ animationDelay: "0.2s" }}>
+          {tr({ en: "I'm", pt: "Eu sou a" })}{" "}
+          <span className="selection">
+            Ana
+            {/* Figma-like selection box, with the motion from Ana's original selector animation */}
+            <span className="selection-box" aria-hidden="true">
+              <span className="handle" />
+              <span className="handle" />
+              <span className="handle" />
+              <span className="handle" />
+              <span className="size-tag">designer & developer</span>
+            </span>
           </span>
+        </h1>
+
+        <h2 className="hello-animate mt-12 text-2xl font-semibold leading-snug text-[#ECE9F3] sm:text-3xl" style={{ animationDelay: "0.35s" }}>
+          {tr({
+            en: <>Full-stack developer with a <span className="text-gradient">designer's eye</span>.</>,
+            pt: <>Desenvolvedora full stack com <span className="text-gradient">olhar de designer</span>.</>,
+          })}
+        </h2>
+
+        <p className="hello-animate mt-5 max-w-xl text-base leading-relaxed text-[#9C97AD] sm:text-lg" style={{ animationDelay: "0.45s" }}>
+          {tr({
+            en: "I studied Software Engineering at PUC-Campinas, but I started out designing blogs and book covers. Today I do both: I design the screens in Figma and write the code that brings them to life, front and back.",
+            pt: "Me formei em Engenharia de Software na PUC-Campinas, mas comecei desenhando blogs e capas de livro. Hoje faço as duas coisas: desenho as telas no Figma e escrevo o código que dá vida a elas, do front ao back.",
+          })}
         </p>
+
+        <div className="hello-animate mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.55s" }}>
+          <SectionLink to="/#projects" className="btn-primary">
+            {tr({ en: "See my projects", pt: "Ver projetos" })} <HiArrowRight />
+          </SectionLink>
+          <SectionLink to="/#contact" className="btn-secondary">
+            {tr({ en: "Get in touch", pt: "Falar comigo" })}
+          </SectionLink>
+        </div>
+
+        <div className="hello-animate mt-8 flex flex-wrap items-center gap-4 text-[#9C97AD]" style={{ animationDelay: "0.65s" }}>
+          <a href={SITE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="transition-colors hover:text-white">
+            <FaGithub size={20} />
+          </a>
+          <a href={SITE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="transition-colors hover:text-white">
+            <FaLinkedinIn size={20} />
+          </a>
+          <a href={SITE.behance} target="_blank" rel="noreferrer" aria-label="Behance" className="transition-colors hover:text-white">
+            <FaBehance size={20} />
+          </a>
+          <span className="hidden h-px w-10 bg-white/15 sm:block" />
+          <a href={`mailto:${SITE.email}`} className="text-sm transition-colors hover:text-white">
+            {SITE.email}
+          </a>
+        </div>
       </div>
 
-      {/* Buttons */}
-      <div className="opacity-0 animate-fadeInUp mt-6 flex flex-row py-4 md:px-6 md:py-3 gap-6 pt-10 text-xs sm:text-sm md:text-base lg:text-lg">
-        {/* View my work */}
-        <a href="#projects" className="relative ">
-          <button id="view-my-work-btn">
-            View my work
-
-            {/* estrelas (SVG simples) */}
-            <svg className="star-1" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-            <svg className="star-2" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-            <svg className="star-3" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-            <svg className="star-4" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-            <svg className="star-5" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-            <svg className="star-6" viewBox="0 0 24 24">
-              <path className="fil0" d="M12 0l2.9 8.9H24l-7.45 5.4L19.45 24 12 18.6 4.55 24l2.9-9.7L0 8.9h9.1z"/>
-            </svg>
-
-          </button>
-        </a>
-
-
-
-        {/* Get in touch */}
-        <a
-          href="#contact"
-          className="
-            px-2 py-4 md:px-6 md:py-3 text-center flex justify-center items-center
-            text-xs sm:text-xs md:text-sm lg:text-base
-            font-spacemono
-            text-[#D9D9D9]
-            bg-transparent
-            border border-[#3D6AFF]
-            rounded-md
-            transition-all duration-300
-            font-bold
-            hover:text-[#3D6AFF]
-            hover:-translate-y-0.5
-          "
-        >
-          Get in touch
-        </a>
-
+      {/* Right: keycaps */}
+      <div className="hello-animate flex justify-center" style={{ animationDelay: "0.4s" }}>
+        <Keycaps />
       </div>
-
-    </div>
+    </section>
   );
 }

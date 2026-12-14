@@ -28,7 +28,7 @@ export const ideationGoals = {
             <>
                 <p className="text-justify">
                     A mobile application designed to help children with ADHD stay focused 
-                    and motivated through  <span className="text-[#D211EC] font-bold">
+                    and motivated through  <span className="text-[#B794FF] font-bold">
                     gamified task management, progress tracking, and interactive feedback
                     </span>. A companion character guides and encourages children, 
                     making task completion more engaging and rewarding.

@@ -1,5 +1,6 @@
 
 import { useRef, useState } from "react";
+import { useTr } from "../../i18n/LanguageContext";
 import useEmblaCarousel from "embla-carousel-react";
 export type MediaSource = string;
 import { HiPlay, HiPause } from "react-icons/hi2";
@@ -17,6 +18,8 @@ type PrototypesProps = {
   demoVideo?: MediaSource;
   designSolutions: readonly DesignSolutionItem[];
   variant?: "default" | "orbs";
+  /** hide the section title/intro (used inside the new case-study layout) */
+  compact?: boolean;
 };
 
 
@@ -27,8 +30,10 @@ export default function Prototypes({
   images,
   demoVideo,
   variant = "default",
+  compact = false,
 }: PrototypesProps) {
 
+  const tr = useTr();
   const prototypeImages = images;
 
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -51,9 +56,10 @@ export default function Prototypes({
   });
 
   return (
-    <div className="w-full text-white px-4 py-6 mb-8">
+    <div className={compact ? "w-full text-white" : "w-full text-white px-4 py-6 mb-8"}>
 
       {/* TITLE + TEXT */}
+      {!compact && (
       <ScrollReveal>
         <div className="w-full flex flex-col items-center gap-4 p-8">
           <h2 className="text-2xl sm:text-4xl font-bold">
@@ -65,12 +71,17 @@ export default function Prototypes({
           </p>
         </div>
       </ScrollReveal>
+      )}
 
-      <div className="flex flex-col w-full p-8 gap-6 items-center">
-        <div className="w-full flex flex-col lg:w-5/6 max-w-7xl">
+      <div className={compact ? "flex flex-col w-full gap-6 items-center" : "flex flex-col w-full p-8 gap-6 items-center"}>
+        <div className={compact ? "w-full flex flex-col" : "w-full flex flex-col lg:w-5/6 max-w-7xl"}>
 
           {/* High fidelity */}
           <ScrollReveal delay={100}>
+            {compact ? (
+              <p className="text-sm text-[#9C97AD]">{tr({ en: "High-fidelity screens · drag to see more", pt: "Telas em alta fidelidade · arraste para ver mais" })}</p>
+            ) : (
+            <>
             <h4 className="text-md sm:text-lg font-bold">
               High-fidelity
             </h4>
@@ -78,6 +89,8 @@ export default function Prototypes({
             <p className="text-sm sm:text-base sm:text-justify pt-6">
               {HighFidelity}
             </p>
+            </>
+            )}
           </ScrollReveal>
 
           {/* EMBLA CAROUSEL */}
@@ -121,7 +134,7 @@ export default function Prototypes({
             <div className="mt-8">
               <ScrollReveal delay={300}>
                 <h4 className="text-md sm:text-lg font-bold">
-                  Design solution
+                  {tr({ en: "Design solution", pt: "Solução de design" })}
                 </h4>
               </ScrollReveal>
 
@@ -143,7 +156,7 @@ export default function Prototypes({
           <ScrollReveal delay={600}>
             <div className="mt-8">
               <h4 className="text-md sm:text-lg font-bold">
-                Demo
+                {tr({ en: "Demo", pt: "Demonstração" })}
               </h4>
 
               <div className="flex justify-center mt-8">

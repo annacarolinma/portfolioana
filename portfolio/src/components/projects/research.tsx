@@ -76,7 +76,7 @@ export default function Research({
               }`}
             >
 
-              <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+              <h4 className="text-md sm:text-lg text-[#9B6BFF] font-bold">
                 Insights
               </h4>
 
@@ -162,7 +162,7 @@ export default function Research({
           <div className="w-full max-w-7xl flex flex-col gap-10 px-8">
 
             <ScrollReveal>
-              <h4 className="text-md sm:text-lg text-[#1B3AD3] font-bold">
+              <h4 className="text-md sm:text-lg text-[#9B6BFF] font-bold">
                 Pain Points
               </h4>
             </ScrollReveal>
@@ -172,7 +172,7 @@ export default function Research({
               {/* Cognitive */}
               <ScrollReveal delay={400}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 text-center rounded-4xl text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 text-center rounded-4xl text-sm flex flex-col justify-center items-center bg-[#110F18] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{cognitiveTitle}</h3>
                     {cognitiveIcon && <div>{cognitiveIcon}</div>}
                     <p className="text-white text-center">{cognitiveText}</p>
@@ -183,7 +183,7 @@ export default function Research({
               {/* Emotional */}
               <ScrollReveal delay={600}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#110F18] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{emotionalTitle}</h3>
                     {emotionalIcon && <div>{emotionalIcon}</div>}
                     <p className="text-white text-center">{emotionalText}</p>
@@ -194,7 +194,7 @@ export default function Research({
               {/* Social */}
               <ScrollReveal delay={800}>
                 <div className="relative h-80 md:h-98 w-full max-w-xs">
-                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#1B1E23] backdrop-blur-xl border border-white/80 shadow-lg">
+                  <div className="gap-6 h-full p-6 rounded-4xl text-center text-sm flex flex-col justify-center items-center bg-[#110F18] backdrop-blur-xl border border-white/80 shadow-lg">
                     <h3 className="font-bold text-white">{socialTitle}</h3>
                     {socialIcon && <div>{socialIcon}</div>}
                     <p className="text-white text-center">{socialText}</p>

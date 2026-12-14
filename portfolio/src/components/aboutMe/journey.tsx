@@ -1,30 +1,44 @@
 import { motion, type Variants } from "framer-motion";
+import { useTr } from "../../i18n/LanguageContext";
 
 const journey = [
   {
-    year: "2016",
-    title: "The Beginning — Tumblr, Amino & Visual Communities",
-    text: "My creative journey began on Tumblr and Amino, where I engaged with design-focused communities and had my first contact with HTML through blog customization. I created visual blogs, shared Photoshop tutorials, and later launched a YouTube channel to teach design techniques. During this time, I also worked on freelance projects on Wattpad, creating book covers and gaining my first experience with real clients and creative briefs."
+    year: { en: "2016", pt: "2016" },
+    title: { en: "It started with blogs", pt: "Tudo começou com blogs" },
+    text: {
+      en: "On Tumblr and Amino I joined design communities and touched HTML for the first time, customizing my blogs. I shared Photoshop tutorials, started a YouTube channel about design and made book covers for writers on Wattpad, my first real clients and briefs.",
+      pt: "No Tumblr e no Amino entrei em comunidades de design e tive meu primeiro contato com HTML, customizando meus blogs. Compartilhei tutoriais de Photoshop, criei um canal no YouTube sobre design e fiz capas de livro para escritores no Wattpad, meus primeiros clientes e briefings de verdade.",
+    },
   },
   {
-    year: "Design → UI/UX",
-    title: "From Visual Design to User Experience",
-    text: "Over time, my interest evolved from purely visual design to user-centered experiences. I began to focus on usability, interaction, accessibility, and how people feel when navigating digital products — shifting my mindset from aesthetics alone to purposeful design."
+    year: { en: "Design → UI/UX", pt: "Design → UI/UX" },
+    title: { en: "From pretty to useful", pt: "Do bonito ao útil" },
+    text: {
+      en: "Over time I got more interested in how people use things than in how they look: usability, interaction, accessibility and how it feels to navigate a product.",
+      pt: "Com o tempo, fiquei mais interessada em como as pessoas usam as coisas do que em como elas parecem: usabilidade, interação, acessibilidade e a sensação de navegar por um produto.",
+    },
   },
   {
-    year: "Software Engineering",
-    title: "Turning Ideas into Real Products",
-    text: "During my academic journey in Software Engineering at PUC-Campinas, I learned how to transform ideas into functional systems. This phase strengthened my understanding of logic, data structures, software architecture, and how front-end and back-end connect to create scalable products."
+    year: { en: "Software Engineering", pt: "Engenharia de Software" },
+    title: { en: "Learning to build it", pt: "Aprendendo a construir" },
+    text: {
+      en: "At PUC-Campinas I learned to turn ideas into working systems: logic, data structures, architecture and how front-end and back-end fit together. Every semester project became a chance to design and code at the same time.",
+      pt: "Na PUC-Campinas aprendi a transformar ideias em sistemas funcionando: lógica, estruturas de dados, arquitetura e como front-end e back-end se conectam. Cada projeto de semestre virou uma chance de desenhar e programar ao mesmo tempo.",
+    },
   },
   {
-    year: "Today",
-    title: "UI/UX Designer & Front-end Developer",
-    text: "Today, I work at the intersection of design and development, crafting intuitive, efficient, and visually thoughtful interfaces. I combine design thinking with front-end engineering while continuously learning, refining my process, and evolving as a professional."
-  }
+    year: { en: "Today", pt: "Hoje" },
+    title: { en: "Full-stack, with a designer's eye", pt: "Full stack, com olhar de designer" },
+    text: {
+      en: "I work across the whole product, from interface design to React front-ends and the APIs and databases behind them. Right now I'm going deeper into back-end and AI through new projects.",
+      pt: "Trabalho no produto inteiro, do design de interface ao front em React e às APIs e bancos de dados por trás dele. Agora estou me aprofundando em back-end e IA com projetos novos.",
+    },
+  },
 ];
 
 
 export default function Journey() {
+    const tr = useTr();
 
     const containerVariants = {
         hidden: {},
@@ -61,16 +75,16 @@ export default function Journey() {
     };
 
   return (
-    <section className="w-full max-w-3xl px-8 space-y-10">
+    <section className="w-full max-w-3xl space-y-10">
       {/* Title */}
       <motion.h2
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="text-2xl sm:text-3xl font-spacemono text-[#D9D9D9]"
+        className="text-2xl sm:text-3xl font-bold text-white"
       >
-        My Journey
+        {tr({ en: "My journey", pt: "Minha trajetória" })}
       </motion.h2>
 
       {/* Timeline */}
@@ -90,19 +104,19 @@ export default function Journey() {
             {/* Dot */}
             <motion.span
               variants={dotVariants}
-              className="absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-[#D211EC]"
+              className="absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-gradient-to-br from-[#9B6BFF] to-[#B794FF]"
             />
 
-            <span className="text-sm text-[#D211EC] font-medium">
-              {item.year}
+            <span className="text-sm text-[#B794FF] font-medium">
+              {tr(item.year)}
             </span>
 
             <h3 className="text-lg font-medium text-white mt-1">
-              {item.title}
+              {tr(item.title)}
             </h3>
 
             <p className="text-[#D9D9D9]/80 mt-2 leading-relaxed">
-              {item.text}
+              {tr(item.text)}
             </p>
           </motion.div>
         ))}

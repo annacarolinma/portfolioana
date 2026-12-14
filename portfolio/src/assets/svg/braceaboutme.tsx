@@ -4,7 +4,7 @@ type SelectorAboutmeProps = {
 };
 
 const SelectorAboutme = ({
-  stroke = "#1B3AD3",
+  stroke = "#9B6BFF",
   className = "",
 }: SelectorAboutmeProps) => {
   return (
