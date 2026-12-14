@@ -1,5 +1,6 @@
 
 
+
 export const challengesData = [
   {
     title: "First experience with Java and server development",
