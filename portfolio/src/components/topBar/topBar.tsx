@@ -28,7 +28,7 @@ export default function Topbar() {
   return (
     <header
       className={`fixed top-0 left-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? "border-b border-white/[0.06] bg-[#08070D]/75 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled ? "border-b border-white/[0.06] bg-[#08070D]/95 md:bg-[#08070D]/75 md:backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -69,7 +69,7 @@ export default function Topbar() {
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-white/[0.06] bg-[#08070D]/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-white/[0.06] bg-[#08070D]/95 md:backdrop-blur-xl md:hidden">
           <ul className="flex flex-col px-6 py-4">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>

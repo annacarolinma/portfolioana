@@ -84,7 +84,7 @@ export default function Skills() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.45, delay: gi * 0.08 }}
-            className="rounded-2xl border border-white/[0.08] bg-[#110F18]/80 p-5 backdrop-blur transition-colors hover:border-[#9B6BFF]/35"
+            className="rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-5 md:backdrop-blur transition-colors hover:border-[#9B6BFF]/35"
           >
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">

@@ -11,7 +11,7 @@ import type { CaseStudyData } from "./types";
 /* Small building blocks                                               */
 /* ------------------------------------------------------------------ */
 
-const card = "rounded-2xl border border-white/[0.08] bg-[#110F18]/80 backdrop-blur";
+const card = "rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 md:backdrop-blur";
 
 function Section({ id, label, title, children }: { id: string; label: string; title: ReactNode; children: ReactNode }) {
   return (

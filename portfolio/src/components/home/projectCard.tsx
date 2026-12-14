@@ -22,7 +22,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 
   return (
     <Link to={link} className="group block">
-      <article className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#110F18]/80 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#9B6BFF]/40 hover:shadow-[0_20px_60px_-25px_rgba(155,107,255,0.45)]">
+      <article className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 md:backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-[#9B6BFF]/40 hover:shadow-[0_20px_60px_-25px_rgba(155,107,255,0.45)]">
         <div className={`flex flex-col md:flex-row ${reverse ? "md:flex-row-reverse" : ""}`}>
           {/* image */}
           <div className="relative flex items-center overflow-hidden bg-[#0B0A10] md:w-[46%]">

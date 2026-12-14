@@ -68,7 +68,7 @@ export default function GetInTouch() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         {/* Left */}
-        <div className="flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-[#110F18]/80 p-7 backdrop-blur">
+        <div className="flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-7 md:backdrop-blur">
           <div>
             <p className="text-sm text-[#9C97AD]">E-mail</p>
             <a
@@ -99,7 +99,7 @@ export default function GetInTouch() {
         {/* Right: form */}
         <form
           onSubmit={handleSubmit}
-          className="relative grid gap-4 rounded-2xl border border-white/[0.08] bg-[#110F18]/80 p-7 backdrop-blur sm:grid-cols-2"
+          className="relative grid gap-4 rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-7 md:backdrop-blur sm:grid-cols-2"
         >
           {/* Honeypot: hidden from people, bots tend to fill it in */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">

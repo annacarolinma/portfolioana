@@ -11,8 +11,8 @@ export default function LightRaysBackground() {
     <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
       <div className="absolute inset-0 bg-grid" />
 
-      <div className="absolute -top-40 left-1/2 -translate-x-[70%] h-[520px] w-[520px] rounded-full bg-[#9B6BFF]/20 blur-[140px]" />
-      <div className="absolute -top-20 left-1/2 translate-x-[10%] h-[420px] w-[420px] rounded-full bg-[#6D4BFF]/15 blur-[140px]" />
+      {/* soft glows: radial gradients instead of filter: blur(), which is very expensive on phones */}
+      <div className="absolute inset-x-0 top-0 h-[700px] bg-[radial-gradient(ellipse_45%_55%_at_35%_0%,rgba(155,107,255,0.16),transparent_70%),radial-gradient(ellipse_40%_50%_at_65%_5%,rgba(109,75,255,0.12),transparent_70%)]" />
 
       {showParticles && (
       <div className="absolute inset-0 opacity-60">

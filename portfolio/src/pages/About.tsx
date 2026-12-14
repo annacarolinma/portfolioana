@@ -117,7 +117,7 @@ export default function About() {
           {WHAT_I_DO.map(({ icon: Icon, title, text }) => (
             <div
               key={title.en}
-              className="rounded-2xl border border-white/[0.08] bg-[#110F18]/80 p-6 backdrop-blur transition-colors hover:border-[#9B6BFF]/35"
+              className="rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-6 md:backdrop-blur transition-colors hover:border-[#9B6BFF]/35"
             >
               <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#9B6BFF]/15 text-[#C9B6FF]">
                 <Icon size={20} />
