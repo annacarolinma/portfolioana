@@ -53,8 +53,8 @@ export default function Apresentation() {
 
         <p className="hello-animate mt-5 max-w-xl text-base leading-relaxed text-[#9C97AD] sm:text-lg" style={{ animationDelay: "0.45s" }}>
           {tr({
-            en: "I studied Software Engineering at PUC-Campinas, but I started out designing blogs and book covers. Today I do both: I design the screens in Figma and write the code that brings them to life, front and back.",
-            pt: "Me formei em Engenharia de Software na PUC-Campinas, mas comecei desenhando blogs e capas de livro. Hoje faço as duas coisas: desenho as telas no Figma e escrevo o código que dá vida a elas, do front ao back.",
+            en: "I started out designing blog layouts when I was 12. Today I bring that same eye for detail to complete products, from prototype to deploy.",
+            pt: "Comecei criando layouts de blog aos 12 anos. Hoje levo a mesma atenção aos detalhes para produtos completos, do protótipo ao deploy.",
           })}
         </p>
 
