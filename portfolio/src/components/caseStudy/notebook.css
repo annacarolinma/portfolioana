@@ -1,51 +1,21 @@
-/* paper pages of the case-study binder */
+/* case-study pages drawn as engraved plates */
 .nb-page {
   position: relative;
   min-width: 0;
-  border: 1px solid #ddd9e6;
-  border-radius: 6px;
-  background: #fbfaf7;
-  box-shadow: 0 1px 2px rgba(14, 11, 20, 0.05), 0 22px 44px -32px rgba(14, 11, 20, 0.35);
+  margin-inline: 4px;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
 }
-/* binder holes and the margin line */
-.nb-page::before {
-  content: "";
-  position: absolute;
-  top: 1.5rem;
-  bottom: 1.5rem;
-  left: 0.55rem;
-  width: 10px;
-  background: radial-gradient(circle at 5px 8px, #fff 3.5px, #c6c1d6 4px, #c6c1d6 4.5px, transparent 5px) 0 0 / 10px 3.5rem repeat-y;
-}
-.nb-page::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 1.6rem;
-  width: 1px;
-  background: #e4d9ff;
-  pointer-events: none;
-}
-@media (min-width: 640px) {
-  .nb-page::before { left: 0.9rem; }
-  .nb-page::after { left: 2.6rem; }
-}
-
 .nb-label {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #6a3ff0;
+  font: 500 0.75rem "JetBrains Mono", ui-monospace, monospace;
+  color: var(--ink-2);
 }
 .nb-title {
-  font-family: "Inter", system-ui, sans-serif;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .nb-value {
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 1rem;
-  color: #0e0b14;
 }

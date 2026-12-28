@@ -1,13 +1,10 @@
-import { HiArrowRight, HiOutlineSwatch, HiOutlineCodeBracket, HiOutlineServerStack } from "react-icons/hi2";
 import { Link } from "react-router-dom";
-import TiltedCard from "../components/animations/tiltedCard";
 import Journey from "../components/aboutMe/journey";
 import ana from "../assets/images/ana.jpg";
 import { useTr } from "../i18n/LanguageContext";
 
 const WHAT_I_DO = [
   {
-    icon: HiOutlineSwatch,
     title: { en: "Design", pt: "Design" },
     text: {
       en: "Research, user flows, wireframes and high-fidelity prototypes in Figma. I care a lot about hierarchy and accessibility.",
@@ -15,7 +12,6 @@ const WHAT_I_DO = [
     },
   },
   {
-    icon: HiOutlineCodeBracket,
     title: { en: "Front-end", pt: "Front-end" },
     text: {
       en: "Turning those screens into responsive interfaces with React, TypeScript and Tailwind, without losing details along the way.",
@@ -23,7 +19,6 @@ const WHAT_I_DO = [
     },
   },
   {
-    icon: HiOutlineServerStack,
     title: { en: "Back-end", pt: "Back-end" },
     text: {
       en: "APIs and data models with Node.js, NestJS, Python/FastAPI, SQL and graph databases.",
@@ -36,23 +31,22 @@ export default function About() {
   const tr = useTr();
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 pt-32 md:pt-40">
+    <div className="wrap flex flex-col gap-20 pt-28 pb-20 md:pt-36">
       {/* Intro */}
-      <section className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
-        <div className="hello-animate flex flex-col gap-6">
-          <span className="section-label">{tr({ en: "About me", pt: "Sobre mim" })}</span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-[#0E0B14] sm:text-6xl">
+      <section className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr]">
+        <div className="flex flex-col gap-6">
+          <h1 className="plate-h2 border-b-[3px] border-double border-[var(--rule)] pb-4">
             {tr({
-              en: <>Hi, I'm <span className="font-silkscreen text-gradient">Ana</span>.</>,
-              pt: <>Oi, eu sou a <span className="font-silkscreen text-gradient">Ana</span>.</>,
+              en: <>Hi, I'm <span className="font-silkscreen font-normal">Ana</span>.</>,
+              pt: <>Oi, eu sou a <span className="font-silkscreen font-normal">Ana</span>.</>,
             })}
           </h1>
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-[#3A3545]">
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-[var(--ink-2)]">
             {tr({
               en: (
                 <>
                   <p>
-                    I'm a <strong className="font-semibold text-[#0E0B14]">full-stack developer</strong> from Brazil, and I
+                    I'm a <strong className="font-semibold text-[var(--ink)]">full-stack developer</strong> from Brazil, and I
                     recently graduated in Software Engineering at PUC-Campinas.
                   </p>
                   <p>
@@ -68,7 +62,7 @@ export default function About() {
               pt: (
                 <>
                   <p>
-                    Sou <strong className="font-semibold text-[#0E0B14]">desenvolvedora full stack</strong> e me formei
+                    Sou <strong className="font-semibold text-[var(--ink)]">desenvolvedora full stack</strong> e me formei
                     recentemente em Engenharia de Software na PUC-Campinas.
                   </p>
                   <p>
@@ -84,9 +78,9 @@ export default function About() {
               ),
             })}
           </div>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-4 pt-2">
             <Link to="/#projects" className="btn-primary">
-              {tr({ en: "See my projects", pt: "Ver projetos" })} <HiArrowRight />
+              {tr({ en: "See my projects", pt: "Ver projetos" })}
             </Link>
             <Link to="/#contact" className="btn-secondary">
               {tr({ en: "Get in touch", pt: "Falar comigo" })}
@@ -94,45 +88,27 @@ export default function About() {
           </div>
         </div>
 
-        <div className="hello-animate flex justify-center" style={{ animationDelay: "0.2s" }}>
-          <TiltedCard
-            imageSrc={ana}
-            altText="Ana Carolina"
-            captionText="Ana Carolina"
-            imageWidth="300px"
-            imageHeight="375px"
-            containerHeight="395px"
-            containerWidth="300px"
-            scaleOnHover={1.04}
-            rotateAmplitude={8}
-            showMobileWarning={false}
-          />
-        </div>
+        <figure className="plate mx-auto w-full max-w-[340px] p-4">
+          <img src={ana} alt="Ana Carolina" className="aspect-[4/5] w-full border border-[var(--ink)] object-cover" />
+          <figcaption className="fig">Fig. 1: Ana Carolina</figcaption>
+        </figure>
       </section>
 
       {/* What I do */}
       <section>
-        <span className="section-label">{tr({ en: "What I do", pt: "O que eu faço" })}</span>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {WHAT_I_DO.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title.en}
-              className="rounded-2xl border border-[#DEDBE6] bg-white p-6 transition-colors hover:border-[#7C4DFF]/35"
-            >
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#EDE6FF] text-[#6A3FF0]">
-                <Icon size={20} />
-              </span>
-              <h3 className="mb-2 font-semibold text-[#0E0B14]">{tr(title)}</h3>
-              <p className="text-sm leading-relaxed text-[#55505F]">{tr(text)}</p>
+        <h2 className="plate-h2">{tr({ en: "What I do", pt: "O que eu faço" })}</h2>
+        <div className="plate mt-8 grid divide-y divide-[var(--rule)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          {WHAT_I_DO.map(({ title, text }) => (
+            <div key={title.en} className="p-6">
+              <h3 className="mb-3 border-b border-[var(--rule)] pb-2 text-[22px] font-bold">{tr(title)}</h3>
+              <p className="text-[15px] text-[var(--ink-2)]">{tr(text)}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Journey */}
-      <section>
-        <Journey />
-      </section>
+      <Journey />
     </div>
   );
 }

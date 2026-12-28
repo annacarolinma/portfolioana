@@ -4,14 +4,16 @@ import { useTr } from "../i18n/LanguageContext";
 export default function NotFound() {
   const tr = useTr();
   return (
-    <section className="mx-auto flex min-h-[70vh] max-w-6xl flex-col items-start justify-center gap-6 px-6 pt-24">
-      <span className="section-label">404</span>
-      <h1 className="text-4xl font-bold text-[#0E0B14] sm:text-5xl">
-        {tr({ en: "This page doesn't exist.", pt: "Essa página não existe." })}
-      </h1>
-      <Link to="/" className="btn-primary">
-        {tr({ en: "Back to home", pt: "Voltar para o início" })}
-      </Link>
+    <section className="wrap flex min-h-[80vh] flex-col justify-center pt-28 pb-16">
+      <div className="plate">
+        <p className="border-b border-[var(--ink)] px-6 py-3 font-mono text-sm">404</p>
+        <div className="flex flex-col items-start gap-8 px-6 py-12">
+          <h1 className="plate-h2">{tr({ en: "This page doesn't exist.", pt: "Essa página não existe." })}</h1>
+          <Link to="/" className="btn-primary">
+            {tr({ en: "Back to home", pt: "Voltar para o início" })}
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

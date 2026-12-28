@@ -1,4 +1,3 @@
-import { motion, type Variants } from "framer-motion";
 import { useTr } from "../../i18n/LanguageContext";
 
 const journey = [
@@ -36,92 +35,23 @@ const journey = [
   },
 ];
 
-
 export default function Journey() {
-    const tr = useTr();
-
-    const containerVariants = {
-        hidden: {},
-        show: {
-            transition: {
-            staggerChildren: 0.15,
-            },
-        },
-    };
-
-    const itemVariants: Variants = {
-        hidden: { opacity: 0, y: 20 },
-        show: {
-            opacity: 1,
-            y: 0,
-            transition: {
-            duration: 0.4,
-            ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
-            },
-        },
-    };
-
-
-    const dotVariants: Variants = {
-        hidden: { scale: 0 },
-        show: {
-            scale: 1,
-            transition: {
-            type: "spring",
-            stiffness: 300,
-            damping: 20,
-            },
-        },
-    };
+  const tr = useTr();
 
   return (
-    <section className="w-full max-w-3xl space-y-10">
-      {/* Title */}
-      <motion.h2
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className="text-2xl sm:text-3xl font-bold text-[#0E0B14]"
-      >
-        {tr({ en: "My journey", pt: "Minha trajetória" })}
-      </motion.h2>
-
-      {/* Timeline */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="relative border-l border-[#DEDBE6] pl-6 space-y-10"
-      >
-        {journey.map((item, index) => (
-          <motion.div
-            key={index}
-            variants={itemVariants}
-            className="relative"
-          >
-            {/* Dot */}
-            <motion.span
-              variants={dotVariants}
-              className="absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-gradient-to-br from-[#6A3FF0] to-[#6A3FF0]"
-            />
-
-            <span className="text-sm text-[#6A3FF0] font-medium">
-              {tr(item.year)}
-            </span>
-
-            <h3 className="text-lg font-medium text-[#0E0B14] mt-1">
-              {tr(item.title)}
-            </h3>
-
-            <p className="text-[#55505F] mt-2 leading-relaxed">
-              {tr(item.text)}
-            </p>
-          </motion.div>
+    <section>
+      <h2 className="plate-h2">{tr({ en: "My journey", pt: "Minha trajetória" })}</h2>
+      <ol className="mt-8 border-t-2 border-[var(--ink)]">
+        {journey.map((item) => (
+          <li key={item.title.en} className="grid gap-2 border-b border-[var(--rule)] py-6 md:grid-cols-[5fr_6fr] md:gap-12">
+            <div>
+              <p className="font-mono text-sm text-[var(--ink-2)]">{tr(item.year)}</p>
+              <h3 className="mt-1 text-[22px] leading-snug font-bold">{tr(item.title)}</h3>
+            </div>
+            <p className="text-[var(--ink-2)]">{tr(item.text)}</p>
+          </li>
         ))}
-      </motion.div>
+      </ol>
     </section>
   );
 }
-

@@ -85,7 +85,7 @@ function DesktopLinks() {
         >
           <SectionLink
             to={link.to}
-            className={`tap block rounded-full px-3 py-2 transition-colors ${active === link.to ? "font-medium text-[#0E0B14]" : "text-[#55505F] hover:text-[#0E0B14]"}`}
+            className={`tap block px-3 py-2 ${active === link.to ? "font-semibold" : ""}`}
           >
             {tr(link.label)}
           </SectionLink>
@@ -118,9 +118,9 @@ export default function Topbar() {
   }, [menuOpen]);
 
   return (
-    <header className={`tb fixed top-0 left-0 z-50 w-full ${scrolled ? "is-scrolled" : ""} ${menuOpen ? "max-md:bg-white" : ""}`}>
-      <nav className="tb-row mx-auto flex max-w-6xl items-center justify-between px-6">
-        <Link to="/" className="tap tb-logo font-silkscreen text-lg text-[#0E0B14]" aria-label="Home">
+    <header className={`tb fixed top-0 left-0 z-50 w-full ${scrolled ? "is-scrolled" : ""}`}>
+      <nav className="tb-row wrap flex items-center justify-between">
+        <Link to="/" className="tap tb-logo font-silkscreen text-[17px]" aria-label="Home">
           {[..."Ana Carolina"].map((letter, i) => (
             <span key={i} aria-hidden="true" style={{ animationDelay: `${i * 0.03}s` }}>
               {letter}
@@ -155,10 +155,10 @@ export default function Topbar() {
 
       <div className={`tb-menu md:hidden ${menuOpen ? "is-open" : ""}`}>
         <div className="overflow-hidden">
-          <ul className="flex flex-col px-6 py-4">
+          <ul className="wrap flex flex-col pb-2">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <SectionLink to={link.to} onClick={() => setMenuOpen(false)} className="block py-3 text-lg text-[#0E0B14]">
+                <SectionLink to={link.to} onClick={() => setMenuOpen(false)} className="block border-b border-[var(--rule)] py-3 text-base">
                   {tr(link.label)}
                 </SectionLink>
               </li>

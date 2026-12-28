@@ -30,16 +30,12 @@ const ALIASES: Record<string, Command> = {
   about: "about",
 };
 
-const linkClass =
-  "tap text-white underline decoration-[#7C4DFF] underline-offset-4 hover:text-[#C9B6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF]";
-
-const chipClass =
-  "tap cursor-pointer justify-center rounded-md border border-[#3D3656] px-3 py-1 text-[13px] text-[#C9B6FF] transition-colors hover:border-[#7C4DFF] hover:bg-[#7C4DFF]/15 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C9B6FF]";
+const linkClass = "tap";
 
 function Prompt({ children }: { children?: ReactNode }) {
   return (
-    <p className="flex gap-2 text-white">
-      <span className="text-[#7C4DFF]" aria-hidden="true">$</span>
+    <p className="flex gap-2 text-[#ffe0aa]">
+      <span aria-hidden="true">$</span>
       <span className="min-w-0 break-all">{children}</span>
     </p>
   );
@@ -112,9 +108,9 @@ function Terminal() {
 
   function chips(list: readonly (typeof CHIPS)[number][]) {
     return (
-      <div className="flex flex-wrap gap-2 [text-shadow:none]">
+      <div className="chips">
         {list.map((chip) => (
-          <button key={chip} type="button" className={chipClass} onClick={() => pick(chipLabel(chip))}>
+          <button key={chip} type="button" onClick={() => pick(chipLabel(chip))}>
             {chipLabel(chip)}
           </button>
         ))}
@@ -146,7 +142,7 @@ function Terminal() {
           <dl>
             {SKILL_GROUPS.map((group) => (
               <div key={group.title.en} className="mb-1">
-                <dt className="text-white">{tr(group.title).toLowerCase()}</dt>
+                <dt className="text-[#ffe0aa]">{tr(group.title).toLowerCase()}</dt>
                 <dd>{group.skills.map((skill) => skill.name.toLowerCase()).join(", ")}</dd>
               </div>
             ))}
@@ -272,20 +268,10 @@ function Terminal() {
   }
 
   return (
-    <div
-      ref={boxRef}
-      onClick={handleClick}
-      className="relative cursor-text overflow-hidden rounded-xl border border-[#2E2840] bg-[#0E0B14] font-mono shadow-[0_0_48px_-16px_rgba(124,77,255,0.55)] focus-within:border-[#7C4DFF]"
-    >
-      <div className="flex h-9 items-center gap-1.5 border-b border-[#2E2840] px-4" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#7C4DFF]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#C9B6FF]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white" />
-      </div>
-
+    <div ref={boxRef} onClick={handleClick} className="crt cursor-text">
       <div
         ref={screenRef}
-        className="h-80 overflow-y-auto p-4 text-sm leading-6 text-[#C9B6FF] [text-shadow:0_0_8px_rgba(124,77,255,0.55)] sm:px-6"
+        className="screen"
       >
         {!cleared &&
           INTRO.map((command, i) =>
@@ -300,7 +286,7 @@ function Terminal() {
         {!done && (
           <Prompt>
             {current.slice(0, chars)}
-            <span className="caret !bg-[#7C4DFF]" aria-hidden="true" />
+            <span className="caret" aria-hidden="true" />
           </Prompt>
         )}
 
@@ -327,7 +313,7 @@ function Terminal() {
 
         {/* stays focusable while the intro is typing; focusing it skips to the end */}
         <form onSubmit={handleSubmit} className={`flex items-center gap-2 ${done ? "" : "h-0 overflow-hidden opacity-0"}`}>
-          <span className="text-[#7C4DFF]" aria-hidden="true">$</span>
+          <span aria-hidden="true">$</span>
           <input
             ref={inputRef}
             value={value}
@@ -345,18 +331,12 @@ function Terminal() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="tap min-w-0 flex-1 border-b border-transparent bg-transparent text-base text-white caret-[#7C4DFF] outline-none placeholder:text-xs placeholder:text-[#8F86A8] sm:placeholder:text-sm focus:border-[#7C4DFF]"
+            className="tap min-w-0 flex-1 border-b border-transparent bg-transparent text-base text-[#ffe0aa] caret-[#f2b257] outline-none placeholder:text-xs placeholder:text-[#b58b52] sm:placeholder:text-sm focus:border-[#f2b257]"
           />
         </form>
       </div>
 
-      <div className="border-t border-[#2E2840] p-3 sm:px-6">{chips(CHIPS)}</div>
-
-      {/* faint scanlines */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(201,182,255,0.045)_0_1px,transparent_1px_3px)]"
-        aria-hidden="true"
-      />
+      {chips(CHIPS)}
     </div>
   );
 }
@@ -366,22 +346,22 @@ export default function Footer() {
   const tr = useTr();
 
   return (
-    <footer className="mt-24 bg-[#0E0B14] text-white">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10">
+    <footer className="foot">
+      <div className="wrap flex flex-col gap-8">
         <Terminal />
 
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
             <p className="font-silkscreen text-base">Ana Carolina</p>
-            <p className="text-sm text-[#B7B2C6]">
+            <p className="text-sm">
               {tr({ en: "Designed and built by me", pt: "Projetado e construído por mim" })} · {year}
             </p>
           </div>
 
-          <ul className="flex flex-wrap gap-5 text-sm text-[#B7B2C6]">
+          <ul className="flex flex-wrap gap-5 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <SectionLink to={link.to} className="tap transition-colors hover:text-white">
+                <SectionLink to={link.to} className="tap">
                   {tr(link.label)}
                 </SectionLink>
               </li>

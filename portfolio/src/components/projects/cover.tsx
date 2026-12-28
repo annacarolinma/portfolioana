@@ -1,4 +1,3 @@
-import { HiArrowUpRight } from "react-icons/hi2";
 import { useEffect } from "react";
 import {useRef} from "react";
 import gsap from "gsap";
@@ -83,7 +82,7 @@ export default function ProjectCover({
                 ref={imgRef}
                 src={images[0]}
                 alt={`${title} cover`}
-                className="w-89 md:w-1/2 lg:w-1/2 mb-2 mt-8 "
+                className="w-89 max-w-full md:w-1/2 lg:w-1/2 mb-2 mt-8 border border-[var(--ink)] bg-[var(--walnut)] p-4"
             />
         )}
 
@@ -95,7 +94,7 @@ export default function ProjectCover({
                 <ScrollReveal delay={200}>
                     <div className="text-lg md:text-2xl mb-4 flex flex-col items-center justify-center">
                         {subtitle && <span>{subtitle}</span>}
-                        <h1 className="text-5xl lg:text-8xl font-extrabold tracking-tight text-[#0E0B14]">{title}</h1>
+                        <h1 className="text-5xl lg:text-8xl font-bold tracking-tight text-[var(--ink)]">{title}</h1>
                     </div>
 
                     {/* Categories */}
@@ -104,9 +103,8 @@ export default function ProjectCover({
                             {categories.map((cat) => (
                                 <span
                                 key={cat}
-                                className="category px-4 py-1 border-2 border-[#0E0B14] font-medium hover:bg-[#0E0B14] hover:text-white transition rounded-full text-sm cursor-default flex items-center gap-1"
+                                className="border border-[var(--rule)] px-4 py-1 font-mono text-[13px]"
                                 >
-                                <HiArrowUpRight className="text-lg sm:text-xl" />
                                 {cat}
                                 </span>
                             ))}
@@ -116,7 +114,7 @@ export default function ProjectCover({
                 </ScrollReveal>
                 {/* Description */}
                 <ScrollReveal>
-                    <div className="description flex flex-col w-full md:full text-center items-center justify-center text-base sm:text-lg text-[#3A3545] pt-8 gap-2 ">
+                    <div className="description flex flex-col w-full md:full text-center items-center justify-center text-base sm:text-lg text-[var(--ink-2)] pt-8 gap-2 ">
                         <div className=" flex flex-col items-center justify-center w-full md:w-3/5 gap-4">
                             <p>{description}</p>
                             {repoUrl && (

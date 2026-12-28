@@ -1,56 +1,61 @@
-import { Folder, ProjectFolder, type FolderTheme } from "./projectFolder";
-import SectionHeader from "./sectionHeader";
+import { Link } from "react-router-dom";
 import { PROJECTS } from "../../data/projects";
-import { FaGithub } from "react-icons/fa";
-import { HiArrowUpRight } from "react-icons/hi2";
 import { SITE } from "../../data/site";
 import { useTr } from "../../i18n/LanguageContext";
+import Marked from "./marked";
 
-const THEMES: FolderTheme[] = ["dark", "violet"];
-
+/** Each project as a specification sheet with its numbered figure. */
 export default function CardsProject() {
   const tr = useTr();
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-6">
-      <SectionHeader
-        label={tr({ en: "Projects", pt: "Projetos" })}
-        title={tr({ en: "Things I've designed and built", pt: "Coisas que desenhei e construí" })}
-        description={tr({
-          en: "Each case study shows the problem, what we learned, the decisions behind the design and how it was built.",
-          pt: "Cada estudo de caso mostra o problema, o que descobrimos, as decisões por trás do design e como foi construído.",
-        })}
-      />
+    <section className="band projects">
+      <div className="wrap">
+        <div className="head">
+          <h2 className="plate-h2">{tr({ en: "Things I've designed and built", pt: "Coisas que desenhei e construí" })}</h2>
+          <p>
+            {tr({
+              en: "Each case study shows the problem, what we learned, the decisions behind the design and how it was built.",
+              pt: "Cada estudo de caso mostra o problema, o que descobrimos, as decisões por trás do design e como foi construído.",
+            })}
+          </p>
+        </div>
 
-      {/* file folders: no wrapper around each one, or position: sticky stops working */}
-      <div className="flex flex-col gap-10 md:gap-24">
-        {PROJECTS.map((project, i) => (
-          <ProjectFolder key={project.slug} project={project} index={i} theme={THEMES[i % THEMES.length]} />
+        {PROJECTS.map((p, i) => (
+          <article key={p.slug} className={`sheet ${i % 2 ? "flip" : ""}`}>
+            <figure>
+              <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
+              <figcaption className="fig">Fig. {i + 1}: {p.title}</figcaption>
+            </figure>
+            <div className="spec">
+              <h3>{p.title}</h3>
+              <p className="meta">{p.year} · {tr(p.type)}</p>
+              <p className="d">
+                <Marked text={tr(p.description)} marks={tr(p.marks)} />
+              </p>
+              <p className="role">
+                <b>{tr({ en: "My role:", pt: "Meu papel:" })}</b> {tr(p.role)}
+              </p>
+              <p className="techs">{p.technologies.join(", ")}</p>
+              <Link to={p.link} className="more">{tr({ en: "Read the case study", pt: "Ver estudo de caso" })}</Link>
+            </div>
+          </article>
         ))}
 
-        <Folder index={PROJECTS.length} theme="light" label={tr({ en: "Coming soon", pt: "Em breve" })}>
-          <a
-            href={SITE.github}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center sm:p-10"
-          >
-            <div>
-              <p className="text-3xl font-bold tracking-tight sm:text-4xl">{tr({ en: "More on the way", pt: "Mais vindo aí" })}</p>
-              <p className="mt-2 max-w-md text-[#0E0B14]/70">
-                {tr({
-                  en: "I'm working on new personal projects. You can follow them on GitHub.",
-                  pt: "Estou trabalhando em novos projetos pessoais. Dá pra acompanhar pelo GitHub.",
-                })}
-              </p>
-            </div>
-            <span className="text-link font-mono text-xs font-semibold uppercase tracking-[0.16em]">
-              <FaGithub aria-hidden="true" />
-              <span className="text-link-label">github.com/annacarolinma</span>
-              <HiArrowUpRight className="text-link-arrow" aria-hidden="true" />
-            </span>
+        <div className="soon">
+          <div>
+            <h3>{tr({ en: "More on the way", pt: "Mais vindo aí" })}</h3>
+            <p>
+              {tr({
+                en: "I'm working on new personal projects. You can follow them on GitHub.",
+                pt: "Estou trabalhando em novos projetos pessoais. Dá pra acompanhar pelo GitHub.",
+              })}
+            </p>
+          </div>
+          <a className="more" href={SITE.github} target="_blank" rel="noreferrer">
+            {SITE.github.replace("https://", "")}
           </a>
-        </Folder>
+        </div>
       </div>
     </section>
   );
