@@ -469,3 +469,9 @@ body,
   font-family: "JetBrains Mono", monospace;
   font-size: 0.7rem;
 }
+
+/* ---------- project folders (file-folder tabs) ---------- */
+.folder-tab {
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 100%, 0 100%);
+  border-top-left-radius: 14px;
+}
