@@ -44,7 +44,7 @@ export default function Journey() {
         hidden: {},
         show: {
             transition: {
-            staggerChildren: 0.80,
+            staggerChildren: 0.15,
             },
         },
     };
@@ -82,7 +82,7 @@ export default function Journey() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
-        className="text-2xl sm:text-3xl font-bold text-white"
+        className="text-2xl sm:text-3xl font-bold text-[#0E0B14]"
       >
         {tr({ en: "My journey", pt: "Minha trajetória" })}
       </motion.h2>
@@ -93,7 +93,7 @@ export default function Journey() {
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
-        className="relative border-l border-white/20 pl-6 space-y-10"
+        className="relative border-l border-[#DEDBE6] pl-6 space-y-10"
       >
         {journey.map((item, index) => (
           <motion.div
@@ -104,18 +104,18 @@ export default function Journey() {
             {/* Dot */}
             <motion.span
               variants={dotVariants}
-              className="absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-gradient-to-br from-[#9B6BFF] to-[#B794FF]"
+              className="absolute -left-[32px] top-1 w-4 h-4 rounded-full bg-gradient-to-br from-[#6A3FF0] to-[#6A3FF0]"
             />
 
-            <span className="text-sm text-[#B794FF] font-medium">
+            <span className="text-sm text-[#6A3FF0] font-medium">
               {tr(item.year)}
             </span>
 
-            <h3 className="text-lg font-medium text-white mt-1">
+            <h3 className="text-lg font-medium text-[#0E0B14] mt-1">
               {tr(item.title)}
             </h3>
 
-            <p className="text-[#D9D9D9]/80 mt-2 leading-relaxed">
+            <p className="text-[#55505F] mt-2 leading-relaxed">
               {tr(item.text)}
             </p>
           </motion.div>

@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { useTr } from "../../i18n/LanguageContext";
+import Marked from "./marked";
 
 type T = { en: string; pt: string };
 
@@ -15,31 +16,30 @@ export interface Project {
   role: T;
   technologies: string[];
   link: string;
+  /** phrases of the description that get the marker highlight */
+  marks: { en: string[]; pt: string[] };
 }
 
 export type FolderTheme = "dark" | "violet" | "light";
 
-const THEMES: Record<FolderTheme, { panel: string; tab: string; muted: string; pill: string; frame: string }> = {
+const THEMES: Record<FolderTheme, { panel: string; tab: string; muted: string; frame: string }> = {
   dark: {
-    panel: "bg-[#1C1828] text-white",
-    tab: "bg-[#1C1828] text-[#C9B6FF]",
-    muted: "text-[#A9A3BA]",
-    pill: "border-white/10 bg-white/[0.04] text-[#D6D1E3]",
-    frame: "border-white/10 bg-[#0B0A10]",
+    panel: "bg-[#0E0B14] text-white",
+    tab: "bg-[#0E0B14] text-[#C9B6FF]",
+    muted: "text-[#B7B2C6]",
+    frame: "border-white/10 bg-white",
   },
   violet: {
-    panel: "bg-[#7C4DFF] text-white",
-    tab: "bg-[#7C4DFF] text-white",
-    muted: "text-white/80",
-    pill: "border-white/25 bg-white/10 text-white",
-    frame: "border-white/25 bg-[#5B33D6]",
+    panel: "bg-[#6A3FF0] text-white",
+    tab: "bg-[#6A3FF0] text-white",
+    muted: "text-white/90",
+    frame: "border-white/25 bg-white",
   },
   light: {
-    panel: "bg-[#C9B6FF] text-[#0E0B17]",
-    tab: "bg-[#C9B6FF] text-[#0E0B17]",
-    muted: "text-[#0E0B17]/70",
-    pill: "border-[#0E0B17]/15 bg-white/30 text-[#0E0B17]",
-    frame: "border-[#0E0B17]/15 bg-white/30",
+    panel: "bg-[#EDE6FF] text-[#0E0B14]",
+    tab: "bg-[#EDE6FF] text-[#0E0B14]",
+    muted: "text-[#0E0B14]/75",
+    frame: "border-[#0E0B14]/15 bg-white/30",
   },
 };
 
@@ -59,16 +59,16 @@ export function Folder({
   const t = THEMES[theme];
   return (
     <div
-      className="folder relative pt-11 md:sticky md:top-24"
+      className={`folder folder-${theme} relative pt-11 [@media(min-width:900px)_and_(min-height:700px)]:sticky [@media(min-width:900px)_and_(min-height:700px)]:top-24`}
       style={{ zIndex: index + 1, "--tab-x": `${index * 196}px` } as CSSProperties}
     >
       <div
         className={`folder-tab absolute top-0 left-0 flex h-11 items-center gap-2 pl-5 pr-10 font-mono text-xs font-semibold uppercase tracking-[0.18em] md:left-[var(--tab-x)] ${t.tab}`}
       >
-        <span aria-hidden>✦</span> {label}
+        {label}
       </div>
       <div
-        className={`folder-panel relative rounded-2xl ${index === 0 ? "rounded-tl-none" : "max-md:rounded-tl-none"} shadow-[0_-12px_40px_-20px_rgba(0,0,0,0.9)] ${t.panel}`}
+        className={`folder-panel relative rounded-2xl ${index === 0 ? "rounded-tl-none" : "max-md:rounded-tl-none"} shadow-[0_-12px_32px_-22px_rgba(14,11,20,0.35)] ${t.panel}`}
       >
         {children}
       </div>
@@ -79,7 +79,7 @@ export function Folder({
 export function ProjectFolder({ project, index, theme }: { project: Project; index: number; theme: FolderTheme }) {
   const tr = useTr();
   const t = THEMES[theme];
-  const { image, title, year, type, description, role, technologies, link } = project;
+  const { image, title, year, type, description, role, technologies, link, marks } = project;
   const num = String(index + 1).padStart(2, "0");
 
   return (
@@ -90,20 +90,22 @@ export function ProjectFolder({ project, index, theme }: { project: Project; ind
             <span className="h-1.5 w-1.5 rounded-full bg-current" /> {year} · {tr(type)}
           </p>
           <h3 className="text-5xl font-bold tracking-tight sm:text-6xl">{title}</h3>
-          <p className={`max-w-md leading-relaxed ${t.muted}`}>{tr(description)}</p>
+          <p className={`max-w-md leading-relaxed ${t.muted}`}>
+            <Marked text={tr(description)} marks={tr({ en: marks.en.join("|"), pt: marks.pt.join("|") }).split("|")} />
+          </p>
           <p className={`text-sm ${t.muted}`}>
             <span className="font-semibold opacity-100">{tr({ en: "My role:", pt: "Meu papel:" })}</span> {tr(role)}
           </p>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-x-2 gap-y-3">
             {technologies.map((tech) => (
-              <li key={tech} className={`rounded-full border px-3 py-1 text-xs ${t.pill}`}>
-                {tech}
+              <li key={tech} className="tape">
+                <span>{tech}</span>
               </li>
             ))}
           </ul>
-          <span className="mt-1 inline-flex w-fit items-center gap-1.5 border-b border-current pb-0.5 font-mono text-xs font-semibold uppercase tracking-[0.16em]">
-            {tr({ en: "Read the case study", pt: "Ver estudo de caso" })}
-            <HiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="text-link mt-1 w-fit font-mono text-xs font-semibold uppercase tracking-[0.16em]">
+            <span className="text-link-label">{tr({ en: "Read the case study", pt: "Ver estudo de caso" })}</span>
+            <HiArrowUpRight className="text-link-arrow" aria-hidden="true" />
           </span>
         </div>
 

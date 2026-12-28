@@ -13,7 +13,7 @@ export default function RootLayoutCliente({
   showBackground = true,
 }: RootLayoutClienteProps) {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#08070D] text-[#ECE9F3]">
+    <div className="relative min-h-screen overflow-x-clip bg-white text-[#0E0B14]">
       {showBackground && <LightRaysBackground />}
 
       <Topbar />

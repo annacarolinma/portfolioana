@@ -41,18 +41,18 @@ export default function About() {
       <section className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
         <div className="hello-animate flex flex-col gap-6">
           <span className="section-label">{tr({ en: "About me", pt: "Sobre mim" })}</span>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#0E0B14] sm:text-6xl">
             {tr({
               en: <>Hi, I'm <span className="font-silkscreen text-gradient">Ana</span>.</>,
               pt: <>Oi, eu sou a <span className="font-silkscreen text-gradient">Ana</span>.</>,
             })}
           </h1>
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-[#B7B2C6]">
+          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-[#3A3545]">
             {tr({
               en: (
                 <>
                   <p>
-                    I'm a <strong className="font-semibold text-white">full-stack developer</strong> from Brazil, and I
+                    I'm a <strong className="font-semibold text-[#0E0B14]">full-stack developer</strong> from Brazil, and I
                     recently graduated in Software Engineering at PUC-Campinas.
                   </p>
                   <p>
@@ -68,7 +68,7 @@ export default function About() {
               pt: (
                 <>
                   <p>
-                    Sou <strong className="font-semibold text-white">desenvolvedora full stack</strong> e me formei
+                    Sou <strong className="font-semibold text-[#0E0B14]">desenvolvedora full stack</strong> e me formei
                     recentemente em Engenharia de Software na PUC-Campinas.
                   </p>
                   <p>
@@ -117,13 +117,13 @@ export default function About() {
           {WHAT_I_DO.map(({ icon: Icon, title, text }) => (
             <div
               key={title.en}
-              className="rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-6 md:backdrop-blur transition-colors hover:border-[#9B6BFF]/35"
+              className="rounded-2xl border border-[#DEDBE6] bg-white p-6 transition-colors hover:border-[#7C4DFF]/35"
             >
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#9B6BFF]/15 text-[#C9B6FF]">
+              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#EDE6FF] text-[#6A3FF0]">
                 <Icon size={20} />
               </span>
-              <h3 className="mb-2 font-semibold text-white">{tr(title)}</h3>
-              <p className="text-sm leading-relaxed text-[#9C97AD]">{tr(text)}</p>
+              <h3 className="mb-2 font-semibold text-[#0E0B14]">{tr(title)}</h3>
+              <p className="text-sm leading-relaxed text-[#55505F]">{tr(text)}</p>
             </div>
           ))}
         </div>

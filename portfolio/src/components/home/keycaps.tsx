@@ -79,11 +79,11 @@ export default function Keycaps() {
         ))}
       </div>
 
-      <p className="hidden text-xs text-[#9C97AD] md:block">
+      <p className="hidden text-xs text-[#55505F] md:block">
         {tr({ en: "try typing", pt: "experimente digitar" })} <kbd className="kbd">d</kbd> <kbd className="kbd">m</kbd>{" "}
         <kbd className="kbd">c</kbd> {tr({ en: "or", pt: "ou" })} <kbd className="kbd">enter</kbd>
       </p>
-      <p className="text-xs text-[#9C97AD] md:hidden">{tr({ en: "tap the keys", pt: "toque nas teclas" })}</p>
+      <p className="text-xs text-[#55505F] md:hidden">{tr({ en: "tap the keys", pt: "toque nas teclas" })}</p>
     </div>
   );
 }

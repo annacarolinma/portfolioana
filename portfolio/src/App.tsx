@@ -25,9 +25,9 @@ export default function App() {
         toastOptions={{
           duration: 4000,
           style: {
-            background: "#17141F",
-            color: "#ECE9F3",
-            border: "1px solid rgba(255,255,255,0.1)",
+            background: "#FFFFFF",
+            color: "#0E0B14",
+            border: "1px solid #DEDBE6",
           },
         }}
       />

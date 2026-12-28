@@ -1,0 +1,98 @@
+.tb {
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tb.is-scrolled {
+  border-color: #dedbe6;
+  background: #fff;
+  box-shadow: 0 10px 24px -20px rgba(14, 11, 20, 0.45);
+}
+.tb-row {
+  height: 72px;
+  transition: height 0.25s ease;
+}
+.is-scrolled .tb-row {
+  height: 60px;
+}
+
+/* sliding indicators behind the desktop links */
+.tb-mark {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.tb-mark.is-shown {
+  opacity: 1;
+}
+.tb-preview {
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: #ede6ff;
+}
+.tb-active {
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: #7c4dff;
+}
+
+.tb-logo span {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* burger that turns into an X */
+.tb-burger span {
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #0e0b14;
+}
+.tb-burger span:nth-child(1) { top: 15px; }
+.tb-burger span:nth-child(2) { top: 21px; }
+.tb-burger span:nth-child(3) { top: 27px; }
+.tb-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.tb-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.tb-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.tb-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  background: #fff;
+}
+.tb-menu.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  border-top: 1px solid #dedbe6;
+  box-shadow: 0 16px 28px -22px rgba(14, 11, 20, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tb { animation: tbDrop 0.4s ease-out backwards; }
+  .tb-item { animation: tbItem 0.3s ease-out backwards; }
+  .tb-mark.is-ready {
+    transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.3s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.2s ease;
+  }
+  .tb-burger span { transition: transform 0.25s ease, opacity 0.2s ease; }
+  .tb-menu { transition: grid-template-rows 0.28s ease, opacity 0.2s ease, visibility 0.28s; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tb-logo:hover span { animation: tbStep 0.3s ease-in-out; }
+}
+
+@keyframes tbDrop {
+  from { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes tbItem {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes tbStep {
+  50% { transform: translateY(-2px); }
+}

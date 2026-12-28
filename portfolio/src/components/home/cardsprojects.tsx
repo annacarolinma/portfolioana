@@ -1,48 +1,10 @@
-import { Folder, ProjectFolder, type Project, type FolderTheme } from "./projectFolder";
+import { Folder, ProjectFolder, type FolderTheme } from "./projectFolder";
 import SectionHeader from "./sectionHeader";
-import starfocusui from "../../assets/images/starfocusui.webp";
-import orbsui from "../../assets/images/orbsui.webp";
+import { PROJECTS } from "../../data/projects";
 import { FaGithub } from "react-icons/fa";
 import { HiArrowUpRight } from "react-icons/hi2";
 import { SITE } from "../../data/site";
 import { useTr } from "../../i18n/LanguageContext";
-
-const PROJECTS: Project[] = [
-  {
-    slug: "orbs",
-    image: orbsui,
-    title: "Orbs",
-    year: "2025",
-    type: { en: "Web app · Team project", pt: "Aplicação web · Projeto em equipe" },
-    description: {
-      en: "A personal-finance app for young adults: track income and expenses, see the month in charts, estimate income tax and get AI tips.",
-      pt: "Um app de finanças pessoais para jovens adultos: registre receitas e gastos, veja o mês em gráficos, estime o imposto de renda e receba dicas de IA.",
-    },
-    role: {
-      en: "UI/UX design + full-stack development of the calculator module",
-      pt: "Design de UI/UX + desenvolvimento full stack do módulo de calculadora",
-    },
-    technologies: ["Next.js", "React", "Node.js", "Prisma", "PostgreSQL", "Supabase", "Tailwind", "Figma"],
-    link: "/orbs",
-  },
-  {
-    slug: "starfocus",
-    image: starfocusui,
-    title: "Starfocus",
-    year: "2024",
-    type: { en: "Android app · Team project", pt: "App Android · Projeto em equipe" },
-    description: {
-      en: "A routine app for children with ADHD: finishing the day's tasks unlocks story chapters, a mini-game and outfits for a monster friend.",
-      pt: "Um app de rotina para crianças com TDAH: concluir as tarefas do dia desbloqueia capítulos de uma história, um minijogo e roupas para um amigo monstrinho.",
-    },
-    role: {
-      en: "UI/UX design, illustration and Android front-end",
-      pt: "Design de UI/UX, ilustração e front-end Android",
-    },
-    technologies: ["Kotlin", "Java", "Firebase", "Android Studio", "Figma", "Illustrator"],
-    link: "/starfocus",
-  },
-];
 
 const THEMES: FolderTheme[] = ["dark", "violet"];
 
@@ -75,16 +37,17 @@ export default function CardsProject() {
           >
             <div>
               <p className="text-3xl font-bold tracking-tight sm:text-4xl">{tr({ en: "More on the way", pt: "Mais vindo aí" })}</p>
-              <p className="mt-2 max-w-md text-[#0E0B17]/70">
+              <p className="mt-2 max-w-md text-[#0E0B14]/70">
                 {tr({
                   en: "I'm working on new personal projects. You can follow them on GitHub.",
                   pt: "Estou trabalhando em novos projetos pessoais. Dá pra acompanhar pelo GitHub.",
                 })}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 border-b border-current pb-0.5 font-mono text-xs font-semibold uppercase tracking-[0.16em]">
-              <FaGithub /> github.com/annacarolinma
-              <HiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <span className="text-link font-mono text-xs font-semibold uppercase tracking-[0.16em]">
+              <FaGithub aria-hidden="true" />
+              <span className="text-link-label">github.com/annacarolinma</span>
+              <HiArrowUpRight className="text-link-arrow" aria-hidden="true" />
             </span>
           </a>
         </Folder>

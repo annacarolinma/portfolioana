@@ -1,6 +1,6 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { FaGithub, FaLinkedinIn, FaBehance, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaBehance } from "react-icons/fa";
 import { HiOutlineEnvelope, HiArrowRight } from "react-icons/hi2";
 import SectionHeader from "./sectionHeader";
 import { SITE } from "../../data/site";
@@ -9,13 +9,12 @@ import { useTr } from "../../i18n/LanguageContext";
 const EMPTY = { name: "", email: "", message: "", company: "" };
 
 const inputClass =
-  "w-full rounded-lg border border-white/10 bg-[#0B0A10]/80 px-4 py-3 text-[#ECE9F3] placeholder:text-[#6B6580] outline-none transition focus:border-[#9B6BFF] focus:ring-2 focus:ring-[#9B6BFF]/25";
+  "w-full rounded-lg border border-[#DEDBE6] bg-white px-4 py-3 text-base text-[#0E0B14] placeholder:text-[#6B6580] outline-none transition focus:border-[#7C4DFF] focus:ring-2 focus:ring-[#7C4DFF]/25";
 
 const SOCIALS = [
   { href: SITE.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
   { href: SITE.github, label: "GitHub", icon: FaGithub },
   { href: SITE.behance, label: "Behance", icon: FaBehance },
-  { href: SITE.instagram, label: "Instagram", icon: FaInstagram },
 ];
 
 export default function GetInTouch() {
@@ -68,27 +67,28 @@ export default function GetInTouch() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         {/* Left */}
-        <div className="flex flex-col gap-6 rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-7 md:backdrop-blur">
+        <div className="flex flex-col gap-6 rounded-2xl border border-[#DEDBE6] bg-white p-7">
           <div>
-            <p className="text-sm text-[#9C97AD]">E-mail</p>
+            <p className="text-sm text-[#55505F]">E-mail</p>
             <a
               href={`mailto:${SITE.email}`}
-              className="mt-2 inline-flex items-center gap-2 break-all text-lg font-medium text-white transition hover:text-[#B794FF]"
+              className="tap mt-2 inline-flex items-center gap-2 break-all text-lg font-medium text-[#0E0B14] transition hover:text-[#6A3FF0]"
             >
-              <HiOutlineEnvelope className="shrink-0 text-[#9B6BFF]" />
+              <HiOutlineEnvelope className="shrink-0 text-[#6A3FF0]" />
               {SITE.email}
             </a>
           </div>
 
           <div>
-            <p className="text-sm text-[#9C97AD]">{tr({ en: "Elsewhere", pt: "Redes" })}</p>
-            <div className="mt-3 flex gap-3">
+            <p className="text-sm text-[#55505F]">{tr({ en: "Elsewhere", pt: "Redes" })}</p>
+            {/* same buttons as the dock's external links */}
+            <div className="mt-3 flex gap-2 md:mt-11">
               {SOCIALS.map(({ href, label, icon: Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="Btn">
-                  <span className="BG" />
-                  <span className="svgContainer">
-                    <Icon size={18} className="text-white" />
+                <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="dock-item">
+                  <span className="dock-icon bg-[#0E0B14] text-white">
+                    <Icon size={20} aria-hidden="true" />
                   </span>
+                  <span className="dock-label" aria-hidden="true">{label}</span>
                 </a>
               ))}
             </div>
@@ -99,7 +99,7 @@ export default function GetInTouch() {
         {/* Right: form */}
         <form
           onSubmit={handleSubmit}
-          className="relative grid gap-4 rounded-2xl border border-white/[0.08] bg-[#110F18]/95 md:bg-[#110F18]/80 p-7 md:backdrop-blur sm:grid-cols-2"
+          className="relative grid gap-4 rounded-2xl border border-[#DEDBE6] bg-white p-7 sm:grid-cols-2"
         >
           {/* Honeypot: hidden from people, bots tend to fill it in */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -108,17 +108,17 @@ export default function GetInTouch() {
               <input name="company" value={form.company} onChange={handleChange} tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <label className="flex flex-col gap-2 text-sm text-[#9C97AD]">
+          <label className="flex flex-col gap-2 text-sm text-[#55505F]">
             {tr({ en: "Name", pt: "Nome" })}
             <input name="name" value={form.name} onChange={handleChange} required maxLength={100} placeholder={tr({ en: "Your name", pt: "Seu nome" })} className={inputClass} />
           </label>
 
-          <label className="flex flex-col gap-2 text-sm text-[#9C97AD]">
+          <label className="flex flex-col gap-2 text-sm text-[#55505F]">
             E-mail
             <input type="email" name="email" value={form.email} onChange={handleChange} required maxLength={200} placeholder={tr({ en: "you@company.com", pt: "voce@empresa.com" })} className={inputClass} />
           </label>
 
-          <label className="flex flex-col gap-2 text-sm text-[#9C97AD] sm:col-span-2">
+          <label className="flex flex-col gap-2 text-sm text-[#55505F] sm:col-span-2">
             {tr({ en: "Message", pt: "Mensagem" })}
             <textarea
               name="message"

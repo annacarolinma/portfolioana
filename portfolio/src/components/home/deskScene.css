@@ -1,0 +1,39 @@
+.desk-hit {
+  position: absolute;
+  border-radius: 12px;
+  background: transparent;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.desk-hit:focus-visible {
+  outline: 2px solid #6a3ff0;
+  outline-offset: 2px;
+}
+.desk-key { transition: transform 0.08s ease-out; }
+.desk-key.is-down { transform: translateY(3px); }
+.desk-light { transition: opacity 0.35s ease; }
+
+@keyframes deskSteam {
+  0% { opacity: 0; transform: translateY(4px); }
+  40% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes deskSway {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2.5deg); }
+}
+@keyframes deskType {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes deskSelect {
+  from { opacity: 0; transform: translate(10px, 8px); }
+  to { opacity: 1; transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-steam { animation: deskSteam 3.2s ease-in-out infinite both; }
+  .desk-leaf { animation: deskSway 4s ease-in-out infinite alternate; transform-origin: 0 0; }
+  .desk-type { animation: deskType 0.7s steps(18) both; }
+  .desk-select { animation: deskSelect 0.7s ease-out 0.3s both; }
+}

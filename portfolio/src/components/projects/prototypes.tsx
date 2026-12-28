@@ -76,7 +76,7 @@ export default function Prototypes({
   });
 
   return (
-    <div className={compact ? "w-full text-white" : "w-full text-white px-4 py-6 mb-8"}>
+    <div className={compact ? "w-full text-[#0E0B14]" : "w-full text-[#0E0B14] px-4 py-6 mb-8"}>
 
       {/* TITLE + TEXT */}
       {!compact && (
@@ -99,7 +99,7 @@ export default function Prototypes({
           {/* High fidelity */}
           <ScrollReveal delay={100}>
             {compact ? (
-              <p className="text-sm text-[#9C97AD]">{tr({ en: "High-fidelity screens · drag to see more", pt: "Telas em alta fidelidade · arraste para ver mais" })}</p>
+              <p className="text-sm text-[#55505F]">{tr({ en: "High-fidelity screens · drag to see more", pt: "Telas em alta fidelidade · arraste para ver mais" })}</p>
             ) : (
             <>
             <h4 className="text-md sm:text-lg font-bold">
@@ -192,13 +192,15 @@ export default function Prototypes({
                       muted
                       playsInline
                       preload="none"
-                      className="rounded-xl w-full"
+                      className={`rounded-xl w-full ${variant === "orbs" ? "aspect-video" : "aspect-[9/20]"}`}
                     />
                   )}
 
                   <button
+                    type="button"
                     onClick={togglePlay}
-                    className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 hover:opacity-100 transition-opacity"
+                    aria-label={isPlaying ? tr({ en: "Pause demo", pt: "Pausar demonstração" }) : tr({ en: "Play demo", pt: "Reproduzir demonstração" })}
+                    className={`absolute inset-0 flex items-center justify-center rounded-xl bg-black/30 transition-opacity hover:opacity-100 focus-visible:opacity-100 ${isPlaying ? "opacity-0" : "opacity-100"}`}
                   >
                     <span className="flex items-center justify-center w-14 h-14 rounded-full bg-white/90 text-black shadow-lg">
                       {isPlaying ? (

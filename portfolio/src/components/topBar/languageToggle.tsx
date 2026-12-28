@@ -12,7 +12,7 @@ export default function LanguageToggle({ className = "" }: { className?: string 
     <div
       role="radiogroup"
       aria-label="Language / Idioma"
-      className={`inline-flex rounded-lg border border-white/10 bg-white/[0.03] p-0.5 text-xs font-semibold ${className}`}
+      className={`inline-flex rounded-lg border border-[#DEDBE6] bg-[#FAFAFC] p-0.5 text-xs font-semibold ${className}`}
     >
       {OPTIONS.map((o) => (
         <button
@@ -21,8 +21,8 @@ export default function LanguageToggle({ className = "" }: { className?: string 
           aria-checked={lang === o.value}
           aria-label={o.name}
           onClick={() => setLang(o.value)}
-          className={`rounded-md px-2.5 py-1 transition-colors ${
-            lang === o.value ? "bg-[#7C4DFF] text-white" : "text-[#9C97AD] hover:text-white"
+          className={`tap-y rounded-md px-2.5 py-1 transition-colors ${
+            lang === o.value ? "bg-[#6A3FF0] text-white" : "text-[#55505F] hover:text-[#0E0B14]"
           }`}
         >
           {o.label}
